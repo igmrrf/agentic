@@ -2,6 +2,12 @@
 
 The orchestrator sends a fresh role the run directory, repository roots, owned
 files/modules, baseline/diff instructions, and the section below that applies.
+When `lazy` is active, append the matching role addendum from [modes.md](modes.md)
+(Implementer, Reviewer, or Fixer) so every subagent inherits the Ponytail
+discipline adapted to its role. When `sapa` is active, choose the subagent's
+model from the discovered catalog in `brief.md` per [modes.md](modes.md),
+escalate invalid-artifact retries and `fix-2` to the default model, and log the
+observed model and `routing_reason` in `ledger.md`.
 Use a fresh-context subagent tool available in the harness. Launch roles serially;
 each consumes its predecessor's artifacts. Do not use a user-owned chat as an
 internal worker or reuse a session across roles. If the harness supports choosing

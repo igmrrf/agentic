@@ -51,7 +51,12 @@ Use code-review to review my branch against main and the acceptance
 criteria in issue 42.
 ```
 
-Codinary coordinates implementation and verification. TDD guides behavior tests; diagnosing-bugs investigates causes; code-review checks standards and requested behavior. The [skill catalog](../skills/README.md) lists all commands and their prerequisites.
+Codinary coordinates implementation and verification. Optional execution modifiers combine in either order:
+
+- `/codinary lazy [lite|full|ultra] <task>` — applies Ponytail minimal-code discipline, adapted to each subagent role (implementer, reviewer, fixer) without cutting safety, accessibility, or required QA.
+- `/codinary sapa <task>` — discovers available harness models first, routes repetitive low-reasoning tasks to cheaper models, and keeps intelligence-requiring tasks on the default model.
+
+TDD guides behavior tests; diagnosing-bugs investigates causes; code-review checks standards and requested behavior. The [skill catalog](../skills/README.md) lists all commands and their prerequisites.
 
 ## Requirements and design work
 

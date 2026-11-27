@@ -41,6 +41,15 @@ A successful build or an empty findings list alone does not establish completion
 
 Read [design-intake.md](references/design-intake.md) when routing unclear requirements, complex/high-risk design, or an explicitly supplied EGM handoff. Direct delivery retains this contract. Read [planning.md](references/planning.md) for dependency-aware vertical slices and interface decisions.
 
+## Execution options
+
+Leading mode modifiers after `/codinary` (or `/agentic:codinary`, `$codinary`, `/skill:codinary`) streamline how delivery runs without relaxing this contract. Read [modes.md](references/modes.md) whenever either option is active:
+
+- **`/codinary lazy [lite|full|ultra] <task>`** — applies the Ponytail minimal-code discipline (`full` by default) and inherits a role-adapted addendum into each subagent (implementer, reviewer, fixer) while streamlining orchestrator scoping. Persists across Codinary runs in the session until `stop lazy`, `stop ponytail`, or `normal mode`. Never cuts trust-boundary validation, data-loss error handling, security, accessibility, hardware calibration, user requirements, or required QA.
+- **`/codinary sapa <task>`** — first discovers all models available in the active harness, routes repetitive low-reasoning tasks to cheaper economy models, and keeps intelligence-requiring work (planning, non-trivial implementation, independent QA judgment, complex debugging, retries, and `fix-2`) on the default model. Falls back cleanly to the default model with disclosure if host model routing is unavailable.
+
+Both options combine in either order (`/codinary lazy sapa <task>` or `/codinary sapa lazy <task>`). Record active modes, `lazy` scope exclusions, and `sapa` discovered models/routing in `brief.md`, log per-role model and routing reason in `ledger.md`, and surface them in `summary.md`.
+
 ## Run and memory
 
 Create `${TMPDIR:-/tmp}/codinary/<slug>-<UTC timestamp>/` and pass its absolute
@@ -103,7 +112,11 @@ Before implementation:
    change or repository policy; do not expand into an unrelated audit.
 7. State the release boundary: local delivery, preview/staging, or authorized
    production release. Record rollout/rollback needs and external actions already
-   authorized. Seed the ledger with baseline, brief, and run directory.
+   authorized. If `lazy` is active, record the level and intentionally skipped
+   unasked-for scope in `brief.md`. If `sapa` is active, discover all actually
+   available harness models first and record the catalog, economy/default
+   mapping, or fallback reason in `brief.md` per [modes.md](references/modes.md).
+   Seed the ledger with baseline, brief, active modes, and run directory.
 
 This step ends when the brief makes a pass distinguishable from a defect or a
 missing prerequisite. Update it when discovery reveals a necessary check; record
@@ -112,7 +125,9 @@ the reason, and never lower an acceptance criterion to obtain a pass.
 ## 2. Implement, exercise, and verify
 
 Use a fresh, full-tools implementer with the brief, ledger, repository paths, and
-the implementer instructions in [roles.md](references/roles.md). Assign explicit
+the implementer instructions in [roles.md](references/roles.md) (plus the
+implementer `lazy` addendum and `sapa` model selection from
+[modes.md](references/modes.md) when active). Assign explicit
 file/module ownership. Tell agents they share the workspace and must accommodate
 others' edits. The orchestrator owns the process and does not edit source.
 
@@ -125,7 +140,9 @@ Record blocked checks separately and continue the remaining checks.
 ## 3. Independent review and QA
 
 Start a fresh reviewer with the brief, baseline, current diff including untracked
-files, latest handoff, and reviewer instructions in [roles.md](references/roles.md).
+files, latest handoff, and reviewer instructions in [roles.md](references/roles.md)
+(plus the reviewer `lazy` addendum and `sapa` model policy from
+[modes.md](references/modes.md) when active).
 The reviewer may run tests and the application and write evidence in the run
 directory, but does not edit source or weaken checks.
 
@@ -171,7 +188,8 @@ Run exactly one implementation pass, then at most **two fix cycles**:
 `implement → review-1 → [fix-1 → review-2] → [fix-2 → review-3]`
 
 Start a fresh fixer with the brief, ledger, latest review, and fixer instructions
-in [roles.md](references/roles.md). Fix only in-scope medium/high/critical findings;
+in [roles.md](references/roles.md) (plus the fixer `lazy` addendum and `sapa`
+model/escalation policy from [modes.md](references/modes.md) when active). Fix only in-scope medium/high/critical findings;
 record declined findings with evidence. Re-run affected checks, then require a
 fresh reviewer to verify the final state. Refresh stale runtime/screenshots after
 changes; re-run the required pre-release matrix on re-review and examine new regressions.
@@ -265,3 +283,6 @@ report with links to evidence:
 - **Artifacts:** run directory, final review, and deliverable locations. Record
   cleanup results, retained resources and reasons, any cleanup still blocked,
   and whether task-owned processes were stopped or intentionally left running.
+- **Modes (when active):** for `sapa`, summarize discovered models, economy vs.
+  default routing, escalations, or fallback reason; for `lazy`, end with 1–2
+  lines stating what was skipped or not checked and any risk the user must know.
