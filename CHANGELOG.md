@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-27
+
 ### Added
 
 - Codinary selects interface design sources per affected surface (web, iOS, Android, desktop) during discovery and records them in the brief: the project's own design system first, then a design skill the user named, then bundled references. The independent reviewer runs design critique passes on the running product and records them under the existing review contract. No new skill, verdict, or fix cycle is introduced.
