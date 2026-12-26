@@ -28,7 +28,7 @@ Write these six lines. If one cannot be written, the proposal is not ready.
 | Input | What it needs from the caller. |
 | Output | The artifact or result it returns, with a completion condition. |
 | Authority | What it may change: nothing, documents, source, or external systems. |
-| Evidence of need | A real task that the current 17 skills handled badly or could not handle. |
+| Evidence of need | A real task that the current 18 skills handled badly or could not handle. |
 
 ## Step 2: Search what exists
 
@@ -150,6 +150,8 @@ The left column cannot detect redundancy. The overlap tests in step 3 are the co
 **A pull-request description skill.** Recorded as DEFER in the consolidation matrix because its secondary sources need licence review and no pull-request workflow was needed for the integration. A new proposal must resolve the licence question and show that it only writes a description from existing evidence. It must not open, merge, or close pull requests, which are release actions under Codinary's authorization rules.
 
 **An interface-design skill.** Generating interface code changes source, so the authority test fails for any standalone generative skill. A critique that runs on the built product overlaps Codinary's reviewer. Disposition: COMPOSE. Design direction and rules were added as Codinary references selected per surface, and the critique became a reviewer pass, with upstream material vendored under its licences. A standalone skill would be reconsidered only for critiquing mockups in design-only routes that never load Codinary.
+
+**A multi-session planning skill.** First recorded as COMPOSE: its slice and dependency techniques went into a Codinary planning reference, and its tracker automation was rejected. That left no owner for decisions that span sessions. The proposal was reopened with the rejected parts removed: repository files by default, tracker writes only on explicit authorization, no branches or commits, and no delivery. Trigger, artifact, and deletion tests were then clear, and it sequences only requirements specialists, never implementation. Disposition: ADOPT as `decision-map`, invoked explicitly.
 
 **A shorter name for `diagnosing-bugs`.** Name test: it is an alias. Add `debug` to that entry's `aliases`, regenerate, and create no directory.
 

@@ -32,6 +32,7 @@ Baseline attribution gap: no Matt notice was found in Agentic's root LICENSE, RE
 | --- | --- | --- |
 | M:`skills/productivity/grilling/{SKILL.md,agents/openai.yaml}` | `skills/grilling/` | Adapt authorization and output contracts; one requirements engine; MIT notice |
 | M:`skills/engineering/{to-tickets,implement-spec,wayfinder,research,to-spec}/SKILL.md` | skills/codinary/references/planning.md | Extract slice/dependency/research techniques, reject competing orchestration and automatic external mutations; MIT notice |
+| M:`skills/engineering/wayfinder/{SKILL.md,agents/openai.yaml}`, M:`skills/engineering/setup-matt-pocock-skills/{issue-tracker-local,issue-tracker-github}.md` | `skills/decision-map/` | Adapt storage to repository files by default, require explicit authorization for tracker writes, remove branch pushes and separate research/prototype skill calls, return results to the caller; MIT notice |
 | E:`skills/egm-*/SKILL.md`, metadata, icons and references | Seven canonical EGM skills | Adapt local bundle resolution, instruction precedence and bounded work; preserve full capabilities |
 | E:`agents/*.md`, `.claude-plugin/agents/*.md` | framework/egm/agents and framework/egm/adapters/claude; generated .claude-plugin/agents | Canonical content shared; register only the applicable runtime wrapper/persona once |
 | E:`resources/*.md`, `resources/document_standards/*.md` | framework/egm/resources; generated skills/<id>/bundle/resources | Scope design-only rules; retain all five standards; never leak design rules into delivery authority |

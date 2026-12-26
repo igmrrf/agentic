@@ -1,0 +1,5 @@
+interface:
+  display_name: "Decision Map"
+  short_description: "Multi-session decision planning map"
+policy:
+  allow_implicit_invocation: false

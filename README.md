@@ -14,10 +14,10 @@ One engineering system that travels with you. The same standards and workflows a
 
 Version **1.4.0** (2026-10-29). See the [changelog](CHANGELOG.md).
 
-- **17 skills** covering setup, requirements, design review, delivery, testing, debugging, code review, and security.
+- **17 skills** released, covering setup, requirements, design review, delivery, testing, debugging, code review, and security.
 - **7 languages** with standards, toolchain configuration, and CI templates: Rust, Go, TypeScript, Python, Lua, Swift, and Kotlin.
 - **12 harnesses** with tested installation paths, listed under [Install](#install).
-- **Unreleased on `main`:** Codinary selects interface design sources per surface and adds design critique to independent review. An [end-to-end workflow guide](docs/workflow.md) and a [skill admission flow](docs/adding-skills.md) were also added.
+- **Unreleased:** an 18th skill, `decision-map`, plans efforts too large for one session as a persistent map of decision tickets. Codinary selects interface design sources per surface and adds design critique to independent review. An [end-to-end workflow guide](docs/workflow.md) and a [skill admission flow](docs/adding-skills.md) were also added.
 
 Known limit: installation makes the workflows discoverable, but independent reviews and live verification need fresh subagents and the matching tools in your harness. Checks that cannot run are reported as blocked, never as passed.
 
@@ -26,6 +26,7 @@ Known limit: installation makes the workflows discoverable, but independent revi
 | Area | Skills |
 | --- | --- |
 | Standards and project setup | [`setup`](skills/setup/SKILL.md), [`CODING.md`](CODING.md), [language standards](docs/standards.md) |
+| Large-effort planning | [`decision-map`](skills/decision-map/SKILL.md) |
 | Requirements and domain design | [`grilling`](skills/grilling/SKILL.md), [`domain-modeling`](skills/domain-modeling/SKILL.md), [`codebase-design`](skills/codebase-design/SKILL.md) |
 | Architecture and design review (EGM) | `egm-brainstorm`, `egm-draft`, `egm-review`, `egm-review-loop`, `egm-resolve` |
 | Codebase documentation | [`egm-bootstrap`](skills/egm-bootstrap/SKILL.md), [`egm-drift-report`](skills/egm-drift-report/SKILL.md) |
@@ -80,6 +81,7 @@ Use code-review to review the changes since main.
 - Focused feature or bug: start with `codinary`.
 - Unclear requirements: start with `grilling`.
 - Complex architecture: design and review with EGM, then hand the approved design to `codinary`.
+- Effort too large for one session: chart it with `decision-map` and resolve one decision per session.
 
 Command spelling differs per harness: `/agentic:codinary` in Claude Code, `$codinary` in Codex, `/skill:codinary` in Pi. See the [usage guide](docs/usage.md).
 
@@ -96,7 +98,7 @@ Replace `typescript` with `rust`, `go`, `python`, `lua`, `swift`, `kotlin`, or `
 | Location | Responsibility |
 | --- | --- |
 | [`CODING.md`](CODING.md), language directories | Standards, architecture examples, toolchains, and starter code. |
-| [`skills/`](skills/) | The 17 installable skills with their references and scripts. |
+| [`skills/`](skills/) | The 18 installable skills with their references and scripts. |
 | [`framework/egm/`](framework/egm/) | Design-review personas, rubrics, and documentation templates. |
 | [`registry/`](registry/), [`lib/`](lib/) | Skill metadata, registry validation, and design-handoff contracts. |
 | [`bin/`](bin/), [`scripts/`](scripts/), [`templates/`](templates/) | Initializer, harness installer, packaging, agent rules, and CI templates. |

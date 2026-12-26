@@ -41,7 +41,7 @@ Paths below are relative to `skills/` in the pinned Matt source. Behavioral inpu
 | `engineering/to-spec` | COMPOSE | Capture requirements, scope and tests in existing brief/design artifacts; EGM owns complex specs; reject automatic issue publishing and parallel spec truth |
 | `engineering/to-tickets` | COMPOSE | Codinary planning reference: complete demoable slices, real blocking edges and expansion/contraction when necessary; no tracker publishing subsystem |
 | `engineering/triage` | DEFER | Issue/PR labels, comments and closure are valuable but externally mutating and require tracker configuration absent from current integration |
-| `engineering/wayfinder` | COMPOSE | Distinguish decision dependencies from implementation slices in Codinary planning; reject map/issue/branch automation and alternative orchestrator |
+| `engineering/wayfinder` | COMPOSE, then ADOPT as `decision-map` | Decision-versus-slice distinction stays composed in Codinary planning. The persistent map is adopted as `decision-map`; see [multi-session decision planning](#multi-session-decision-planning-2026-12-26). Research branch pushes, automatic tracker writes and any delivery role remain rejected |
 | `engineering/wizard` | DEFER | Human-only operational setup useful later; bundled secret-handling shell library needs isolated review and explicit procedure scope |
 | `productivity/grill-me` | COMPOSE | Optional alias to `grilling` in registry/docs only; one interview implementation |
 | `productivity/grilling` | ADOPT | One standalone requirements specialist; inspect available facts, resolve decision frontier, honor scope/authorization and capture downstream criteria |
@@ -94,7 +94,7 @@ The 15-skill baseline above is extended to 17 by [Caveman and Security Audit](ca
 
 ## Interface design composition (2026-12-26)
 
-Interface design is composed into Codinary instead of being registered as a skill; the canonical set stays at 17. Codinary's discovery step decides whether design work is in scope and selects sources per affected surface, in the same manner as platform verification. The implementer and fixer read the selected sources; the independent reviewer runs the critique passes and records them under the existing review contract.
+Interface design is composed into Codinary instead of being registered as a skill; it adds no entry to the canonical set. Codinary's discovery step decides whether design work is in scope and selects sources per affected surface, in the same manner as platform verification. The implementer and fixer read the selected sources; the independent reviewer runs the critique passes and records them under the existing review contract.
 
 | Source | Disposition | Canonical owner / rationale |
 | --- | --- | --- |
@@ -108,3 +108,22 @@ Interface design is composed into Codinary instead of being registered as a skil
 | Standalone `ui-review` skill | DEFER | Only needed for mockup critique in design-only routes that never load Codinary |
 
 The project's own design system overrides every bundled rule. Design guidance adds no verdict, no report namespace and no fix cycle. Aesthetic preference is a low finding.
+
+## Multi-session decision planning (2026-12-26)
+
+The canonical set is extended to 18 by `decision-map`. The earlier COMPOSE row left Codinary planning with the decision-versus-slice distinction and rejected the tracker map, issue and branch automation, and an alternative orchestrator. No remaining skill kept decisions across sessions: `grilling` settles what one conversation can hold, `egm-brainstorm` compares approaches for one design, and Codinary plans slices inside one delivery run.
+
+The adopted skill removes each rejected behavior. The map lives in repository files by default. Issue tracker writes happen only when the user names the tracker and authorizes them. It pushes no branch, makes no commit, and changes no production source. It calls `grilling` and `domain-modeling` for decisions and never delegates implementation, so Codinary remains the only delivery owner.
+
+| Overlap test | Answer |
+| --- | --- |
+| Trigger | Clear: explicit invocation only, for an effort that exceeds one session |
+| Artifact | Clear: no other skill produces a persistent map of decision tickets |
+| Authority | Clear: planning documents only; standards, design documents, source and release stay with their owners |
+| Reference | Not a reference: it holds state across sessions and has its own explicit entry point, while `grilling` is model-invoked and bounded to one conversation |
+| Name | Not an alias of an existing skill |
+| Preference | Produces artifacts |
+| Orchestration | Sequences requirements specialists only; no implementation, review or release delegation |
+| Deletion | Removing it loses cross-session decision state that no other skill restores |
+
+Prototype artifacts stay in the map's assets directory; the upstream `prototype` skill remains DEFER. Research is done inside the ticket against primary sources; the upstream `research` skill remains COMPOSE.

@@ -9,6 +9,8 @@ All notable changes to this project will be documented in this file.
 - Codinary selects interface design sources per affected surface (web, iOS, Android, desktop) during discovery and records them in the brief: the project's own design system first, then a design skill the user named, then bundled references. The independent reviewer runs design critique passes on the running product and records them under the existing review contract. No new skill, verdict, or fix cycle is introduced.
 - Bundled design references adapted from Anthropic `frontend-design` (Apache-2.0), Vercel Web Interface Guidelines (MIT), and Impeccable platform and critique references (Apache-2.0), with licences, notices, and provenance digests.
 - End-to-end workflow guide and skill admission flow with overlap tests.
+- `decision-map` skill, the 18th: plans an effort too large or uncertain for one session as a persistent map of decision tickets and resolves one ticket per session. The map lives in repository files under `docs/decision-maps/<effort>/` by default; issue tracker writes need explicit authorization. It writes planning documents only and returns settled decisions to Codinary or EGM. Adapted from Matt Pocock's skills (MIT) with the notice retained; depends on `grilling` and `domain-modeling`.
+- README states the mission, vision, and current state.
 
 ## [1.4.0] - 2026-10-29
 
