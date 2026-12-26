@@ -113,7 +113,7 @@ The project's own design system overrides every bundled rule. Design guidance ad
 
 The canonical set is extended to 18 by `decision-map`. The earlier COMPOSE row left Codinary planning with the decision-versus-slice distinction and rejected the tracker map, issue and branch automation, and an alternative orchestrator. No remaining skill kept decisions across sessions: `grilling` settles what one conversation can hold, `egm-brainstorm` compares approaches for one design, and Codinary plans slices inside one delivery run.
 
-The adopted skill removes each rejected behavior. The map lives in repository files by default. Issue tracker writes happen only when the user names the tracker and authorizes them. It pushes no branch, makes no commit, and changes no production source. It calls `grilling` and `domain-modeling` for decisions and never delegates implementation, so Codinary remains the only delivery owner.
+The adopted skill removes each rejected behavior. The map lives in repository files by default. Issue tracker writes happen only when the user names the tracker and authorizes them. It pushes no branch, makes no commit, and changes no production source. It calls `grilling` and `domain-modeling` for decisions, routes approach comparisons to `egm-brainstorm` instead of performing them, and never delegates implementation, so Codinary remains the only delivery owner.
 
 | Overlap test | Answer |
 | --- | --- |

@@ -81,9 +81,12 @@ A ticket is either worked with a human or driven by the agent alone. A human-wor
 | Type | Worked by | Use when | Resolved by |
 | --- | --- | --- | --- |
 | `grilling` | Human and agent | A decision needs the human. This is the default. | The `grilling` skill, with `domain-modeling` for terms and durable decisions |
+| `approach` | Human and agent | The question is which architectural approach to take | The `egm-brainstorm` skill, run by the user on the ticket's question. The answer records the chosen approach and links its concepts brief |
 | `research` | Agent alone | A decision waits on a fact from outside the working directory: documentation, a third-party API, a specification | Reading primary sources and writing cited findings to the ticket's research file |
 | `prototype` | Human and agent | "How should it look" or "how should it behave" is the question | A cheap, rough artifact to react to, saved under the map's assets and linked from the ticket |
 | `task` | Either | Manual work must happen before a decision can be made, such as provisioning access so an API can be judged | Doing the work, or handing the human a precise checklist. The answer records what was done and the facts later tickets depend on |
+
+This skill never compares architectural approaches itself. That comparison belongs to `egm-brainstorm`, which is invoked explicitly, so an `approach` ticket stops the session and asks the user to run it. If `egm-brainstorm` is not installed, the ticket is blocked.
 
 A prototype is throwaway. It stays inside the map's assets directory and never enters production source paths. Turning a prototype into shipped code is delivery and belongs to `codinary`.
 
@@ -129,6 +132,6 @@ Resolve at most one ticket per session. Research tickets are the exception. Othe
 
 ## Completion
 
-The map is complete when no open ticket remains and **Not yet specified** is empty. Report the destination reached, the decisions by name, the items ruled out of scope, and the recommended next owner: `codinary` with the settled decisions as its brief, or `egm-draft` when the effort still needs a reviewable design.
+The map is complete when no open ticket remains and **Not yet specified** is empty. Report the destination reached, the decisions by name, and the items ruled out of scope, then name the next stage. These are consecutive stages with different owners, not alternatives: `egm-draft` writes the design when the destination needs a reviewable specification, and `codinary` implements once any required design is approved. An effort that needs no design document goes to `codinary` directly.
 
 A map with open tickets is not complete. Report it as in progress, with the frontier by name. A ticket that cannot be resolved because a human, tool, source, or authorization is missing is reported as blocked, with the missing prerequisite named.

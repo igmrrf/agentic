@@ -80,7 +80,7 @@ A new, empty repository skips `egm-bootstrap` and starts `CONTEXT.md` when the f
 
 Run `grilling` on the idea. It asks every currently answerable question in one round with a recommended answer, finds facts in the repository itself, and repeats until no decision is left assumed.
 
-When the effort is too large for one session, start with `decision-map` instead. It charts the open decisions as tickets in repository files, keeps what cannot be stated yet as fog, and resolves one ticket per session, calling `grilling` and `domain-modeling` for the decisions that need you. It writes planning documents only. When no ticket is left, take the settled decisions to Step 4 or Step 7.
+When the effort is too large for one session, start with `decision-map` instead. It charts the open decisions as tickets in repository files, keeps what cannot be stated yet as fog, and resolves one ticket per session, calling `grilling` and `domain-modeling` for the decisions that need you and sending approach questions to `egm-brainstorm`. It writes planning documents only. When no ticket is left, take the settled decisions to Step 4 or Step 7.
 
 Put user-facing outcomes into the criteria here: who uses the feature, what they see on success, on empty data, on error, and how they recover. Later steps verify what is written at this step and nothing else.
 

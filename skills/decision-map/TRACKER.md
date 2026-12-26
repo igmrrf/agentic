@@ -36,7 +36,7 @@ Blocked by: 02, 05
 <written on resolution>
 ```
 
-`Type` is one of `grilling`, `research`, `prototype`, `task`. `Status` is one of `open`, `claimed`, `resolved`, `out-of-scope`. Omit `Blocked by` when nothing blocks the ticket.
+`Type` is one of `grilling`, `approach`, `research`, `prototype`, `task`. `Status` is one of `open`, `claimed`, `resolved`, `out-of-scope`. Omit `Blocked by` when nothing blocks the ticket.
 
 ### Operations
 
