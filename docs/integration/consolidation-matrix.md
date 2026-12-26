@@ -117,10 +117,10 @@ The adopted skill removes each rejected behavior. The map lives in repository fi
 
 | Overlap test | Answer |
 | --- | --- |
-| Trigger | Clear: explicit invocation only, for an effort that exceeds one session |
+| Trigger | Clear: selected only for an effort whose decisions exceed one session; decisions that fit one conversation go to `grilling` |
 | Artifact | Clear: no other skill produces a persistent map of decision tickets |
 | Authority | Clear: planning documents only; standards, design documents, source and release stay with their owners |
-| Reference | Not a reference: it holds state across sessions and has its own explicit entry point, while `grilling` is model-invoked and bounded to one conversation |
+| Reference | Not a reference: it holds state across sessions, while `grilling` is bounded to one conversation |
 | Name | Not an alias of an existing skill |
 | Preference | Produces artifacts |
 | Orchestration | Sequences requirements specialists only; no implementation, review or release delegation |

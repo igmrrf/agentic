@@ -1,7 +1,6 @@
 ---
 name: charting
-description: Plan an effort too large or too uncertain for one agent session as a persistent map of decision tickets, then resolve one ticket per session until nothing is left to decide. Use when the user invokes /charting or /agentic:charting with a loose idea to chart, or with an existing map to continue.
-disable-model-invocation: true
+description: Plan an effort too large or too uncertain for one agent session as a persistent map of decision tickets, then resolve one ticket per session until nothing is left to decide. Use when the user names charting or gives an existing map to continue, or when the open decisions of an effort will not fit one session. Decisions that fit one conversation belong to grilling.
 ---
 
 # Charting

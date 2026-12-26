@@ -81,7 +81,7 @@ ADOPT requires all of these.
 4. **Bounded authority.** It states what it may change and names the owner it returns to. A specialist returns results to its caller and never launches delivery.
 5. **Honest failure behaviour.** It says what happens when a prerequisite is missing. Missing capability is reported as blocked, never as passed.
 6. **Standalone install.** It works when installed alone. Declare real installation prerequisites in `dependencies`; put optional pointers in `relatedSkills`.
-7. **Invocation policy chosen.** Orchestrators, setup-style writers, and persistent modes set `disable-model-invocation: true`. Specialists that act only within the scope their caller authorized may be model-invoked. `egm-brainstorm` is model-invoked on that basis: it writes one concepts brief and approves nothing.
+7. **Invocation policy chosen.** Skills are model-invoked by default, so that another skill can call them. Set `disable-model-invocation: true` only for a skill that rewrites repository configuration or persists a mode; today that is `setup` and `caveman`. A model-invoked description states its own trigger and names the neighbour that owns the adjacent request, because the description is the only thing that keeps two skills from matching one request. `tests/integration/registry.test.mjs` pins which skills are explicit.
 8. **Clean provenance.** Upstream material has a pinned revision, a compatible licence, retained notices, and digest records.
 
 ## Step 6: Build
@@ -151,7 +151,7 @@ The left column cannot detect redundancy. The overlap tests in step 3 are the co
 
 **An interface-design skill.** Generating interface code changes source, so the authority test fails for any standalone generative skill. A critique that runs on the built product overlaps Codinary's reviewer. Disposition: COMPOSE. Design direction and rules were added as Codinary references selected per surface, and the critique became a reviewer pass, with upstream material vendored under its licences. A standalone skill would be reconsidered only for critiquing mockups in design-only routes that never load Codinary.
 
-**A multi-session planning skill.** First recorded as COMPOSE: its slice and dependency techniques went into a Codinary planning reference, and its tracker automation was rejected. That left no owner for decisions that span sessions. The proposal was reopened with the rejected parts removed: repository files by default, tracker writes only on explicit authorization, no branches or commits, and no delivery. Trigger, artifact, and deletion tests were then clear, and it sequences only requirements specialists, never implementation. Disposition: ADOPT as `charting`, invoked explicitly.
+**A multi-session planning skill.** First recorded as COMPOSE: its slice and dependency techniques went into a Codinary planning reference, and its tracker automation was rejected. That left no owner for decisions that span sessions. The proposal was reopened with the rejected parts removed: repository files by default, tracker writes only on explicit authorization, no branches or commits, and no delivery. Trigger, artifact, and deletion tests were then clear, and it sequences only requirements specialists, never implementation. Disposition: ADOPT as `charting`.
 
 **A shorter name for `diagnosing-bugs`.** Name test: it is an alias. Add `debug` to that entry's `aliases`, regenerate, and create no directory.
 
