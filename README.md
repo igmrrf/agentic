@@ -12,7 +12,7 @@ One engineering system that travels with you. The same standards and workflows a
 
 ## Current state
 
-Version **1.4.0** (2026-10-29). See the [changelog](CHANGELOG.md).
+Version **1.5.0** (2026-12-27). See the [changelog](CHANGELOG.md).
 
 - **17 skills** released, covering setup, requirements, design review, delivery, testing, debugging, code review, and security.
 - **7 languages** with standards, toolchain configuration, and CI templates: Rust, Go, TypeScript, Python, Lua, Swift, and Kotlin.
