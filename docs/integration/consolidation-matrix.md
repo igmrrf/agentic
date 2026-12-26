@@ -41,7 +41,7 @@ Paths below are relative to `skills/` in the pinned Matt source. Behavioral inpu
 | `engineering/to-spec` | COMPOSE | Capture requirements, scope and tests in existing brief/design artifacts; EGM owns complex specs; reject automatic issue publishing and parallel spec truth |
 | `engineering/to-tickets` | COMPOSE | Codinary planning reference: complete demoable slices, real blocking edges and expansion/contraction when necessary; no tracker publishing subsystem |
 | `engineering/triage` | DEFER | Issue/PR labels, comments and closure are valuable but externally mutating and require tracker configuration absent from current integration |
-| `engineering/wayfinder` | COMPOSE, then ADOPT as `decision-map` | Decision-versus-slice distinction stays composed in Codinary planning. The persistent map is adopted as `decision-map`; see [multi-session decision planning](#multi-session-decision-planning-2026-12-26). Research branch pushes, automatic tracker writes and any delivery role remain rejected |
+| `engineering/wayfinder` | COMPOSE, then ADOPT as `charting` | Decision-versus-slice distinction stays composed in Codinary planning. The persistent map is adopted as `charting`; see [multi-session decision planning](#multi-session-decision-planning-2026-12-26). Research branch pushes, automatic tracker writes and any delivery role remain rejected |
 | `engineering/wizard` | DEFER | Human-only operational setup useful later; bundled secret-handling shell library needs isolated review and explicit procedure scope |
 | `productivity/grill-me` | COMPOSE | Optional alias to `grilling` in registry/docs only; one interview implementation |
 | `productivity/grilling` | ADOPT | One standalone requirements specialist; inspect available facts, resolve decision frontier, honor scope/authorization and capture downstream criteria |
@@ -111,7 +111,7 @@ The project's own design system overrides every bundled rule. Design guidance ad
 
 ## Multi-session decision planning (2026-12-26)
 
-The canonical set is extended to 18 by `decision-map`. The earlier COMPOSE row left Codinary planning with the decision-versus-slice distinction and rejected the tracker map, issue and branch automation, and an alternative orchestrator. No remaining skill kept decisions across sessions: `grilling` settles what one conversation can hold, `egm-brainstorm` compares approaches for one design, and Codinary plans slices inside one delivery run.
+The canonical set is extended to 18 by `charting`. The earlier COMPOSE row left Codinary planning with the decision-versus-slice distinction and rejected the tracker map, issue and branch automation, and an alternative orchestrator. No remaining skill kept decisions across sessions: `grilling` settles what one conversation can hold, `egm-brainstorm` compares approaches for one design, and Codinary plans slices inside one delivery run.
 
 The adopted skill removes each rejected behavior. The map lives in repository files by default. Issue tracker writes happen only when the user names the tracker and authorizes them. It pushes no branch, makes no commit, and changes no production source. It calls `grilling` and `domain-modeling` for decisions, routes approach comparisons to `egm-brainstorm` instead of performing them, and never delegates implementation, so Codinary remains the only delivery owner.
 

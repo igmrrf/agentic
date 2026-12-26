@@ -62,7 +62,7 @@ TDD guides behavior tests; diagnosing-bugs investigates causes; code-review chec
 
 The [end-to-end workflow](workflow.md) orders every skill into one path and states the gate for each step.
 
-Use `grilling` to clarify uncertain requirements. For an effort too large or uncertain for one session, use `decision-map` to chart the open decisions and resolve one per session. For substantial architecture work, use `egm-brainstorm` for alternatives, `egm-draft` for a design, and `egm-review` for independent critique. Codinary remains the implementation entry point.
+Use `grilling` to clarify uncertain requirements. For an effort too large or uncertain for one session, use `charting` to chart the open decisions and resolve one per session. For substantial architecture work, use `egm-brainstorm` for alternatives, `egm-draft` for a design, and `egm-review` for independent critique. Codinary remains the implementation entry point.
 
 EGM creates and reviews design documentation. A clean review is separate from human approval. Approved-design intake has a signed handoff contract; ordinary implementation requests do not need it. See [architecture](integration/architecture.md) and [handoff requirements](integration/handoff-contract.md).
 

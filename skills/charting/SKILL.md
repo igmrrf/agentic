@@ -1,10 +1,10 @@
 ---
-name: decision-map
-description: Plan an effort too large or too uncertain for one agent session as a persistent map of decision tickets, then resolve one ticket per session until nothing is left to decide. Use when the user invokes /decision-map or /agentic:decision-map with a loose idea to chart, or with an existing map to continue.
+name: charting
+description: Plan an effort too large or too uncertain for one agent session as a persistent map of decision tickets, then resolve one ticket per session until nothing is left to decide. Use when the user invokes /charting or /agentic:charting with a loose idea to chart, or with an existing map to continue.
 disable-model-invocation: true
 ---
 
-# Decision map
+# Charting
 
 > Adapted by Agentic from Matt Pocock's skills (MIT): storage defaults to repository files, tracker writes need explicit authorization, and the result returns to its caller.
 
@@ -22,7 +22,7 @@ The pull to start building is the signal that the map has reached its edge. Stop
 
 ## Storage
 
-The map lives in repository files by default, under `docs/decision-maps/<effort>/`. Read [TRACKER.md](TRACKER.md) for the file layout and for every map operation named below: create, claim, block, find the frontier, and resolve.
+The map lives in repository files by default, under `docs/charting/<effort>/`. Read [TRACKER.md](TRACKER.md) for the file layout and for every map operation named below: create, claim, block, find the frontier, and resolve.
 
 An issue tracker may hold the map instead only when the user names the tracker and authorizes issue writes for this effort. Without that authorization, use repository files and say so. A missing tracker tool is reported as blocked, never worked around by writing somewhere the user did not name.
 

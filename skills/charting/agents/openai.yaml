@@ -1,5 +1,5 @@
 interface:
-  display_name: "Decision Map"
+  display_name: "Charting"
   short_description: "Multi-session decision planning map"
 policy:
   allow_implicit_invocation: false

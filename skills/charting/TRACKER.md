@@ -9,7 +9,7 @@ A decision map needs six operations: create the map, create a ticket, block a ti
 Use this layout unless the repository already keeps planning notes somewhere else. In that case follow the existing convention and state the location.
 
 ```text
-docs/decision-maps/<effort>/
+docs/charting/<effort>/
   map.md
   tickets/NN-<slug>.md
   research/NN-<slug>.md
@@ -62,16 +62,16 @@ Use a tracker only when the user names it and authorizes issue writes for this e
 
 | Operation | Tracker equivalent |
 | --- | --- |
-| Create the map | One issue holding the map body, labelled `decision-map:map`. |
-| Create a ticket | A child issue of the map, labelled `decision-map:<type>`. Where the tracker has no parent and child relation, list the child in the map body and put `Part of <map>` at the top of the child. |
+| Create the map | One issue holding the map body, labelled `charting:map`. |
+| Create a ticket | A child issue of the map, labelled `charting:<type>`. Where the tracker has no parent and child relation, list the child in the map body and put `Part of <map>` at the top of the child. |
 | Block | The tracker's native dependency relation, so the frontier is visible in the tracker's own interface. Fall back to a `Blocked by:` line at the top of the body only when the tracker has none. |
 | Find the frontier | The map's open children with no open blocker and no assignee, in map order. |
 | Claim | Assign the ticket to the person driving the map. This is the session's first write. |
 | Resolve | Post the answer as a comment, close the issue, then add one line with a link under **Decisions so far** in the map issue. |
 | Rule out of scope | Close the issue, then add one line with the reason under **Out of scope** in the map issue. |
 
-Map and ticket issues carry only `decision-map:` labels. They are decisions, not implementation work, so they never take a triage or ready-for-implementation label.
+Map and ticket issues carry only `charting:` labels. They are decisions, not implementation work, so they never take a triage or ready-for-implementation label.
 
-Research findings and prototype artifacts still live in repository files under `docs/decision-maps/<effort>/` and are linked from the issue. The skill pushes no branch and opens no pull request.
+Research findings and prototype artifacts still live in repository files under `docs/charting/<effort>/` and are linked from the issue. The skill pushes no branch and opens no pull request.
 
 If the authorized tracker tool is missing, unauthenticated, or lacks a required operation, report the operation as blocked. Do not switch storage silently part-way through an effort.

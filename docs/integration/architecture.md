@@ -14,7 +14,7 @@ A complex migration can now move through grilling requirements, EGM brainstorm/d
 | --- | --- |
 | Standards, configs, setup | CODING.md, seven language directories, scripts/init.sh and scripts/lib/init |
 | Requirements | skills/grilling, alias grill-me; domain-modeling CONTEXT/ADR conventions |
-| Multi-session decision planning | skills/decision-map; planning documents only, returns settled decisions to its caller |
+| Multi-session decision planning | skills/charting; planning documents only, returns settled decisions to its caller |
 | Architecture and design review | Seven skills/egm-* entrypoints, framework/egm resources |
 | Delivery, implementation delegation, independent QA/release | skills/codinary and existing roles/verification references |
 | Behavioral verification specialists | Existing tdd, diagnosing-bugs, code-review |
@@ -23,7 +23,7 @@ A complex migration can now move through grilling requirements, EGM brainstorm/d
 | New metadata gap | registry/skills.json, lib/registry.mjs, scripts/registry.mjs |
 | New approved-design gap | lib/handoff, bin/handoff.mjs; optional Codinary intake reference |
 
-The [Caveman/Security Audit boundary](caveman-security-audit.md) extends this architecture to 17 canonical skills; `decision-map` is the 18th. Focused security guidance participates in existing scoped work. Full audits retain their six-phase independent workflow and records; findings do not authorize source edits, establish delivery success, or reset Codinary's fix budget. Caveman changes conversational presentation only.
+The [Caveman/Security Audit boundary](caveman-security-audit.md) extends this architecture to 17 canonical skills; `charting` is the 18th. Focused security guidance participates in existing scoped work. Full audits retain their six-phase independent workflow and records; findings do not authorize source edits, establish delivery success, or reset Codinary's fix budget. Caveman changes conversational presentation only.
 
 ## Alternatives and selected composition
 

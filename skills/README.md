@@ -15,7 +15,7 @@ Skill | Focus | Description
 [`diagnosing-bugs`](./diagnosing-bugs/SKILL.md) | Systematic Debugging | Scientific root-cause isolation, feedback loop construction, and bisection for hard bugs and performance regressions.
 [`codebase-design`](./codebase-design/SKILL.md) | Deep Module Architecture | Shared vocabulary for designing deep interfaces, identifying seam locations, and applying "design-it-twice".
 [`domain-modeling`](./domain-modeling/SKILL.md) | Domain Models & ADRs | Domain-driven vocabulary generation, Architecture Decision Records (ADRs), and context boundary mapping.
-[`decision-map`](./decision-map/SKILL.md) | Multi-Session Planning | Charts an effort too large for one session as a persistent map of decision tickets and resolves one per session. Planning documents only; tracker writes need explicit authorization. Invoke explicitly.
+[`charting`](./charting/SKILL.md) | Multi-Session Planning | Charts an effort too large for one session as a persistent map of decision tickets and resolves one per session. Planning documents only; tracker writes need explicit authorization. Invoke explicitly.
 [`caveman`](./caveman/SKILL.md) | Optional Presentation | Explicit conversational mode, session persistence and truthful status; technical payload and full artifacts preserved.
 [`security-audit`](./security-audit/SKILL.md) | Security Guidance & Audits | Focused guidance or an explicitly requested six-phase independent audit with coverage, validators and verified records.
 
@@ -41,7 +41,7 @@ Before proposing a skill, run the overlap tests in [adding a skill](../docs/addi
 | Command | Purpose |
 | --- | --- |
 | grilling (legacy installer alias grill-me) | One requirements interview with traceable criteria |
-| decision-map | Persistent decision tickets for an effort that spans sessions |
+| charting | Persistent decision tickets for an effort that spans sessions |
 | egm-brainstorm | Problem framing and architectural alternatives |
 | egm-draft | Feature specification and detailed implementation plan |
 | egm-review | Five-stage fresh review or selected preset/stage |
@@ -52,7 +52,7 @@ Before proposing a skill, run the overlap tests in [adding a skill](../docs/addi
 
 Codinary owns implementation and independent source/runtime QA. EGM owns design/documentation only. A clean design review is not human approval. Small direct work remains unchanged; complex approved-design intake is optional and fails closed when invalid. See the [architecture/routing table](../docs/integration/architecture.md), [handoff contract](../docs/integration/handoff-contract.md) and [compatibility evidence](../docs/integration/compatibility-matrix.md).
 
-All seven EGM skill directories and Codinary's optional intake contain generated self-contained bundles. Install one EGM skill through any directory-copy channel and its complete personas/rubrics/adapters/notices remain available. Third-party selected TDD installation must also include codebase-design if the tool ignores dependencies.txt; selected decision-map installation must likewise include grilling, domain-modeling and egm-brainstorm. The native installer resolves dependency closure; uninstall keeps dependencies and existing workspace configuration.
+All seven EGM skill directories and Codinary's optional intake contain generated self-contained bundles. Install one EGM skill through any directory-copy channel and its complete personas/rubrics/adapters/notices remain available. Third-party selected TDD installation must also include codebase-design if the tool ignores dependencies.txt; selected charting installation must likewise include grilling, domain-modeling and egm-brainstorm. The native installer resolves dependency closure; uninstall keeps dependencies and existing workspace configuration.
 
 Use `node bin/agentic.js registry list` for exact contracts, permissions, failure behavior and aliases. EGM presets interactive/uninterrupted run 5–9; feature_spec runs 5–8; implementation runs 9; individual string stages 5–9 remain callable. Claude plugin users have nine thin personas registered once; standalone copies use a fresh general agent loading the canonical persona. No duplicate plugin identity is registered. Read-only restrictions are advisory unless enforced by the host.
 
