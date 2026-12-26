@@ -1,5 +1,3 @@
 interface:
   display_name: "Codinary"
   short_description: "Sole engineering delivery orchestrator"
-policy:
-  allow_implicit_invocation: false

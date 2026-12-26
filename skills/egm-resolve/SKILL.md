@@ -1,11 +1,10 @@
 ---
 name: egm-resolve
 license: Apache-2.0
-description: "Evaluate architectural review findings and apply authorized document repairs."
-disable-model-invocation: true
+description: "Evaluate architectural review findings and apply authorized document repairs. Use when the user names egm-resolve or a design review report has findings that need dispositions."
 ---
 
-> Modified by Agentic, 2026-10-28: adapted ownership, bounded execution, runtime permissions, local paths, and human approval. Derived from Google EGM (Apache-2.0).
+> Modified by Agentic, 2026-10-28: adapted ownership, bounded execution, runtime permissions, local paths, and human approval; 2026-12-26: model invocation allowed within the scope its caller authorized. Derived from Google EGM (Apache-2.0).
 
 # egm-resolve
 

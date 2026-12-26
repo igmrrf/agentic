@@ -1,11 +1,10 @@
 ---
 name: egm-review-loop
 license: Apache-2.0
-description: "Run a bounded antagonistic document review and resolution loop."
-disable-model-invocation: true
+description: "Run a bounded antagonistic document review and resolution loop. Use when the user names egm-review-loop or asks for repeated review rounds on a design document until it is clean. A single review pass belongs to egm-review."
 ---
 
-> Modified by Agentic, 2026-10-28: adapted ownership, bounded execution, runtime permissions, local paths, and human approval. Derived from Google EGM (Apache-2.0).
+> Modified by Agentic, 2026-10-28: adapted ownership, bounded execution, runtime permissions, local paths, and human approval; 2026-12-26: model invocation allowed within the scope its caller authorized. Derived from Google EGM (Apache-2.0).
 
 # egm-review-loop
 

@@ -1,7 +1,6 @@
 ---
 name: codinary
-description: "Deliver software tasks from acceptance criteria through implementation, independent review, automated tests, live product verification, and production readiness, with at most two fix cycles."
-disable-model-invocation: true
+description: "Deliver software tasks from acceptance criteria through implementation, independent review, automated tests, live product verification, and production readiness, with at most two fix cycles. Use when the user names codinary, or when a source change with settled scope is handed to it for delivery. Unsettled requirements, diagnosis without a fix, and design documents belong to their own skills."
 ---
 
 # Codinary

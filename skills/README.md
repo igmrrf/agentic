@@ -15,7 +15,7 @@ Skill | Focus | Description
 [`diagnosing-bugs`](./diagnosing-bugs/SKILL.md) | Systematic Debugging | Scientific root-cause isolation, feedback loop construction, and bisection for hard bugs and performance regressions.
 [`codebase-design`](./codebase-design/SKILL.md) | Deep Module Architecture | Shared vocabulary for designing deep interfaces, identifying seam locations, and applying "design-it-twice".
 [`domain-modeling`](./domain-modeling/SKILL.md) | Domain Models & ADRs | Domain-driven vocabulary generation, Architecture Decision Records (ADRs), and context boundary mapping.
-[`charting`](./charting/SKILL.md) | Multi-Session Planning | Charts an effort too large for one session as a persistent map of decision tickets and resolves one per session. Planning documents only; tracker writes need explicit authorization. Invoke explicitly.
+[`charting`](./charting/SKILL.md) | Multi-Session Planning | Charts an effort too large for one session as a persistent map of decision tickets and resolves one per session. Planning documents only; tracker writes need explicit authorization.
 [`caveman`](./caveman/SKILL.md) | Optional Presentation | Explicit conversational mode, session persistence and truthful status; technical payload and full artifacts preserved.
 [`security-audit`](./security-audit/SKILL.md) | Security Guidance & Audits | Focused guidance or an explicitly requested six-phase independent audit with coverage, validators and verified records.
 

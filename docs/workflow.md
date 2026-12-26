@@ -20,27 +20,27 @@ Each responsibility has exactly one owner. The path below works because no two s
 
 ## Skill map
 
-"Explicit" skills run only when you name them. "Auto" skills may also be selected by the agent when a request matches.
+"Explicit" skills run only when you name them. "Auto" skills may also be selected by the agent, or called by another skill, when a request matches. Only `setup`, which rewrites repository configuration, and `caveman`, which persists a mode, are explicit. Being selected grants a skill no authority beyond what the request gave.
 
 | Step | Skill | Invocation | Produces |
 | --- | --- | --- | --- |
 | 1 | [`setup`](../skills/setup/SKILL.md) | Explicit | Agent rules, linter and formatter configuration, CI workflows |
-| 2 | [`egm-bootstrap`](../skills/egm-bootstrap/SKILL.md) | Explicit | Source-grounded component contracts, blueprint links, evidence manifest |
+| 2 | [`egm-bootstrap`](../skills/egm-bootstrap/SKILL.md) | Auto | Source-grounded component contracts, blueprint links, evidence manifest |
 | 2 | [`domain-modeling`](../skills/domain-modeling/SKILL.md) | Auto | `CONTEXT.md` glossary, ADRs under `docs/adr/` |
-| 3 | [`charting`](../skills/charting/SKILL.md) | Explicit | `map.md` and decision tickets under `docs/charting/<effort>/`, resolved one per session |
+| 3 | [`charting`](../skills/charting/SKILL.md) | Auto | `map.md` and decision tickets under `docs/charting/<effort>/`, resolved one per session |
 | 3 | [`grilling`](../skills/grilling/SKILL.md) | Auto | Requirements brief with stable requirement IDs and acceptance criteria |
 | 4 | [`egm-brainstorm`](../skills/egm-brainstorm/SKILL.md) | Auto | `concepts_brief.md`: alternatives, trade-offs, decisions needing a human |
 | 4 | [`codebase-design`](../skills/codebase-design/SKILL.md) | Auto | Module interface and seam decisions |
-| 4 | [`egm-draft`](../skills/egm-draft/SKILL.md) | Explicit | Feature specification plus detailed implementation plan, status draft |
-| 5 | [`egm-review`](../skills/egm-review/SKILL.md) | Explicit | Per-stage reports and `consolidated_review_report.md` |
-| 5 | [`egm-resolve`](../skills/egm-resolve/SKILL.md) | Explicit | Finding dispositions and authorized document repairs |
-| 5 | [`egm-review-loop`](../skills/egm-review-loop/SKILL.md) | Explicit | Review rounds until two consecutive clean rounds or the five-round cap |
-| 7 | [`codinary`](../skills/codinary/SKILL.md) | Explicit | `brief.md`, `ledger.md`, reviews, evidence, `summary.md`, working software |
+| 4 | [`egm-draft`](../skills/egm-draft/SKILL.md) | Auto | Feature specification plus detailed implementation plan, status draft |
+| 5 | [`egm-review`](../skills/egm-review/SKILL.md) | Auto | Per-stage reports and `consolidated_review_report.md` |
+| 5 | [`egm-resolve`](../skills/egm-resolve/SKILL.md) | Auto | Finding dispositions and authorized document repairs |
+| 5 | [`egm-review-loop`](../skills/egm-review-loop/SKILL.md) | Auto | Review rounds until two consecutive clean rounds or the five-round cap |
+| 7 | [`codinary`](../skills/codinary/SKILL.md) | Auto | `brief.md`, `ledger.md`, reviews, evidence, `summary.md`, working software |
 | 7 | [`tdd`](../skills/tdd/SKILL.md) | Auto | Behavior tests at agreed seams, written red before green |
 | 7 | [`diagnosing-bugs`](../skills/diagnosing-bugs/SKILL.md) | Auto | Reproducing loop, proven cause, regression test |
 | 8 | [`security-audit`](../skills/security-audit/SKILL.md) | Auto (guidance); full audit on explicit request | Guidance, or `findings.json`, coverage ledger, and reports |
 | 9 | [`code-review`](../skills/code-review/SKILL.md) | Auto | Standards report and Spec report for a diff |
-| 11 | [`egm-drift-report`](../skills/egm-drift-report/SKILL.md) | Explicit | `drift_report.md` |
+| 11 | [`egm-drift-report`](../skills/egm-drift-report/SKILL.md) | Auto | `drift_report.md` |
 | Any | [`caveman`](../skills/caveman/SKILL.md) | Explicit | Terse conversation; artifacts stay complete |
 
 ## Choose a route
@@ -220,6 +220,11 @@ Interface design has no separate skill. It is part of Codinary: the implementer 
 | If you are choosing between | Use the first when | Use the second when |
 | --- | --- | --- |
 | `grilling` and `egm-brainstorm` | The requirements themselves are unsettled | Requirements are settled and the approach is not |
+| `egm-brainstorm` and `egm-draft` | The approach is still open and alternatives need comparing | The approach is chosen and it needs a reviewable specification |
+| `code-review` and `egm-review` | The subject is a source diff | The subject is a design document |
+| `code-review` and `egm-drift-report` | One change is checked against its specification | Whole documents are checked against the current implementation |
+| `egm-review` and `egm-review-loop` | One review pass is wanted | Rounds should repeat until the document is clean |
+| `diagnosing-bugs` and `codinary` | The cause is wanted, with no fix yet | The fix should be delivered and verified |
 | `grilling` and `charting` | The open decisions fit one conversation | The decisions span sessions and some cannot be stated yet |
 | `charting` and Codinary planning | The work is deciding what to build | The decisions are settled and the work is ordering implementation slices |
 | `codebase-design` and `egm-draft` | The question is one module's interface or seam | The question spans a feature or system and needs a reviewable specification |

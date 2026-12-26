@@ -16,6 +16,11 @@ test('all canonical metadata, complete bundles and marketplace agree', async () 
   await validateRegistry(ROOT, registry);
 });
 
+test('only configuration writers and persistent modes are explicit', () => {
+  const explicit = registry.skills.filter((skill) => !skill.modelInvoked).map((skill) => skill.id);
+  assert.deepEqual(explicit, ['caveman', 'setup']);
+});
+
 const mutations = [
   [
     'duplicate ID',

@@ -1,11 +1,10 @@
 ---
 name: egm-draft
 license: Apache-2.0
-description: "Draft a self-contained architecture specification from requirements."
-disable-model-invocation: true
+description: "Draft a self-contained architecture specification from requirements. Use when the user names egm-draft, or when requirements and approach are settled and a design document, feature specification, or implementation plan is needed. One durable decision belongs to domain-modeling; an unsettled approach belongs to egm-brainstorm."
 ---
 
-> Modified by Agentic, 2026-10-28: adapted ownership, bounded execution, runtime permissions, local paths, and human approval. Derived from Google EGM (Apache-2.0).
+> Modified by Agentic, 2026-10-28: adapted ownership, bounded execution, runtime permissions, local paths, and human approval; 2026-12-26: model invocation allowed within the scope its caller authorized. Derived from Google EGM (Apache-2.0).
 
 # egm-draft
 

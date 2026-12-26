@@ -1,7 +1,7 @@
 ---
 name: egm-brainstorm
 license: Apache-2.0
-description: "Explore architectural alternatives and record a concepts brief. Use when requirements are settled and the approach is not: the user asks to brainstorm an architecture or compare design approaches, or a charting approach ticket needs resolving."
+description: "Explore architectural alternatives and record a concepts brief. Use when the user names egm-brainstorm, when requirements are settled and the approach is not, or when a charting approach ticket needs resolving. Unsettled requirements belong to grilling; the interface of one module belongs to codebase-design."
 ---
 
 > Modified by Agentic, 2026-10-28: adapted ownership, bounded execution, runtime permissions, local paths, and human approval; 2026-12-26: model invocation allowed within the scope its caller authorized. Derived from Google EGM (Apache-2.0).

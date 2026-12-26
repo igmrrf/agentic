@@ -1,11 +1,10 @@
 ---
 name: egm-review
 license: Apache-2.0
-description: "Review a design through five independent Goldfish stages."
-disable-model-invocation: true
+description: "Review a design through five independent Goldfish stages. Use when the user names egm-review or asks for a design document, specification, or implementation plan to be reviewed. Source diffs belong to code-review."
 ---
 
-> Modified by Agentic, 2026-10-28: adapted ownership, bounded execution, runtime permissions, local paths, and human approval. Derived from Google EGM (Apache-2.0).
+> Modified by Agentic, 2026-10-28: adapted ownership, bounded execution, runtime permissions, local paths, and human approval; 2026-12-26: model invocation allowed within the scope its caller authorized. Derived from Google EGM (Apache-2.0).
 
 # egm-review
 

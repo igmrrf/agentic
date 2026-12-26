@@ -14,7 +14,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- `egm-brainstorm` may now be model-invoked, so a `charting` approach ticket can call it. Its description names when to use it. The other six EGM skills stay explicit.
+- Skills are now model-invoked by default so that one skill can call another: `codinary`, `charting`, and all seven `egm-*` skills no longer set `disable-model-invocation`. Each description states its trigger and names the neighbour that owns the adjacent request. `setup` and `caveman` stay explicit, and a test pins that.
 
 ## [1.4.0] - 2026-10-29
 
