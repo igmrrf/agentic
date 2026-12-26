@@ -91,3 +91,20 @@ Implementation begins only after this inventory/selection record and the archite
 ## Specialist extension (2026-10-29)
 
 The 15-skill baseline above is extended to 17 by [Caveman and Security Audit](caveman-security-audit.md). Adopt Caveman core presentation only; exclude its infrastructure and alternate skill aliases. Adopt the complete Security Audit standalone directory, including phases, all attack companions, validators, schema and tests. Compose security guidance with scoped engineering and keep full audit records separate. Codinary ownership, budgets, review-only scope, QA and release authorization remain unchanged.
+
+## Interface design composition (2026-12-26)
+
+Interface design is composed into Codinary instead of being registered as a skill; the canonical set stays at 17. Codinary's discovery step decides whether design work is in scope and selects sources per affected surface, in the same manner as platform verification. The implementer and fixer read the selected sources; the independent reviewer runs the critique passes and records them under the existing review contract.
+
+| Source | Disposition | Canonical owner / rationale |
+| --- | --- | --- |
+| Anthropic `frontend-design` | COMPOSE | `skills/codinary/references/design/web-direction.md`; generative direction belongs to the owner of source changes |
+| Vercel Web Interface Guidelines | COMPOSE | `design/web-interface.md`; web rules for implementer and reviewer |
+| Impeccable `ios.md`, `android.md` | COMPOSE | `design/ios.md`, `design/android.md`; native platform rules |
+| Impeccable `critique-rubric.md` | COMPOSE | `design/critique-heuristics.md`, `design/critique-load-personas.md`; reviewer critique passes |
+| Impeccable commands, engine, hooks, telemetry, agents | REJECT | Second orchestrator and runtime infrastructure |
+| taste-skill, ui-ux-pro-max, interface-design | REJECT | Overlap the adopted direction and rules; preference-driven or script and data dependent |
+| Emil Kowalski design-engineering skills | DEFER | Motion depth beyond the vetted directives in `ui-design.md`; scope far wider than the gap |
+| Standalone `ui-review` skill | DEFER | Only needed for mockup critique in design-only routes that never load Codinary |
+
+The project's own design system overrides every bundled rule. Design guidance adds no verdict, no report namespace and no fix cycle. Aesthetic preference is a low finding.

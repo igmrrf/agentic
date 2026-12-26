@@ -15,7 +15,9 @@ context inheritance, select fresh/minimal context rather than the full transcrip
 
 Every role reads `brief.md`, relevant repository instructions, and `ledger.md`.
 Implementers/reviewers/fixers also read the test/readiness reference and applicable
-platform sections named in the brief. Agents share a workspace: preserve others'
+platform sections named in the brief. When the brief records `ui_design: applicable`,
+implementers and fixers read the `design_sources` it lists as selected by
+[ui-design.md](ui-design.md), and reviewers read [ui-critique.md](ui-critique.md). Agents share a workspace: preserve others'
 edits, work within assigned ownership, and coordinate access to runtime sessions.
 Append a compact timestamped ledger entry on finishing. Store detailed evidence in
 the run directory and return status plus paths in at most 120 words.
@@ -32,8 +34,10 @@ the orchestrator performs final cleanup after successful delivery verification.
 > applicable. Add meaningful tests for changed behavior, respecting explicit test
 > constraints. Run the required pre-release matrix, including actual product
 > launch, interaction, visual inspection, and production build checks for affected
-> platforms. Fix observed in-scope failures before handoff. Record environmental
-> blockers accurately and finish independent work.
+> platforms. For interface work, follow the brief's design sources, letting the
+> project's own design system override bundled rules. Fix observed in-scope
+> failures before handoff. Record environmental blockers accurately and finish
+> independent work.
 >
 > Write `handoff-1.md`: implementation status; changed/created paths and why;
 > criterion-to-evidence mapping; test/build/runtime results and evidence paths;
@@ -52,7 +56,9 @@ the orchestrator performs final cleanup after successful delivery verification.
 > Execute every required matrix check in the active phase against current source/build,
 > including runtime interactions and visual inspection. Examine test assertions
 > for meaningful coverage of changed behavior, error paths, and boundaries. Check
-> applicable repository standards and production readiness. Validate attributed
+> applicable repository standards and production readiness. For interface work,
+> run the design critique passes against the rendered product and record them as
+> checks and findings under this contract. Validate attributed
 > human device or host evidence under the verification reference when personal execution
 > is unavailable; clearly identify its provenance. Investigate failures
 > rather than inferring correctness from an exit code or coverage number alone.

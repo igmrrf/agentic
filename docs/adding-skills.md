@@ -149,7 +149,7 @@ The left column cannot detect redundancy. The overlap tests in step 3 are the co
 
 **A pull-request description skill.** Recorded as DEFER in the consolidation matrix because its secondary sources need licence review and no pull-request workflow was needed for the integration. A new proposal must resolve the licence question and show that it only writes a description from existing evidence. It must not open, merge, or close pull requests, which are release actions under Codinary's authorization rules.
 
-**An interface-design review skill.** Trigger: review or propose a user interface before implementation. No existing skill produces a UI design critique; Codinary verifies accessibility and UX on the built product only, and EGM reviews architecture documents. Trigger, artifact, authority, and deletion tests are clear, so ADOPT is possible. It must be report-only, return to its caller, and state that Codinary still owns the implementation and the live verification.
+**An interface-design skill.** Generating interface code changes source, so the authority test fails for any standalone generative skill. A critique that runs on the built product overlaps Codinary's reviewer. Disposition: COMPOSE. Design direction and rules were added as Codinary references selected per surface, and the critique became a reviewer pass, with upstream material vendored under its licences. A standalone skill would be reconsidered only for critiquing mockups in design-only routes that never load Codinary.
 
 **A shorter name for `diagnosing-bugs`.** Name test: it is an alias. Add `debug` to that entry's `aliases`, regenerate, and create no directory.
 

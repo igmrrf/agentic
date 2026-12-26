@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- Codinary selects interface design sources per affected surface (web, iOS, Android, desktop) during discovery and records them in the brief: the project's own design system first, then a design skill the user named, then bundled references. The independent reviewer runs design critique passes on the running product and records them under the existing review contract. No new skill, verdict, or fix cycle is introduced.
+- Bundled design references adapted from Anthropic `frontend-design` (Apache-2.0), Vercel Web Interface Guidelines (MIT), and Impeccable platform and critique references (Apache-2.0), with licences, notices, and provenance digests.
+- End-to-end workflow guide and skill admission flow with overlap tests.
+
 ## [1.4.0] - 2026-10-29
 
 ### Added

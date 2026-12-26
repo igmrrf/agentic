@@ -82,3 +82,35 @@ test('codinary execution options define role-adapted lazy mode and model-tiered 
   assert.match(codinary.invocation, /lazy/);
   assert.match(codinary.invocation, /sapa/);
 });
+
+test('codinary selects interface design sources per surface and routes critique to the reviewer', async () => {
+  const references = path.join(ROOT, 'skills/codinary/references');
+  const skill = await readFile(path.join(ROOT, 'skills/codinary/SKILL.md'), 'utf8');
+  const roles = await readFile(path.join(references, 'roles.md'), 'utf8');
+  const design = await readFile(path.join(references, 'ui-design.md'), 'utf8');
+  const critique = await readFile(path.join(references, 'ui-critique.md'), 'utf8');
+
+  assert.match(skill, /\[ui-design\.md\]\(references\/ui-design\.md\)/);
+  assert.match(skill, /\[ui-critique\.md\]\(references\/ui-critique\.md\)/);
+  assert.match(roles, /\[ui-design\.md\]\(ui-design\.md\)/);
+  assert.match(roles, /\[ui-critique\.md\]\(ui-critique\.md\)/);
+  for (const field of ['ui_design:', 'surfaces:', 'design_scope:', 'design_sources:']) {
+    assert.ok(design.includes(field), `missing brief field in ui-design.md: ${field}`);
+  }
+  for (const name of ['web-direction', 'web-interface', 'ios', 'android']) {
+    assert.ok(design.includes(`(design/${name}.md)`), `ui-design.md does not route to ${name}`);
+  }
+  for (const name of ['critique-heuristics', 'critique-load-personas', 'web-interface', 'ios', 'android']) {
+    assert.ok(critique.includes(`(design/${name}.md)`), `ui-critique.md does not route to ${name}`);
+  }
+  assert.match(design, /This source always wins/);
+  assert.match(critique, /does not reset or extend the two-fix budget/);
+  for (const name of ['web-direction', 'web-interface', 'ios', 'android', 'critique-heuristics', 'critique-load-personas']) {
+    const content = await readFile(path.join(references, 'design', `${name}.md`), 'utf8');
+    assert.match(content, /Modified by Agentic/, `missing modification notice: ${name}`);
+    assert.ok(content.split('\n').length <= 400, `design reference exceeds size cap: ${name}`);
+  }
+  for (const name of ['NOTICE.txt', 'LICENSE-Upstream-Anthropic-Apache-2.0.txt', 'LICENSE-Upstream-Impeccable-Apache-2.0.txt', 'LICENSE-Upstream-Vercel-MIT.txt']) {
+    await access(path.join(ROOT, 'skills/codinary', name));
+  }
+});

@@ -13,7 +13,7 @@ Each responsibility has exactly one owner. The path below works because no two s
 | Agentic standards (`setup`, `CODING.md`) | Coding rules, linter and formatter configuration, CI | Feature work |
 | Requirements specialists (`grilling`, `domain-modeling`) | Decisions, acceptance criteria, vocabulary, ADRs | Source or release changes |
 | EGM (`egm-*`) | Architecture, design documents, design review | Source changes, human approval |
-| Codinary (`codinary`) | Implementation, independent QA, bounded fixes, release | Design approval |
+| Codinary (`codinary`) | Implementation, interface design and critique, independent QA, bounded fixes, release | Design approval |
 | Specialists (`tdd`, `diagnosing-bugs`, `code-review`, `codebase-design`, `security-audit`) | One technique or one report each | Launch delivery on their own |
 | Presentation (`caveman`) | Conversational voice only | Shorten evidence, artifacts, or warnings |
 
@@ -130,9 +130,9 @@ Gate: `intake` exits 0. A failed intake blocks the request; it is never retried 
 
 Give `codinary` the task and the criteria. It is the only skill that changes source as part of delivery.
 
-1. Discover: reads repository rules, captures the baseline, writes acceptance criteria and a verification matrix in `brief.md`. In handoff mode it keeps the signed criterion IDs instead of renumbering them.
+1. Discover: reads repository rules, captures the baseline, writes acceptance criteria and a verification matrix in `brief.md`. In handoff mode it keeps the signed criterion IDs instead of renumbering them. For a change to a user-visible interface it also selects design sources per surface (web, iOS, Android, desktop): the project's own design system first, then a design skill you named, then its bundled references.
 2. Implement: a fresh implementer delivers a complete vertical slice and runs the pre-release matrix, including launching the product for UI work.
-3. Review: a fresh reviewer re-executes the required checks against current source and cannot edit source.
+3. Review: a fresh reviewer re-executes the required checks against current source and cannot edit source. For interface work it also runs the design critique passes on the running product.
 4. Fix: at most two fix cycles for the whole run.
 5. Release, when authorized: a fresh reviewer verifies the deployed revision and runs post-release checks.
 6. Clean up and report with a status of Done, Done with notes, Blocked, or Needs human.
@@ -195,10 +195,10 @@ Gate: the post-release review passed against the deployed revision, and rollout 
 | --- | --- | --- |
 | Production grade | `setup`, `codinary`, `tdd`, `diagnosing-bugs`, `code-review` | CI gates, verification matrix, independent review JSON, regression tests, post-release review |
 | Secured | `CODING.md` section 18, Codinary's security readiness row, `security-audit`, the signed handoff | Denied-role and tenant-isolation checks, `findings.json` with verified records, coverage ledger |
-| Intuitive | `grilling` criteria for user outcomes, `domain-modeling` vocabulary, Codinary's live product verification and accessibility and UX readiness row | Screenshots and interaction evidence, keyboard and focus checks, empty, loading, and error states |
+| Intuitive | `grilling` criteria for user outcomes, `domain-modeling` vocabulary, Codinary's interface design sources, reviewer design critique, and live product verification | `design_sources` in the brief, critique checks and findings in the review, screenshots, keyboard and focus checks, empty, loading, and error states |
 | Well backed | `egm-*` design records, ADRs, `egm-bootstrap`, `egm-drift-report`, Codinary's ledger | Design and review reports, ADRs, evidence manifest, drift report, `summary.md` |
 
-No skill designs a user interface. Usability is specified as acceptance criteria in Step 3 and verified on the running product in Step 7.
+Interface design has no separate skill. It is part of Codinary: the implementer follows the design sources selected in the brief, and the reviewer critiques the running product against them. See [ui-design.md](../skills/codinary/references/ui-design.md) and [ui-critique.md](../skills/codinary/references/ui-critique.md). Usability goals still start as acceptance criteria in Step 3.
 
 ## Rules that hold at every step
 
