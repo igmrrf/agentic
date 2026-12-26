@@ -1,6 +1,6 @@
 # End-to-end workflow: using every skill together
 
-This guide orders the 17 Agentic skills into one path from an empty repository to verified, secured, documented software. It names the artifact each step produces and the gate that step must pass before the next one starts.
+This guide orders the 18 Agentic skills into one path from an empty repository to verified, secured, documented software. It names the artifact each step produces and the gate that step must pass before the next one starts.
 
 You rarely need every step. [Choose a route](#choose-a-route) first, then follow only the steps that route lists. Command spelling differs per harness (`/agentic:codinary`, `$codinary`, `/skill:codinary`); see [usage](usage.md#first-session).
 
@@ -12,6 +12,7 @@ Each responsibility has exactly one owner. The path below works because no two s
 | --- | --- | --- |
 | Agentic standards (`setup`, `CODING.md`) | Coding rules, linter and formatter configuration, CI | Feature work |
 | Requirements specialists (`grilling`, `domain-modeling`) | Decisions, acceptance criteria, vocabulary, ADRs | Source or release changes |
+| Decision planning (`charting`) | The map of open and settled decisions for an effort that spans sessions | Source changes, design approval, delivery |
 | EGM (`egm-*`) | Architecture, design documents, design review | Source changes, human approval |
 | Codinary (`codinary`) | Implementation, interface design and critique, independent QA, bounded fixes, release | Design approval |
 | Specialists (`tdd`, `diagnosing-bugs`, `code-review`, `codebase-design`, `security-audit`) | One technique or one report each | Launch delivery on their own |
@@ -26,8 +27,9 @@ Each responsibility has exactly one owner. The path below works because no two s
 | 1 | [`setup`](../skills/setup/SKILL.md) | Explicit | Agent rules, linter and formatter configuration, CI workflows |
 | 2 | [`egm-bootstrap`](../skills/egm-bootstrap/SKILL.md) | Explicit | Source-grounded component contracts, blueprint links, evidence manifest |
 | 2 | [`domain-modeling`](../skills/domain-modeling/SKILL.md) | Auto | `CONTEXT.md` glossary, ADRs under `docs/adr/` |
+| 3 | [`charting`](../skills/charting/SKILL.md) | Explicit | `map.md` and decision tickets under `docs/charting/<effort>/`, resolved one per session |
 | 3 | [`grilling`](../skills/grilling/SKILL.md) | Auto | Requirements brief with stable requirement IDs and acceptance criteria |
-| 4 | [`egm-brainstorm`](../skills/egm-brainstorm/SKILL.md) | Explicit | `concepts_brief.md`: alternatives, trade-offs, decisions needing a human |
+| 4 | [`egm-brainstorm`](../skills/egm-brainstorm/SKILL.md) | Auto | `concepts_brief.md`: alternatives, trade-offs, decisions needing a human |
 | 4 | [`codebase-design`](../skills/codebase-design/SKILL.md) | Auto | Module interface and seam decisions |
 | 4 | [`egm-draft`](../skills/egm-draft/SKILL.md) | Explicit | Feature specification plus detailed implementation plan, status draft |
 | 5 | [`egm-review`](../skills/egm-review/SKILL.md) | Explicit | Per-stage reports and `consolidated_review_report.md` |
@@ -52,6 +54,7 @@ Judge by uncertainty, number and type of affected interfaces, security and priva
 | Requirements unclear, architecture understood | Requirements, then delivery | 3, 7 |
 | Uncertain architecture, authorization or privacy, data integrity, major API or migration, distributed or operational risk | Full path | 3 through 10 |
 | New repository or first adoption | Foundations, then one of the routes above | 1, 2 |
+| Effort too large or uncertain for one session | Chart the decisions first, then one of the routes above | 3 with `charting` |
 | Design only | Stop at the design artifacts | 3, 4, 5 |
 | Review only | Stop at the report | 5 for a design, 9 for source |
 
@@ -76,6 +79,8 @@ A new, empty repository skips `egm-bootstrap` and starts `CONTEXT.md` when the f
 ### Step 3: Settle the requirements
 
 Run `grilling` on the idea. It asks every currently answerable question in one round with a recommended answer, finds facts in the repository itself, and repeats until no decision is left assumed.
+
+When the effort is too large for one session, start with `charting` instead. It charts the open decisions as tickets in repository files, keeps what cannot be stated yet as fog, and resolves one ticket per session, calling `grilling` and `domain-modeling` for the decisions that need you and sending approach questions to `egm-brainstorm`. It writes planning documents only. When no ticket is left, take the settled decisions to Step 4 or Step 7.
 
 Put user-facing outcomes into the criteria here: who uses the feature, what they see on success, on empty data, on error, and how they recover. Later steps verify what is written at this step and nothing else.
 
@@ -215,6 +220,8 @@ Interface design has no separate skill. It is part of Codinary: the implementer 
 | If you are choosing between | Use the first when | Use the second when |
 | --- | --- | --- |
 | `grilling` and `egm-brainstorm` | The requirements themselves are unsettled | Requirements are settled and the approach is not |
+| `grilling` and `charting` | The open decisions fit one conversation | The decisions span sessions and some cannot be stated yet |
+| `charting` and Codinary planning | The work is deciding what to build | The decisions are settled and the work is ordering implementation slices |
 | `codebase-design` and `egm-draft` | The question is one module's interface or seam | The question spans a feature or system and needs a reviewable specification |
 | `domain-modeling` ADR and `egm-draft` | One durable decision must outlive the feature | The whole feature needs a specification and plan |
 | `domain-modeling` and `egm-bootstrap` | You are defining what words mean | You are documenting what the code does |
