@@ -29,11 +29,11 @@ npx -y github:igmrrf/agentic skills --global --agent codex
 npx -y github:igmrrf/agentic skills --agent opencode --skill codinary,tdd
 ```
 
-The [usage guide](../docs/usage.md) explains invocation and project setup. Installation establishes discoverability; host tools and independent-worker capabilities determine runtime coverage. See the [compatibility matrix](../docs/integration/compatibility-matrix.md).
+The [usage guide](../docs/usage.md) explains invocation and project setup. The [end-to-end workflow](../docs/workflow.md) shows how the skills combine. Installation establishes discoverability; host tools and independent-worker capabilities determine runtime coverage. See the [compatibility matrix](../docs/integration/compatibility-matrix.md).
 
 ## Maintaining the Skills
 
-Add skills to [registry/skills.json](../registry/skills.json), then generate and check metadata. Versions come from `package.json`; plugin manifests and catalogs are generated. Follow the [development and verification guide](../docs/development.md) before release.
+Before proposing a skill, run the overlap tests in [adding a skill](../docs/adding-skills.md); most proposals become an enhancement to an existing skill. Add admitted skills to [registry/skills.json](../registry/skills.json), then generate and check metadata. Versions come from `package.json`; plugin manifests and catalogs are generated. Follow the [development and verification guide](../docs/development.md) before release.
 
 ## Requirements and EGM design capabilities
 
