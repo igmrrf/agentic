@@ -104,8 +104,9 @@ counts from the ledger after compaction or interruption.
    criterion cannot be written without a decision the user has not made, invoke
    `grilling` for that decision and continue the independent work.
 3. **Change kind.** Name the owner from the table above. A defect whose cause is
-   not yet proven goes to `diagnosing-bugs` first; its loop command and proven
-   cause become inputs to the build.
+   not yet proven goes to `diagnosing-bugs` first, invoked by a fresh role that
+   changes no product source; its loop command and proven cause become inputs
+   to the build.
 4. **Interface.** When the change adds or alters something a person sees or
    operates, invoke `ui-design` to select design sources and record its brief
    lines. Otherwise record `ui_design: not applicable` with the reason.

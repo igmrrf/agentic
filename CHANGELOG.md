@@ -23,6 +23,8 @@ All notable changes to this project will be documented in this file.
 - `tdd` sends restructuring after green to `refactoring`.
 - `agentic` routes the new skills, adds a live-system gate, and lists the delivery steps that can be invoked without the loop.
 - Skills are now model-invoked by default so that one skill can call another: `codinary`, `charting`, and all seven `egm-*` skills no longer set `disable-model-invocation`. Each description states its trigger and names the neighbour that owns the adjacent request. `setup` and `caveman` stay explicit, and a test pins that.
+- `codinary` states that a defect with an unproven cause is diagnosed by a fresh role that changes no product source.
+- The Codinary recovery evaluation brief tells each role to invoke its owner skills instead of reading their files.
 
 ## [1.4.0] - 2026-10-29
 
