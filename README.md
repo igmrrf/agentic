@@ -1,33 +1,44 @@
 # Agentic
 
-Agentic is a portable engineering system for AI-assisted software development: coding standards, project setup, requirements discovery, architecture and design review, implementation, testing, security audits, and production verification.
+Agentic is a portable engineering system for AI-assisted software development. It gives coding agents the same standards, workflows, and verification gates a disciplined engineering team would apply, and it works across harnesses and languages.
 
-It brings together **17 reusable agent skills**, standards and toolchains for **Rust, Go, TypeScript, Python, Lua, Swift, and Kotlin**, and installation paths for **12 coding harnesses**. Use the standards in an existing repository, install individual skills, or follow the connected workflow from an idea through verified delivery.
+## Mission
 
-## What Agentic covers
+Make AI-written software trustworthy. Every change should follow explicit standards, trace back to agreed requirements, and be proven by independent review and live verification before it is called done.
 
-| Area | What it provides | Entry point |
-| --- | --- | --- |
-| Engineering foundations | Universal coding rules, language-specific standards, architecture blueprints, formatter/linter configurations, and CI templates. | [Language standards](docs/standards.md), [universal rules](CODING.md) |
-| Project setup | Apply standards and agent instructions to a repository, preview changes, preserve existing files, and optionally add starter code. | [`setup`](skills/setup/SKILL.md), `agentic init` |
-| Requirements and domain design | Clarify decisions and acceptance criteria, establish domain vocabulary and ADRs, and design module boundaries and interfaces. | [`grilling`](skills/grilling/SKILL.md), [`domain-modeling`](skills/domain-modeling/SKILL.md), [`codebase-design`](skills/codebase-design/SKILL.md) |
-| Architecture and design review | Explore alternatives, write specifications and implementation plans, run independent design critiques, and resolve findings through bounded review cycles. | `egm-brainstorm`, `egm-draft`, `egm-review`, `egm-review-loop`, `egm-resolve` — [EGM workflows](skills/README.md#requirements-and-egm-design-capabilities) |
-| Codebase documentation | Create source-grounded architecture documentation and report divergence between the code and its documented design. | [`egm-bootstrap`](skills/egm-bootstrap/SKILL.md), [`egm-drift-report`](skills/egm-drift-report/SKILL.md) |
-| Implementation and delivery | Coordinate scoped implementation, independent QA, automated tests, live product checks, production readiness, bounded fixes, and authorized release. | [`codinary`](skills/codinary/SKILL.md) |
-| Testing, debugging, and source review | Develop behavior tests, reproduce and diagnose failures, and review changes against both coding standards and the requested behavior. | [`tdd`](skills/tdd/SKILL.md), [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md), [`code-review`](skills/code-review/SKILL.md) |
-| Security | Focused security guidance or an explicitly requested six-phase audit with coverage records, independent validation, and structured findings. | [`security-audit`](skills/security-audit/SKILL.md) |
-| Conversational presentation | An optional terse voice that preserves technical facts, complete artifacts, and verification evidence. | [`caveman`](skills/caveman/SKILL.md) |
-| Design handoffs and evidence | Validate approved-design artifacts, human signatures, source fingerprints, and review coverage before optional design-to-delivery intake. | [`agentic handoff`](docs/integration/handoff-contract.md), [security model](docs/integration/security-model.md) |
+## Vision
 
-The [skill catalog](skills/README.md) explains individual commands. The [architecture guide](docs/integration/architecture.md) explains how their responsibilities connect.
+One engineering system that travels with you. The same standards and workflows apply in any coding harness and any language, from a first idea to a verified release, with one clear owner for each decision and a human in control of approval.
 
-## Install in your coding harness
+## Current state
 
-Choose one installation method for each harness.
+Version **1.4.0** (2026-10-29). See the [changelog](CHANGELOG.md).
+
+- **17 skills** covering setup, requirements, design review, delivery, testing, debugging, code review, and security.
+- **7 languages** with standards, toolchain configuration, and CI templates: Rust, Go, TypeScript, Python, Lua, Swift, and Kotlin.
+- **12 harnesses** with tested installation paths, listed under [Install](#install).
+- **Unreleased on `main`:** Codinary selects interface design sources per surface and adds design critique to independent review. An [end-to-end workflow guide](docs/workflow.md) and a [skill admission flow](docs/adding-skills.md) were also added.
+
+Known limit: installation makes the workflows discoverable, but independent reviews and live verification need fresh subagents and the matching tools in your harness. Checks that cannot run are reported as blocked, never as passed.
+
+## What it covers
+
+| Area | Skills |
+| --- | --- |
+| Standards and project setup | [`setup`](skills/setup/SKILL.md), [`CODING.md`](CODING.md), [language standards](docs/standards.md) |
+| Requirements and domain design | [`grilling`](skills/grilling/SKILL.md), [`domain-modeling`](skills/domain-modeling/SKILL.md), [`codebase-design`](skills/codebase-design/SKILL.md) |
+| Architecture and design review (EGM) | `egm-brainstorm`, `egm-draft`, `egm-review`, `egm-review-loop`, `egm-resolve` |
+| Codebase documentation | [`egm-bootstrap`](skills/egm-bootstrap/SKILL.md), [`egm-drift-report`](skills/egm-drift-report/SKILL.md) |
+| Implementation and delivery | [`codinary`](skills/codinary/SKILL.md) |
+| Testing, debugging, and review | [`tdd`](skills/tdd/SKILL.md), [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md), [`code-review`](skills/code-review/SKILL.md) |
+| Security | [`security-audit`](skills/security-audit/SKILL.md) |
+| Conversational voice | [`caveman`](skills/caveman/SKILL.md) |
+
+EGM owns architecture and design documentation. Codinary owns implementation and delivery verification. A clean design review and human approval are separate steps. The [skill catalog](skills/README.md) describes each skill.
+
+## Install
 
 ### Claude Code
-
-Run inside Claude Code:
 
 ```text
 /plugin marketplace add igmrrf/agentic
@@ -36,9 +47,9 @@ Run inside Claude Code:
 
 Then run `/agentic:setup` in your project.
 
-### Codex, OpenCode, and other harnesses
+### Other harnesses
 
-Run the matching command in your terminal. The installer needs Node.js 18+ and Bash (macOS, Linux, or Windows with WSL/Git Bash).
+The installer needs Node.js 18+ and Bash (macOS, Linux, or Windows with WSL/Git Bash).
 
 | Harness | Install for all your projects |
 | --- | --- |
@@ -52,20 +63,13 @@ Run the matching command in your terminal. The installer needs Node.js 18+ and B
 | **Cline** | `npx -y github:igmrrf/agentic skills --global --agent cline` |
 | **Windsurf** | `npx -y github:igmrrf/agentic skills --global --agent windsurf` |
 | **Amp** | `npx -y github:igmrrf/agentic skills --global --agent amp` |
+| **Pi** | `pi install git:github.com/igmrrf/agentic` |
 
-### Pi
+Reload your harness after installation, then run the setup skill: `$setup` in Codex, `/skill:setup` in Pi, or ask *"Use the setup skill to apply Agentic standards to this project."* The [installation guide](docs/installation.md) covers project installs, selected skills, updates, and removal.
 
-```bash
-pi install git:github.com/igmrrf/agentic
-```
+## Use
 
-Reload your harness or start a new session after installation. In Codex, select `$setup`; in Pi, run `/skill:setup`. In other harnesses, ask: **“Use the setup skill to apply Agentic standards to this project.”**
-
-Prefer a project install, selected skills, a Codex plugin marketplace, or a clone? See the [installation guide](docs/installation.md), including updates, removal, and exact install locations.
-
-## Use it
-
-For a focused feature or bug, start with Codinary and a concrete result. For uncertain requirements, use Grilling first. For complex architectural work, use EGM to develop and review a design before handing implementation to Codinary. Design and review skills can also be used independently.
+Name the skill and a concrete result:
 
 ```text
 Use codinary to add password reset. Tokens must expire after 30 minutes.
@@ -73,49 +77,43 @@ Use diagnosing-bugs to investigate this failing test.
 Use code-review to review the changes since main.
 ```
 
-Codinary owns implementation and delivery verification; EGM owns architecture and design documentation. A clean design review and human approval are separate. Small tasks can go directly to delivery, while approved-design intake uses the explicit handoff contract.
+- Focused feature or bug: start with `codinary`.
+- Unclear requirements: start with `grilling`.
+- Complex architecture: design and review with EGM, then hand the approved design to `codinary`.
 
-Claude plugin commands use `/agentic:codinary`. Codex skills use `$codinary`; Pi uses `/skill:codinary`. OpenCode loads skills through its skill tool when you name them in your request. The [usage guide](docs/usage.md) covers common workflows and harness differences.
+Command spelling differs per harness: `/agentic:codinary` in Claude Code, `$codinary` in Codex, `/skill:codinary` in Pi. See the [usage guide](docs/usage.md).
 
-## Apply standards without installing skills
-
-Run this from your project:
+## Standards without skills
 
 ```bash
 npx -y github:igmrrf/agentic init --lang=typescript --agent codex
 ```
 
-Replace `typescript` with `rust`, `go`, `python`, `lua`, `swift`, `kotlin`, or `all`. Omit `--agent` to generate rules for all supported agents, including `AGENTS.md`. Existing files are preserved; add `--dry-run` to preview changes.
+Replace `typescript` with `rust`, `go`, `python`, `lua`, `swift`, `kotlin`, or `all`. Omit `--agent` to generate rules for every supported agent. Existing files are preserved. Add `--dry-run` to preview, `--no-ci` to skip workflows, or `--with-starter` for starter code. See [project setup](docs/usage.md#project-setup).
 
-The initializer writes coding instructions, formatter/linter configurations, and GitHub Actions workflows. Add `--no-ci` to skip workflows, or `--with-starter` when you want starter code. See [project setup](docs/usage.md#project-setup) for examples.
-
-## How the codebase fits together
+## Repository layout
 
 | Location | Responsibility |
 | --- | --- |
-| [`CODING.md`](CODING.md) and the seven language directories | Standards, architecture examples, language toolchains, and starter implementations. |
-| [`templates/`](templates/) | Agent instruction templates and language-specific CI workflows. |
-| [`bin/`](bin/) and [`scripts/`](scripts/) | Project initialization, harness installation, registry generation, handoff commands, and packaging validation. |
-| [`skills/`](skills/) | The 17 installable workflows, their references, scripts, and standalone resource bundles. |
-| [`framework/egm/`](framework/egm/) | Canonical design-review personas, rubrics, runtime adapters, and documentation templates. |
-| [`registry/`](registry/) | Skill identities, dependencies, invocation policies, and metadata used to generate consistent installable packages. |
-| [`lib/`](lib/) | Registry validation and the contracts and cryptographic checks behind approved-design handoffs. |
-| [`tests/`](tests/) | Initializer characterization, installation lifecycle, packaging, integration, and handoff regression coverage. Additional validator and recovery tests live with their skills. |
-| [`docs/`](docs/) and [`licenses/`](licenses/) | Usage and technical guides, compatibility evidence, security boundaries, upstream provenance, and retained licenses. |
+| [`CODING.md`](CODING.md), language directories | Standards, architecture examples, toolchains, and starter code. |
+| [`skills/`](skills/) | The 17 installable skills with their references and scripts. |
+| [`framework/egm/`](framework/egm/) | Design-review personas, rubrics, and documentation templates. |
+| [`registry/`](registry/), [`lib/`](lib/) | Skill metadata, registry validation, and design-handoff contracts. |
+| [`bin/`](bin/), [`scripts/`](scripts/), [`templates/`](templates/) | Initializer, harness installer, packaging, agent rules, and CI templates. |
+| [`tests/`](tests/) | Initializer, installation, packaging, integration, and handoff coverage. |
+| [`docs/`](docs/) | Guides, integration architecture, security model, and provenance. |
 
-Native plugins and packages expose the same canonical skills. Generated manifests, metadata, and self-contained bundles are checked for drift so selected-skill installs retain their required resources. See [development and verification](docs/development.md) for the checks and release process.
+## Documentation
 
-## Further reading
+- [Installation](docs/installation.md)
+- [Usage](docs/usage.md)
+- [End-to-end workflow](docs/workflow.md)
+- [Skill catalog](skills/README.md)
+- [Language standards](docs/standards.md)
+- [Adding a skill](docs/adding-skills.md)
+- [Development and verification](docs/development.md)
+- [Integration architecture](docs/integration/architecture.md), [handoff contract](docs/integration/handoff-contract.md), [security model](docs/integration/security-model.md)
 
-- [Installation](docs/installation.md): native plugins, project/global skills, updates, removal, and troubleshooting.
-- [Usage](docs/usage.md): setup, delivery, debugging, and review examples.
-- [End-to-end workflow](docs/workflow.md): every skill in order, from setup to verified release, with the gate for each step.
-- [Adding a skill](docs/adding-skills.md): overlap tests, admission criteria, and the registration steps.
-- [Skill catalog](skills/README.md): individual workflows and their requirements.
-- [Language standards](docs/standards.md): language guides, configuration files, and architecture patterns.
-- [Development and verification](docs/development.md): packaging, validation, tests, and release checks.
-- [Integration architecture](docs/integration/architecture.md): contracts, security boundaries, and compatibility evidence.
+## License
 
-Installation makes the workflows discoverable. Independent reviews and live verification also need the corresponding tools and fresh subagents in your harness; unavailable checks are reported as blocked.
-
-Agentic is MIT-licensed, with adapted materials retaining their upstream MIT and Apache-2.0 notices. See the [license and provenance details](skills/README.md#licenses-and-provenance). No upstream endorsement is implied.
+MIT. Adapted materials retain their upstream MIT and Apache-2.0 notices; see [licenses and provenance](skills/README.md#licenses-and-provenance). No upstream endorsement is implied.
