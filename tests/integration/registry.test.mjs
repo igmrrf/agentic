@@ -12,13 +12,25 @@ const registry = JSON.parse(await readFile(path.join(ROOT, 'registry/skills.json
 test('all canonical metadata, complete bundles and marketplace agree', async () => {
   const result = runCli(['registry', 'check']);
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(registry.skills.length, 18);
+  assert.equal(registry.skills.length, 19);
   await validateRegistry(ROOT, registry);
 });
 
 test('only configuration writers and persistent modes are explicit', () => {
   const explicit = registry.skills.filter((skill) => !skill.modelInvoked).map((skill) => skill.id);
   assert.deepEqual(explicit, ['caveman', 'setup']);
+});
+
+test('the entry point routes to every skill it can invoke and owns the only route table', async () => {
+  const routed = registry.skills.map((skill) => skill.id).filter((id) => !['agentic', 'caveman', 'setup'].includes(id));
+  const entry = registry.skills.find((skill) => skill.id === 'agentic');
+  assert.deepEqual(entry.dependencies, routed);
+  const routes = await readFile(path.join(ROOT, 'skills/agentic/ROUTES.md'), 'utf8');
+  for (const id of routed) assert.match(routes, new RegExp('`' + id + '`'), id);
+  const skill = await readFile(path.join(ROOT, 'skills/agentic/SKILL.md'), 'utf8');
+  assert.match(skill, /It writes no file, changes no source, reviews nothing, and approves nothing\./);
+  const intake = await readFile(path.join(ROOT, 'skills/codinary/references/design-intake.md'), 'utf8');
+  assert.match(intake, /Choosing among skills belongs to the `agentic` skill/);
 });
 
 const mutations = [

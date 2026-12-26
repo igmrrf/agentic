@@ -12,6 +12,7 @@ A complex migration can now move through grilling requirements, EGM brainstorm/d
 
 | Responsibility | Canonical implementation |
 | --- | --- |
+| Route selection across skills | skills/agentic and its ROUTES.md; routes only, no artifacts or approvals |
 | Standards, configs, setup | CODING.md, seven language directories, scripts/init.sh and scripts/lib/init |
 | Requirements | skills/grilling, alias grill-me; domain-modeling CONTEXT/ADR conventions |
 | Multi-session decision planning | skills/charting; planning documents only, returns settled decisions to its caller |
@@ -23,7 +24,7 @@ A complex migration can now move through grilling requirements, EGM brainstorm/d
 | New metadata gap | registry/skills.json, lib/registry.mjs, scripts/registry.mjs |
 | New approved-design gap | lib/handoff, bin/handoff.mjs; optional Codinary intake reference |
 
-The [Caveman/Security Audit boundary](caveman-security-audit.md) extends this architecture to 17 canonical skills; `charting` is the 18th. Focused security guidance participates in existing scoped work. Full audits retain their six-phase independent workflow and records; findings do not authorize source edits, establish delivery success, or reset Codinary's fix budget. Caveman changes conversational presentation only.
+The [Caveman/Security Audit boundary](caveman-security-audit.md) extends this architecture to 17 canonical skills; `charting` is the 18th and `agentic` the 19th. Focused security guidance participates in existing scoped work. Full audits retain their six-phase independent workflow and records; findings do not authorize source edits, establish delivery success, or reset Codinary's fix budget. Caveman changes conversational presentation only.
 
 ## Alternatives and selected composition
 
@@ -61,7 +62,7 @@ Stages 5–9 preserve Initial Zoom Out, Comprehension, Design Critique, Intermed
 
 ## Routing and change control
 
-Route by uncertainty, boundary type/count, security/privacy, data integrity, reversibility, operational risk and user intent. Localized understood work goes direct; medium ambiguity uses targeted requirements discovery; high-risk architectural work uses EGM then human approval. Design-only/review-only requests stop at their artifacts. Implementation-only scope remains explicit. Specialists return to their caller without recursively launching delivery.
+The `agentic` skill owns route selection; skills/agentic/ROUTES.md is the single route table. Route by uncertainty, boundary type/count, security/privacy, data integrity, reversibility, operational risk and user intent. Localized understood work goes direct; medium ambiguity uses targeted requirements discovery; high-risk architectural work uses EGM then human approval. Design-only/review-only requests stop at their artifacts. Implementation-only scope remains explicit. Specialists return to their caller without recursively launching delivery.
 
 The handoff uses an immutable versioned payload, detached human receipt and caller-selected external key/current assertion. State transitions return JSON instead of storing a mutable catalog. Approved intake validates actual repository identity, all referenced hashes, selected review coverage and signature/current binding. Any signed-content byte change invalidates approval. [handoff-contract.md](handoff-contract.md) and [security-model.md](security-model.md) define exact types, guards, signing representation and limitations.
 

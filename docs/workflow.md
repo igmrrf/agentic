@@ -1,6 +1,6 @@
 # End-to-end workflow: using every skill together
 
-This guide orders the 18 Agentic skills into one path from an empty repository to verified, secured, documented software. It names the artifact each step produces and the gate that step must pass before the next one starts.
+This guide orders the 19 Agentic skills into one path from an empty repository to verified, secured, documented software. It names the artifact each step produces and the gate that step must pass before the next one starts.
 
 You rarely need every step. [Choose a route](#choose-a-route) first, then follow only the steps that route lists. Command spelling differs per harness (`/agentic:codinary`, `$codinary`, `/skill:codinary`); see [usage](usage.md#first-session).
 
@@ -10,6 +10,7 @@ Each responsibility has exactly one owner. The path below works because no two s
 
 | Owner | Owns | Never does |
 | --- | --- | --- |
+| Entry point (`agentic`) | Choosing which skill owns the next step | Any skill's work, approvals, file writes |
 | Agentic standards (`setup`, `CODING.md`) | Coding rules, linter and formatter configuration, CI | Feature work |
 | Requirements specialists (`grilling`, `domain-modeling`) | Decisions, acceptance criteria, vocabulary, ADRs | Source or release changes |
 | Decision planning (`charting`) | The map of open and settled decisions for an effort that spans sessions | Source changes, design approval, delivery |
@@ -24,6 +25,7 @@ Each responsibility has exactly one owner. The path below works because no two s
 
 | Step | Skill | Invocation | Produces |
 | --- | --- | --- | --- |
+| Any | [`agentic`](../skills/agentic/SKILL.md) | Auto | A one-line route, then the invoked skill's own result |
 | 1 | [`setup`](../skills/setup/SKILL.md) | Explicit | Agent rules, linter and formatter configuration, CI workflows |
 | 2 | [`egm-bootstrap`](../skills/egm-bootstrap/SKILL.md) | Auto | Source-grounded component contracts, blueprint links, evidence manifest |
 | 2 | [`domain-modeling`](../skills/domain-modeling/SKILL.md) | Auto | `CONTEXT.md` glossary, ADRs under `docs/adr/` |
@@ -44,6 +46,8 @@ Each responsibility has exactly one owner. The path below works because no two s
 | Any | [`caveman`](../skills/caveman/SKILL.md) | Explicit | Terse conversation; artifacts stay complete |
 
 ## Choose a route
+
+The `agentic` skill applies this choice for you: describe the outcome and it invokes the owning skill, stopping at each approval and release gate. Its [route table](../skills/agentic/ROUTES.md) is the authoritative copy; the table below summarizes it for readers.
 
 Judge by uncertainty, number and type of affected interfaces, security and privacy exposure, data integrity, reversibility, and operational risk. Line count is not a criterion.
 

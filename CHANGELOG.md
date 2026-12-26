@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file.
 - Bundled design references adapted from Anthropic `frontend-design` (Apache-2.0), Vercel Web Interface Guidelines (MIT), and Impeccable platform and critique references (Apache-2.0), with licences, notices, and provenance digests.
 - End-to-end workflow guide and skill admission flow with overlap tests.
 - `charting` skill, the 18th: plans an effort too large or uncertain for one session as a persistent map of decision tickets and resolves one ticket per session. The map lives in repository files under `docs/charting/<effort>/` by default; issue tracker writes need explicit authorization. It writes planning documents only and returns settled decisions to Codinary or EGM. Adapted from Matt Pocock's skills (MIT) with the notice retained; depends on `grilling`, `domain-modeling`, and `egm-brainstorm`.
+- `agentic` skill, the 19th: a single entry point that reads the request and existing artifacts, chooses the one skill that owns the next step, and invokes it. It routes only, stops at approval and release gates, and installs every skill it routes to. The route table moved from Codinary's design-intake reference to `skills/agentic/ROUTES.md`.
 - README states the mission, vision, and current state.
 
 ### Changed

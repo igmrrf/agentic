@@ -28,7 +28,7 @@ Write these six lines. If one cannot be written, the proposal is not ready.
 | Input | What it needs from the caller. |
 | Output | The artifact or result it returns, with a completion condition. |
 | Authority | What it may change: nothing, documents, source, or external systems. |
-| Evidence of need | A real task that the current 18 skills handled badly or could not handle. |
+| Evidence of need | A real task that the current 19 skills handled badly or could not handle. |
 
 ## Step 2: Search what exists
 
@@ -51,7 +51,7 @@ Answer each test against the closest existing skill. Write the answer down.
 | Reference | Could it be one reference file loaded by an existing skill on demand? | Not a skill |
 | Name | Is it an existing skill under another name or phrasing? | Alias |
 | Preference | Is it a communication or style preference with no artifact? | Not a skill |
-| Orchestration | Does it sequence other skills or delegate implementation? | Conflicts with Codinary |
+| Orchestration | Does it choose among skills, sequence them, or delegate implementation? | Conflicts with `agentic`, which owns routing, or Codinary, which owns delivery |
 | Deletion | If it were deleted next month, would any task lose a capability that no other skill restores? | If no: redundant |
 
 One "overlap" answer is enough to rule out a new skill. Overlapping description keywords also make model-invoked skills compete for selection, which degrades both.
@@ -152,6 +152,8 @@ The left column cannot detect redundancy. The overlap tests in step 3 are the co
 **An interface-design skill.** Generating interface code changes source, so the authority test fails for any standalone generative skill. A critique that runs on the built product overlaps Codinary's reviewer. Disposition: COMPOSE. Design direction and rules were added as Codinary references selected per surface, and the critique became a reviewer pass, with upstream material vendored under its licences. A standalone skill would be reconsidered only for critiquing mockups in design-only routes that never load Codinary.
 
 **A multi-session planning skill.** First recorded as COMPOSE: its slice and dependency techniques went into a Codinary planning reference, and its tracker automation was rejected. That left no owner for decisions that span sessions. The proposal was reopened with the rejected parts removed: repository files by default, tracker writes only on explicit authorization, no branches or commits, and no delivery. Trigger, artifact, and deletion tests were then clear, and it sequences only requirements specialists, never implementation. Disposition: ADOPT as `charting`.
+
+**A front-door router.** An imported router was first rejected because it would have exposed competing commands. The need returned once every skill could call another: descriptions alone then had to keep requests apart. A router that owns only the choice of skill passes the tests: it produces no artifact another skill produces, changes nothing, and delegates no implementation itself. Disposition: ADOPT as `agentic`. Its route table became the single copy, and the matching table left Codinary.
 
 **A shorter name for `diagnosing-bugs`.** Name test: it is an alias. Add `debug` to that entry's `aliases`, regenerate, and create no directory.
 

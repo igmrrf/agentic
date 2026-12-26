@@ -6,7 +6,7 @@ description: "Deliver software tasks from acceptance criteria through implementa
 # Codinary
 
 Own the requested engineering outcome from brief to verified delivery. This is
-one entry point for features, bug fixes, refactors, tests, and engineering reviews
+the delivery owner for features, bug fixes, refactors, tests, and engineering reviews
 across web, mobile, desktop, services, libraries, CLI tools, and infrastructure.
 Use repository conventions and available specialist guidance internally; the user
 should not have to assemble a workflow from other skills.
@@ -38,7 +38,7 @@ A successful build or an empty findings list alone does not establish completion
   source/contract review, and other independent checks required. Unavailability
   alone does not imply a waiver.
 
-Read [design-intake.md](references/design-intake.md) when routing unclear requirements, complex/high-risk design, or an explicitly supplied EGM handoff. Direct delivery retains this contract. Read [planning.md](references/planning.md) for dependency-aware vertical slices and interface decisions. Read [ui-design.md](references/ui-design.md) when the change adds or alters a user-visible interface; it selects design sources per affected surface the way platform verification selects checks.
+Read [design-intake.md](references/design-intake.md) when requirements are unclear, design risk is high, or an EGM handoff is supplied. Direct delivery retains this contract. Read [planning.md](references/planning.md) for dependency-aware vertical slices and interface decisions. Read [ui-design.md](references/ui-design.md) when the change adds or alters a user-visible interface; it selects design sources per affected surface the way platform verification selects checks.
 
 ## Execution options
 
