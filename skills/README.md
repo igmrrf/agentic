@@ -8,6 +8,7 @@ Modular, production-grade agent skills designed for autonomous pair programming,
 
 Skill | Focus | Description
 :--- | :--- | :---
+[`agentic`](./agentic/SKILL.md) | Single Entry Point | Reads the request and existing artifacts, chooses the one skill that owns the next step, and invokes it. Routes only: it writes nothing, reviews nothing, and stops at approval and release gates. Installs every skill it routes to.
 [`setup`](./setup/SKILL.md) | Project Setup | Applies the Agentic standards to the current project: previews with a dry run, picks the language and agent rules, then writes `CLAUDE.md`, linter configs, and CI. Invoke explicitly with `/agentic:setup` (plugin) or `/setup`.
 [`codinary`](./codinary/SKILL.md) | End-to-End SDE Delivery | One entry point for scoped implementation, behavior tests, live web/mobile/desktop verification, interface design sources selected per surface with reviewer design critique, production readiness, and independent QA, with at most two fix cycles, explicit verification blockers, and optional `lazy` (role-adapted Ponytail minimal-code discipline) and `sapa` (cost-aware model routing) modes.
 [`code-review`](./code-review/SKILL.md) | Independent QA Review | Dual-axis review comparing changes against documented repo standards and issue specs in parallel subagents.

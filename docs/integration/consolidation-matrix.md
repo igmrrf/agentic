@@ -23,7 +23,7 @@ Paths below are relative to `skills/` in the pinned Matt source. Behavioral inpu
 
 | Source | Disposition | Canonical owner / rationale |
 | --- | --- | --- |
-| `engineering/ask-matt` | REJECT | Agentic registry/routing owns discovery; importing this router would expose missing and competing commands |
+| `engineering/ask-matt` | REJECT | Importing this router would expose missing and competing commands. Routing is owned by the Agentic-authored `agentic` skill; see [single entry point](#single-entry-point-2026-12-26) |
 | `engineering/code-review` | ENHANCE | Existing `code-review`; selected standards discovery/parallel clarity only, no second copy |
 | `engineering/codebase-design` | KEEP | Existing identical skill and local references remain |
 | `engineering/diagnosing-bugs` | ENHANCE | Existing debugger; mutation verification wording only |
@@ -127,3 +127,22 @@ The adopted skill removes each rejected behavior. The map lives in repository fi
 | Deletion | Removing it loses cross-session decision state that no other skill restores |
 
 Prototype artifacts stay in the map's assets directory; the upstream `prototype` skill remains DEFER. Research is done inside the ticket against primary sources; the upstream `research` skill remains COMPOSE.
+
+## Single entry point (2026-12-26)
+
+The canonical set is extended to 19 by `agentic`, an Agentic-authored skill with no upstream source. Once skills became model-invoked so that one can call another, only description wording kept a request from matching two skills. `agentic` removes that pressure: it is the one skill that matches a general work request, and it chooses the owner.
+
+It routes and does nothing else. It writes no file, changes no source, issues no review verdict, and approves nothing. It stops at the design approval, release, accepted-risk and setup gates. Codinary remains the only delivery owner and EGM the only design owner. The route table that lived in Codinary's design-intake reference moved to skills/agentic/ROUTES.md; Codinary keeps only how it handles a scope it has received.
+
+| Overlap test | Answer |
+| --- | --- |
+| Trigger | Clear by construction: it takes requests that name no skill; a named skill is invoked unchanged |
+| Artifact | Clear: it produces a one-line route and no file |
+| Authority | Clear: it changes nothing and adds no authority to the skill it invokes |
+| Reference | Not a reference: no single owner could hold a table that spans every owner |
+| Name | Not an alias |
+| Preference | Not a style preference: it selects and invokes |
+| Orchestration | It chooses among skills and delegates no implementation; this is the routing owner the test now names |
+| Deletion | Removing it returns route selection to description matching alone |
+
+The rejected upstream orchestrator with schedules and goals stays rejected. `agentic` keeps no state: it reads the artifacts other skills wrote.

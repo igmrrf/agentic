@@ -1,12 +1,13 @@
-# Route requirements and optional approved designs
+# Unclear scope and approved-design intake
 
-| Request | Route | Completion boundary |
+Choosing among skills belongs to the `agentic` skill, which holds the route table. Codinary receives a delivery scope and handles these cases itself.
+
+| Scope as received | Codinary does | Completion boundary |
 | --- | --- | --- |
-| Small, localized, understood and reversible | Direct Codinary discovery and proportional verification | Existing delivery contract |
-| A few boundaries with unclear requirements but understood architecture | Targeted grilling, then Codinary with settled criteria | Requirements brief, then delivery |
-| Uncertain architecture, authorization/privacy, data integrity, major API/migration, distributed or operational risk | EGM brainstorm/draft and independent review; explicit human approval; Codinary intake | Valid approved design, then independent delivery QA |
-| Design-only | EGM requested stages only | Design artifacts and open decisions |
-| Review-only | Requested design/source review only | Report; findings do not authorize fixes |
+| Small, localized, understood and reversible | Direct discovery and proportional verification | Existing delivery contract |
+| A few unsettled criteria, architecture understood | Targeted grilling for those criteria, then delivery | Settled criteria, then delivery |
+| Design risk with no approved design supplied: uncertain architecture, authorization/privacy, data integrity, major API/migration, distributed or operational risk | Report the risk and the recommended design route before implementation; start no design work; proceed directly only when the caller chose direct delivery | Approved design through intake, or the caller's direct instruction |
+| Review-only | Requested source review only | Report; findings do not authorize fixes |
 | Implementation-only | Direct scope, or explicitly supplied approved-design mode | Honor scope and all existing QA obligations |
 
 Judge uncertainty, boundary type/count, security/privacy, data integrity, reversibility and operations, not line count. Do not turn small work into full design ceremony. Specialists return scoped results to the caller and never recursively invoke delivery.

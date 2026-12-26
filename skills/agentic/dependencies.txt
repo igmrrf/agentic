@@ -1,0 +1,16 @@
+charting
+code-review
+codebase-design
+codinary
+diagnosing-bugs
+domain-modeling
+egm-bootstrap
+egm-brainstorm
+egm-draft
+egm-drift-report
+egm-resolve
+egm-review
+egm-review-loop
+grilling
+security-audit
+tdd
