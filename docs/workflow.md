@@ -29,7 +29,7 @@ Each responsibility has exactly one owner. The path below works because no two s
 | 2 | [`domain-modeling`](../skills/domain-modeling/SKILL.md) | Auto | `CONTEXT.md` glossary, ADRs under `docs/adr/` |
 | 3 | [`decision-map`](../skills/decision-map/SKILL.md) | Explicit | `map.md` and decision tickets under `docs/decision-maps/<effort>/`, resolved one per session |
 | 3 | [`grilling`](../skills/grilling/SKILL.md) | Auto | Requirements brief with stable requirement IDs and acceptance criteria |
-| 4 | [`egm-brainstorm`](../skills/egm-brainstorm/SKILL.md) | Explicit | `concepts_brief.md`: alternatives, trade-offs, decisions needing a human |
+| 4 | [`egm-brainstorm`](../skills/egm-brainstorm/SKILL.md) | Auto | `concepts_brief.md`: alternatives, trade-offs, decisions needing a human |
 | 4 | [`codebase-design`](../skills/codebase-design/SKILL.md) | Auto | Module interface and seam decisions |
 | 4 | [`egm-draft`](../skills/egm-draft/SKILL.md) | Explicit | Feature specification plus detailed implementation plan, status draft |
 | 5 | [`egm-review`](../skills/egm-review/SKILL.md) | Explicit | Per-stage reports and `consolidated_review_report.md` |

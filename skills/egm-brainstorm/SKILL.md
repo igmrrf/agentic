@@ -1,11 +1,10 @@
 ---
 name: egm-brainstorm
 license: Apache-2.0
-description: "Explore architectural alternatives and record a concepts brief."
-disable-model-invocation: true
+description: "Explore architectural alternatives and record a concepts brief. Use when requirements are settled and the approach is not: the user asks to brainstorm an architecture or compare design approaches, or a decision-map approach ticket needs resolving."
 ---
 
-> Modified by Agentic, 2026-10-28: adapted ownership, bounded execution, runtime permissions, local paths, and human approval. Derived from Google EGM (Apache-2.0).
+> Modified by Agentic, 2026-10-28: adapted ownership, bounded execution, runtime permissions, local paths, and human approval; 2026-12-26: model invocation allowed within the scope its caller authorized. Derived from Google EGM (Apache-2.0).
 
 # egm-brainstorm
 

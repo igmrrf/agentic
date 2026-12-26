@@ -81,7 +81,7 @@ ADOPT requires all of these.
 4. **Bounded authority.** It states what it may change and names the owner it returns to. A specialist returns results to its caller and never launches delivery.
 5. **Honest failure behaviour.** It says what happens when a prerequisite is missing. Missing capability is reported as blocked, never as passed.
 6. **Standalone install.** It works when installed alone. Declare real installation prerequisites in `dependencies`; put optional pointers in `relatedSkills`.
-7. **Invocation policy chosen.** Orchestrators, setup-style writers, and persistent modes set `disable-model-invocation: true`. Specialists that act only within the scope their caller authorized may be model-invoked.
+7. **Invocation policy chosen.** Orchestrators, setup-style writers, and persistent modes set `disable-model-invocation: true`. Specialists that act only within the scope their caller authorized may be model-invoked. `egm-brainstorm` is model-invoked on that basis: it writes one concepts brief and approves nothing.
 8. **Clean provenance.** Upstream material has a pinned revision, a compatible licence, retained notices, and digest records.
 
 ## Step 6: Build

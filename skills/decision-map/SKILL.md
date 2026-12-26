@@ -81,12 +81,12 @@ A ticket is either worked with a human or driven by the agent alone. A human-wor
 | Type | Worked by | Use when | Resolved by |
 | --- | --- | --- | --- |
 | `grilling` | Human and agent | A decision needs the human. This is the default. | The `grilling` skill, with `domain-modeling` for terms and durable decisions |
-| `approach` | Human and agent | The question is which architectural approach to take | The `egm-brainstorm` skill, run by the user on the ticket's question. The answer records the chosen approach and links its concepts brief |
+| `approach` | Human and agent | The question is which architectural approach to take | The `egm-brainstorm` skill, invoked on the ticket's question. The answer records the chosen approach and links its concepts brief |
 | `research` | Agent alone | A decision waits on a fact from outside the working directory: documentation, a third-party API, a specification | Reading primary sources and writing cited findings to the ticket's research file |
 | `prototype` | Human and agent | "How should it look" or "how should it behave" is the question | A cheap, rough artifact to react to, saved under the map's assets and linked from the ticket |
 | `task` | Either | Manual work must happen before a decision can be made, such as provisioning access so an API can be judged | Doing the work, or handing the human a precise checklist. The answer records what was done and the facts later tickets depend on |
 
-This skill never compares architectural approaches itself. That comparison belongs to `egm-brainstorm`, which is invoked explicitly, so an `approach` ticket stops the session and asks the user to run it. If `egm-brainstorm` is not installed, the ticket is blocked.
+This skill never compares architectural approaches itself. That comparison belongs to `egm-brainstorm`, so an `approach` ticket invokes it with the ticket's question and the decisions already settled. The human still chooses among the approaches it reports. If `egm-brainstorm` is unavailable, the ticket is blocked.
 
 A prototype is throwaway. It stays inside the map's assets directory and never enters production source paths. Turning a prototype into shipped code is delivery and belongs to `codinary`.
 
