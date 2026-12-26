@@ -9,7 +9,7 @@ Modular, production-grade agent skills designed for autonomous pair programming,
 Skill | Focus | Description
 :--- | :--- | :---
 [`setup`](./setup/SKILL.md) | Project Setup | Applies the Agentic standards to the current project: previews with a dry run, picks the language and agent rules, then writes `CLAUDE.md`, linter configs, and CI. Invoke explicitly with `/agentic:setup` (plugin) or `/setup`.
-[`codinary`](./codinary/SKILL.md) | End-to-End SDE Delivery | One entry point for scoped implementation, behavior tests, live web/mobile/desktop verification, production readiness, and independent QA, with at most two fix cycles, explicit verification blockers, and optional `lazy` (role-adapted Ponytail minimal-code discipline) and `sapa` (cost-aware model routing) modes.
+[`codinary`](./codinary/SKILL.md) | End-to-End SDE Delivery | One entry point for scoped implementation, behavior tests, live web/mobile/desktop verification, interface design sources selected per surface with reviewer design critique, production readiness, and independent QA, with at most two fix cycles, explicit verification blockers, and optional `lazy` (role-adapted Ponytail minimal-code discipline) and `sapa` (cost-aware model routing) modes.
 [`code-review`](./code-review/SKILL.md) | Independent QA Review | Dual-axis review comparing changes against documented repo standards and issue specs in parallel subagents.
 [`tdd`](./tdd/SKILL.md) | Test-Driven Development | Red &rarr; green discipline; refactoring belongs to review, seam discovery, interface-driven verification, and mock containment.
 [`diagnosing-bugs`](./diagnosing-bugs/SKILL.md) | Systematic Debugging | Scientific root-cause isolation, feedback loop construction, and bisection for hard bugs and performance regressions.
@@ -29,11 +29,11 @@ npx -y github:igmrrf/agentic skills --global --agent codex
 npx -y github:igmrrf/agentic skills --agent opencode --skill codinary,tdd
 ```
 
-The [usage guide](../docs/usage.md) explains invocation and project setup. Installation establishes discoverability; host tools and independent-worker capabilities determine runtime coverage. See the [compatibility matrix](../docs/integration/compatibility-matrix.md).
+The [usage guide](../docs/usage.md) explains invocation and project setup. The [end-to-end workflow](../docs/workflow.md) shows how the skills combine. Installation establishes discoverability; host tools and independent-worker capabilities determine runtime coverage. See the [compatibility matrix](../docs/integration/compatibility-matrix.md).
 
 ## Maintaining the Skills
 
-Add skills to [registry/skills.json](../registry/skills.json), then generate and check metadata. Versions come from `package.json`; plugin manifests and catalogs are generated. Follow the [development and verification guide](../docs/development.md) before release.
+Before proposing a skill, run the overlap tests in [adding a skill](../docs/adding-skills.md); most proposals become an enhancement to an existing skill. Add admitted skills to [registry/skills.json](../registry/skills.json), then generate and check metadata. Versions come from `package.json`; plugin manifests and catalogs are generated. Follow the [development and verification guide](../docs/development.md) before release.
 
 ## Requirements and EGM design capabilities
 

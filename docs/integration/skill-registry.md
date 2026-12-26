@@ -51,6 +51,8 @@ The installer resolves `grill-me` to `grilling`, preserving one interview engine
 
 ## Extension procedure
 
+Follow [adding a skill](../adding-skills.md) for the overlap tests and admission criteria that precede registration.
+
 Add a scoped canonical skill and all required resources, add its strict entry, resolve overlaps/ownership, then generate/check. Codinary needs no registry-specific rewrite. Add dependency edges only for actual mandatory invocation/installation requirements; use relatedSkills for optional guidance. Keep authority with Agentic standards, EGM design and Codinary delivery. Alias metadata never authorizes an operation.
 
 ## Specialist extension

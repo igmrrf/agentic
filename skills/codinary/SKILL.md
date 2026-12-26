@@ -39,7 +39,7 @@ A successful build or an empty findings list alone does not establish completion
   source/contract review, and other independent checks required. Unavailability
   alone does not imply a waiver.
 
-Read [design-intake.md](references/design-intake.md) when routing unclear requirements, complex/high-risk design, or an explicitly supplied EGM handoff. Direct delivery retains this contract. Read [planning.md](references/planning.md) for dependency-aware vertical slices and interface decisions.
+Read [design-intake.md](references/design-intake.md) when routing unclear requirements, complex/high-risk design, or an explicitly supplied EGM handoff. Direct delivery retains this contract. Read [planning.md](references/planning.md) for dependency-aware vertical slices and interface decisions. Read [ui-design.md](references/ui-design.md) when the change adds or alters a user-visible interface; it selects design sources per affected surface the way platform verification selects checks.
 
 ## Execution options
 
@@ -101,6 +101,12 @@ Before implementation:
    [platform-verification.md](references/platform-verification.md) for **every
    affected product surface**, including clients and services in a full-stack
    change. These are execution requirements, not optional suggestions.
+   For a change to a user-visible interface, apply
+   [ui-design.md](references/ui-design.md): decide the design scope, select
+   sources (the project's own design system first, then a skill the user
+   named, then the bundled reference for each surface), and record
+   `ui_design`, `surfaces`, `design_scope`, and `design_sources` in `brief.md`.
+   Record `ui_design: not applicable` with the reason otherwise.
 6. Put the verification matrix in `brief.md`: criterion/risk, automated check,
    runtime or visual check, target/configuration, expected observation, evidence
    location, phase (`pre_release` or `post_release`), and whether it is required.
@@ -127,7 +133,8 @@ the reason, and never lower an acceptance criterion to obtain a pass.
 Use a fresh, full-tools implementer with the brief, ledger, repository paths, and
 the implementer instructions in [roles.md](references/roles.md) (plus the
 implementer `lazy` addendum and `sapa` model selection from
-[modes.md](references/modes.md) when active). Assign explicit
+[modes.md](references/modes.md) when active). When `ui_design` is applicable,
+name the `design_sources` from the brief in the implementer's inputs. Assign explicit
 file/module ownership. Tell agents they share the workspace and must accommodate
 others' edits. The orchestrator owns the process and does not edit source.
 
@@ -144,7 +151,9 @@ files, latest handoff, and reviewer instructions in [roles.md](references/roles.
 (plus the reviewer `lazy` addendum and `sapa` model policy from
 [modes.md](references/modes.md) when active).
 The reviewer may run tests and the application and write evidence in the run
-directory, but does not edit source or weaken checks.
+directory, but does not edit source or weaken checks. When `ui_design` is
+applicable, the reviewer also applies [ui-critique.md](references/ui-critique.md)
+and records its checks and findings in the same review artifacts.
 
 Require independent execution of the required `pre_release` matrix against
 current source, including platform interaction and visual inspection. The reviewer checks the

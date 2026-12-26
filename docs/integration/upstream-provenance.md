@@ -76,4 +76,14 @@ Caveman imports only core `skills/caveman/SKILL.md`. Local changes restrict acti
 
 Security Audit retains all 20 files under its upstream skill directory. Only `SKILL.md` adds a prominent local integration notice and required `INTEGRATION.md` pointer. All phase/attack instructions, schema, validators and tests remain byte-identical. Agentic owns the new boundary document and generated metadata/dependency/Agentic-license files; no upstream origin is fabricated for those additions. New upstream notices live inside their respective skills so existing EGM bundles do not acquire unrelated third-party content.
 
+## Interface design references (2026-12-26)
+
+| Source | Revision | Licensing treatment |
+| --- | --- | --- |
+| [Anthropic frontend-design](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070/skills/frontend-design) | `719bc4d770751e89b8937629f83a2f87bcdef070` | Apache-2.0; the upstream license file has no copyright line. Full text ships in `skills/codinary/`; the adapted file carries a modification notice. |
+| [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines/tree/434b7f91364665f2f733b310ec54809bf8f37937) | `434b7f91364665f2f733b310ec54809bf8f37937` | MIT, Copyright (c) 2025 Vercel Labs; full notice ships in `skills/codinary/`. |
+| [Impeccable](https://github.com/pbakaus/impeccable/tree/db524262c0fb5816e768eb54929d5ff7bcd0b143/skill/reference) | `db524262c0fb5816e768eb54929d5ff7bcd0b143` | Apache-2.0, Copyright 2025 Paul Bakaus; full text ships in `skills/codinary/`. `NOTICE.txt` retains the upstream attribution to ehmo's MIT `platform-design-skills` for the iOS and Android files. |
+
+Six adapted files live under `skills/codinary/references/design/`; the JSON manifest records their source and destination digests plus four notice mappings. Only reference Markdown is imported: no upstream script, hook, engine, telemetry, agent or command. The critique rubric is split into two files to meet the 400-line cap, with no rubric text removed. `ui-design.md` and `ui-critique.md` are Agentic-authored and have no upstream origin; they cite WCAG 2.2 criteria and other primary sources by name and number only.
+
 The existing vendored/static-data size exemption applies to unchanged upstream validators, tests, schema and cohesive functions/comments. No instruction, check, or evidence requirement is truncated to meet a local line cap. [Integration decisions](caveman-security-audit.md) record exclusions, boundaries and acceptance criteria; [verification](caveman-security-verification.md) distinguishes runtime evidence from static/package checks.

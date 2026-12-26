@@ -109,6 +109,8 @@ Native plugins and packages expose the same canonical skills. Generated manifest
 
 - [Installation](docs/installation.md): native plugins, project/global skills, updates, removal, and troubleshooting.
 - [Usage](docs/usage.md): setup, delivery, debugging, and review examples.
+- [End-to-end workflow](docs/workflow.md): every skill in order, from setup to verified release, with the gate for each step.
+- [Adding a skill](docs/adding-skills.md): overlap tests, admission criteria, and the registration steps.
 - [Skill catalog](skills/README.md): individual workflows and their requirements.
 - [Language standards](docs/standards.md): language guides, configuration files, and architecture patterns.
 - [Development and verification](docs/development.md): packaging, validation, tests, and release checks.
