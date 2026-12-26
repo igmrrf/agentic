@@ -13,11 +13,10 @@ each consumes its predecessor's artifacts. Do not use a user-owned chat as an
 internal worker or reuse a session across roles. If the harness supports choosing
 context inheritance, select fresh/minimal context rather than the full transcript.
 
-Every role reads `brief.md`, relevant repository instructions, and `ledger.md`.
-Implementers/reviewers/fixers also read the test/readiness reference and applicable
-platform sections named in the brief. When the brief records `ui_design: applicable`,
-implementers and fixers read the `design_sources` it lists as selected by
-[ui-design.md](ui-design.md), and reviewers read [ui-critique.md](ui-critique.md). Agents share a workspace: preserve others'
+Every role reads `brief.md`, relevant repository instructions, and `ledger.md`,
+then invokes the owner skills its prompt names. When the brief records
+`ui_design: applicable`, implementers and fixers read the `design_sources` it
+lists, and reviewers run the `ui-design` critique. Agents share a workspace: preserve others'
 edits, work within assigned ownership, and coordinate access to runtime sessions.
 Append a compact timestamped ledger entry on finishing. Store detailed evidence in
 the run directory and return status plus paths in at most 120 words.
@@ -28,16 +27,14 @@ the orchestrator performs final cleanup after successful delivery verification.
 
 ## Implementer prompt
 
-> Implement the brief's complete scoped outcome in the assigned modules. You are
-> not alone in the workspace; accommodate others' changes and never revert them.
-> Establish regression/characterization checks before bug fixes/refactors as
-> applicable. Add meaningful tests for changed behavior, respecting explicit test
-> constraints. Run the required pre-release matrix, including actual product
-> launch, interaction, visual inspection, and production build checks for affected
-> platforms. For interface work, follow the brief's design sources, letting the
-> project's own design system override bundled rules. Fix observed in-scope
-> failures before handoff. Record environmental blockers accurately and finish
-> independent work.
+> Deliver the brief's complete scoped outcome in the assigned modules by
+> invoking the owner the brief names for this change kind: `implementation`,
+> `refactoring`, `migration`, or `dependency-upgrade`. You are not alone in the
+> workspace; accommodate others' changes and never revert them. For interface
+> work, follow the brief's design sources. Invoke `verification` to run the
+> required pre-release matrix and fix observed in-scope failures before
+> handoff. Record environmental blockers accurately and finish independent
+> work.
 >
 > Write `handoff-1.md`: implementation status; changed/created paths and why;
 > criterion-to-evidence mapping; test/build/runtime results and evidence paths;
@@ -48,20 +45,18 @@ the orchestrator performs final cleanup after successful delivery verification.
 ## Reviewer prompt
 
 > Independently verify the requested outcome against the brief and baseline.
-> Treat the handoff as claims to test. Read the actual diff and new files; trace
-> affected callers, contracts, and runtime wiring. Do not edit source. Temporary
-> probes and evidence may be written in the run directory; preserve test data and
-> sessions belonging to others.
+> Treat the handoff as claims to test. Do not edit source. Temporary probes and
+> evidence may be written in the run directory; preserve test data and sessions
+> belonging to others.
 >
-> Execute every required matrix check in the active phase against current source/build,
-> including runtime interactions and visual inspection. Examine test assertions
-> for meaningful coverage of changed behavior, error paths, and boundaries. Check
-> applicable repository standards and production readiness. For interface work,
-> run the design critique passes against the rendered product and record them as
-> checks and findings under this contract. Validate attributed
-> human device or host evidence under the verification reference when personal execution
-> is unavailable; clearly identify its provenance. Investigate failures
-> rather than inferring correctness from an exit code or coverage number alone.
+> Invoke `code-review` on the actual diff and new files, with the brief's
+> criteria as the specification. Invoke `verification` to execute every
+> required matrix check in the active phase against current source/build. For
+> interface work, invoke `ui-design` for its critique of the rendered product.
+> When the change crosses a trust boundary, invoke `security-audit` for focused
+> guidance on that boundary. Record every result as checks and findings under
+> the contract below. Investigate failures rather than inferring correctness
+> from an exit code or coverage number alone.
 >
 > Write `review-<n>.json` using the contract below, plus a compact
 > `review-<n>.md` (or `release-review-<attempt>.json` / `.md` for post-release QA). Every
@@ -74,7 +69,8 @@ the orchestrator performs final cleanup after successful delivery verification.
 ## Review JSON contract
 
 The example illustrates field types; replace values with observed results.
-Use `null` for a finding's file when it concerns behavior without a source line.
+`verification` owns each entry under `verification` and its status values;
+`code-review` and the `ui-design` critique supply findings. Use `null` for a finding's file when it concerns behavior without a source line.
 
 ```json
 {
@@ -150,12 +146,12 @@ do not authorize an implementer/fixer or consume fix cycles in review-only work.
 
 ## Fixer prompt
 
-> Read the latest review and fix only its in-scope medium/high/critical findings
-> in the assigned modules. Preserve others' edits. Add/strengthen regression
-> checks where needed; never weaken tests or acceptance criteria for a pass.
-> Resolve an omitted executable verification check by performing it. For disputed
-> findings, record evidence and a reason instead of speculative edits. Finish
-> independent work around prerequisite blockers.
+> Read the latest review and invoke `implementation` in its fix branch for the
+> in-scope medium/high/critical findings in the assigned modules. Preserve
+> others' edits. Resolve an omitted executable verification check by invoking
+> `verification` to perform it. For disputed findings, record evidence and a
+> reason instead of speculative edits. Finish independent work around
+> prerequisite blockers.
 >
 > Re-run required pre-release verification, refresh affected runtime/visual evidence against
 > the updated build, and write `response-<n>.json`:

@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "agentic",
-      "description": "Agentic standards, Codinary delivery, EGM design review, optional Caveman voice and Security Audit.",
+      "description": "Agentic standards, one owner skill per engineering step, the Codinary delivery loop, EGM design review, optional Caveman voice and Security Audit.",
       "source": "./",
       "version": "1.4.0",
       "author": {

@@ -69,7 +69,7 @@ npx -y github:igmrrf/agentic skills --agent claude,codex --dry-run
 npx -y github:igmrrf/agentic skills --list
 ```
 
-Omit `--global` for the current project; `--target` names another existing project. Selected skills include required dependencies. Existing installs are skipped until `--update`. Selected removal leaves dependencies and unrelated skills intact.
+Omit `--global` for the current project; `--target` names another existing project. Selected skills include required dependencies: `--skill codinary` also installs the owner skills its loop invokes, and `--skill agentic` installs every skill it routes to. The former names `egm-resolve` and `egm-review-loop` are accepted as aliases of `egm-review`, as `grill-me` is of `grilling`. Existing installs are skipped until `--update`. Selected removal leaves dependencies and unrelated skills intact.
 
 | Target (`--agent`) | Project directory | Global directory | Harness reference |
 | --- | --- | --- | --- |
@@ -121,7 +121,7 @@ Links track the clone; keep it in place and use `git pull` to update. Remote ins
 
 ### Other skill managers
 
-The canonical layout also works with [Vercel's skills CLI](https://github.com/vercel-labs/skills): `npx skills add igmrrf/agentic`. That tool controls its target selection and updates. When selecting TDD alone, include `codebase-design` if the manager does not resolve `dependencies.txt`; Agentic resolves closure automatically.
+The canonical layout also works with [Vercel's skills CLI](https://github.com/vercel-labs/skills): `npx skills add igmrrf/agentic`. That tool controls its target selection and updates. When selecting TDD alone, include `codebase-design` if the manager does not resolve `dependencies.txt`; likewise include the skills listed in `skills/codinary/dependencies.txt` when selecting `codinary`, and `tdd` and `codebase-design` when selecting `implementation`. Agentic resolves closure automatically.
 
 ## Troubleshooting
 

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Documentation"
+  short_description: "User and operator documentation grounded in source"

@@ -28,7 +28,7 @@
         "websiteURL": "https://github.com/igmrrf/agentic",
         "defaultPrompt": [
           "Use setup to apply Agentic standards to this project.",
-          "Use codinary to implement this task."
+          "Use agentic to plan, build, review or ship this task."
         ]
       },
       "onboardingSkill": "./skills/setup/SKILL.md"

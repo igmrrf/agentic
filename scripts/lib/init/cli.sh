@@ -31,7 +31,7 @@ Options:
       --no-ci                 Skip copying GitHub Actions CI workflows
       --no-agent-rules        Skip setting up AI agent rules
   -s, --with-starter          Include sample starter code and test files (default: false, standards & linters only)
-      --skills, --with-skills Include engineering agent skills (codinary, tdd, code-review, etc.)
+      --skills, --with-skills Include engineering agent skills (agentic, codinary, tdd, code-review, etc.)
   -r, --ref <git-ref>         Branch, tag, or commit to fetch in remote mode (default: main; env AGENTIC_REF)
   -f, --force                 Overwrite existing configuration files
   -h, --help                  Show this help message

@@ -1,0 +1,42 @@
+UI Design third-party design references
+
+Agentic's ui-design skill is MIT licensed (LICENSE-Agentic.txt). The files under
+design/ are adapted from the works below. Each adapted file carries a
+modification notice naming its source, revision and the changes made. No upstream
+endorsement is implied.
+
+1. Anthropic frontend-design skill
+   Source: https://github.com/anthropics/skills (skills/frontend-design/SKILL.md)
+   Revision: 719bc4d770751e89b8937629f83a2f87bcdef070
+   License: Apache License 2.0 (LICENSE-Upstream-Anthropic-Apache-2.0.txt)
+   Adapted file: design/web-direction.md
+
+2. Vercel Web Interface Guidelines
+   Source: https://github.com/vercel-labs/web-interface-guidelines (command.md)
+   Revision: 434b7f91364665f2f733b310ec54809bf8f37937
+   License: MIT, Copyright (c) 2025 Vercel Labs (LICENSE-Upstream-Vercel-MIT.txt)
+   Adapted file: design/web-interface.md
+
+3. Impeccable
+   Source: https://github.com/pbakaus/impeccable
+   (skill/reference/ios.md, android.md, critique-rubric.md)
+   Revision: db524262c0fb5816e768eb54929d5ff7bcd0b143
+   License: Apache License 2.0, Copyright 2025 Paul Bakaus
+   (LICENSE-Upstream-Impeccable-Apache-2.0.txt)
+   Adapted files: design/ios.md, design/android.md,
+   design/critique-heuristics.md,
+   design/critique-load-personas.md
+
+   From the upstream NOTICE.md, applicable to ios.md and android.md:
+   The skill/reference/ios.md and skill/reference/android.md platform reference
+   files are distilled from ehmo's platform-design-skills (Apple Human Interface
+   Guidelines and Material Design 3 rules), rewritten in Impeccable's voice.
+   Original work: https://github.com/ehmo/platform-design-skills
+   Original license: MIT
+   Author: ehmo
+
+   Upstream notices for the browser extension fonts and consent rules are
+   omitted because those components are not distributed here.
+
+Only the files listed above are distributed. Upstream scripts, hooks, engines,
+telemetry, agents, plugins and other commands are excluded.

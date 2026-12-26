@@ -1,8 +1,8 @@
 {
-  "skills/codinary/SKILL.md": "078f67a1f8a5f3223c5398e589ddf41e64a06f3230f7569f2de076357c2d1532",
-  "skills/codinary/references/roles.md": "7f9ed14700f2faf557d255a923d1c1e50b221982d8247c9f090bc297b623b4df",
-  "skills/codinary/references/verification.md": "2e13475562b439a58b5625a22d95221e0fa6ade1d2130d6f2cfcbda6f959c92c",
-  "skills/codinary/references/platform-verification.md": "9457dab4d40fba9c17a325abac0a35fbe5d1884cac9197a0b5ab53ae9cadd73f",
+  "skills/codinary/SKILL.md": "8e18dd97d96f1644133bcfa88814d02abfab4a90d44326f72c804a58c0ea8701",
+  "skills/codinary/references/roles.md": "f36b928f4eb2f2b030a3164fcbfa5868b2160b81283004629ed20a7e50e328ee",
+  "skills/verification/READINESS.md": "4318fe8977cb78a96cdb448f54e2cbfdb7ad1b58ce26a8bdb9fa8c833260f2d9",
+  "skills/verification/PLATFORMS.md": "57750a08a259726c115a3c43f80f5c68dd4fa226a7705f40b0acbc93d559fc32",
   "skills/codinary/evals/TESTING.md": "fb8c83b58f162a74156b171343cb5ebea5ef4ebd9705b5029a4ffee3c5f17308",
-  "docs/integration/codinary-invariants.md": "5d9784145d3d7c8199fa4c6bcff0c6e95d40b1d682ee84b25c8634def45a7edf"
+  "docs/integration/codinary-invariants.md": "270eb5f976b286e126300b5e2e48aca5647c2e3411d3b46520f2db293993fd4a"
 }

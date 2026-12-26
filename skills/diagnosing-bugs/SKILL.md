@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
+description: Diagnosis loop that takes a hard bug or performance regression to a proven cause. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow. Writing the fix belongs to implementation; a live production outage belongs to incident-response.
 ---
 
 # Diagnosing Bugs
@@ -81,7 +81,7 @@ When forcing a red signal with a temporary mutation, save the exact diff and obs
 
 Once it's red, shrink the repro to the **smallest scenario that still goes red**. Cut inputs, callers, config, data, and steps **one at a time**, re-running the loop after each cut, and keep only what's load-bearing for the failure.
 
-Why bother: a minimal repro shrinks the hypothesis space in Phase 3 (fewer moving parts left to suspect) and becomes the clean regression test in Phase 5.
+Why bother: a minimal repro shrinks the hypothesis space in Phase 3 (fewer moving parts left to suspect) and becomes the regression test the fix starts from.
 
 Done when **every remaining element is load-bearing**: removing any one of them makes the loop go green.
 
@@ -113,28 +113,28 @@ Tool preference:
 
 **Perf branch.** For performance regressions, logs are usually wrong. Instead: establish a baseline measurement (timing harness, `performance.now()`, profiler, query plan), then bisect. Measure first, fix second.
 
-## Phase 5: Fix + regression test
+## Phase 5: Prove the cause
 
-Write the regression test **before the fix**, but only if there is a **correct seam** for it.
+A hypothesis is the cause only when an experiment shows it. Make the smallest change that the surviving hypothesis predicts will turn the loop green, run the loop, then revert the change and watch it go red again. Save the exact diff and both observations. This probe is evidence, not the fix: restore the source and verify its identity before going on.
 
-A correct seam is one where the test exercises the **real bug pattern** as it occurs at the call site. If the only available seam is too shallow (single-caller test when the bug needs multiple callers, unit test that can't replicate the chain that triggered the bug), a regression test there gives false confidence.
+State the cause in one sentence that names the code, the condition, and the effect. If the probe does not flip the loop, the hypothesis is wrong: return to Phase 3.
 
-**If no correct seam exists, that itself is the finding.** Note it. The codebase architecture is preventing the bug from being locked down. Flag this for the next phase.
+Then name the **correct seam** for the regression test: one where a test exercises the real bug pattern as it occurs at the call site. If the only available seam is too shallow (a single-caller test when the bug needs multiple callers, a unit test that cannot replicate the chain that triggered the bug), a regression test there gives false confidence. **If no correct seam exists, that itself is a finding.** Note it: the architecture is preventing the bug from being locked down.
 
-If a correct seam exists:
-
-1. Turn the minimised repro into a failing test at that seam.
-2. Watch it fail.
-3. Apply the fix.
-4. Watch it pass.
-5. Re-run the Phase 1 feedback loop against the original (un-minimised) scenario.
-
-## Phase 6: Cleanup
+## Phase 6: Clean up and hand off
 
 Required before declaring done:
 
-- [ ] Original repro no longer reproduces (re-run the Phase 1 loop)
-- [ ] Regression test passes (or absence of seam is documented)
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
+- [ ] The Phase 5 probe reverted, and the source identical to where diagnosis started
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
-- [ ] The hypothesis that turned out correct is stated in the commit / PR message, so the next debugger learns
+
+Return the diagnosis to the caller:
+
+- The one loop command, and its red output on the unfixed source
+- The minimised repro
+- The cause, with the probe diff and the red, green, red observations
+- The hypotheses ruled out, and what ruled each out
+- The correct seam for the regression test, or the finding that none exists
+
+Diagnosis ends at a proven cause. The fix and its regression test belong to `implementation`, which starts from the loop command and the minimised repro.

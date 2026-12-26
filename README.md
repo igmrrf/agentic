@@ -17,7 +17,7 @@ Version **1.4.0** (2026-10-29). See the [changelog](CHANGELOG.md).
 - **17 skills** released, covering setup, requirements, design review, delivery, testing, debugging, code review, and security.
 - **7 languages** with standards, toolchain configuration, and CI templates: Rust, Go, TypeScript, Python, Lua, Swift, and Kotlin.
 - **12 harnesses** with tested installation paths, listed under [Install](#install).
-- **Unreleased:** a 19th skill, `agentic`, is a single entry point that picks the skill owning the next step. An 18th skill, `charting`, plans efforts too large for one session as a persistent map of decision tickets. Codinary selects interface design sources per surface and adds design critique to independent review. An [end-to-end workflow guide](docs/workflow.md) and a [skill admission flow](docs/adding-skills.md) were also added.
+- **Unreleased:** the set grows to 29 skills, and every software-engineering step has exactly one owner skill. `agentic` is a single entry point that picks the skill owning the next step. `charting` plans efforts too large for one session as a persistent map of decision tickets. Twelve owner skills were added: `implementation`, `refactoring`, `migration`, `dependency-upgrade`, `verification`, `release`, `ui-design`, `documentation`, `observability`, `incident-response`, `tech-debt`, and `licensing`. `codinary` is now the delivery loop that sequences those owners and performs no step itself. `egm-resolve` and `egm-review-loop` were merged into `egm-review`; both old names remain as aliases. An [end-to-end workflow guide](docs/workflow.md) and a [skill admission flow](docs/adding-skills.md) were also added.
 
 Known limit: installation makes the workflows discoverable, but independent reviews and live verification need fresh subagents and the matching tools in your harness. Checks that cannot run are reported as blocked, never as passed.
 
@@ -29,14 +29,18 @@ Known limit: installation makes the workflows discoverable, but independent revi
 | Single entry point | [`agentic`](skills/agentic/SKILL.md) |
 | Large-effort planning | [`charting`](skills/charting/SKILL.md) |
 | Requirements and domain design | [`grilling`](skills/grilling/SKILL.md), [`domain-modeling`](skills/domain-modeling/SKILL.md), [`codebase-design`](skills/codebase-design/SKILL.md) |
-| Architecture and design review (EGM) | `egm-brainstorm`, `egm-draft`, `egm-review`, `egm-review-loop`, `egm-resolve` |
-| Codebase documentation | [`egm-bootstrap`](skills/egm-bootstrap/SKILL.md), [`egm-drift-report`](skills/egm-drift-report/SKILL.md) |
-| Implementation and delivery | [`codinary`](skills/codinary/SKILL.md) |
-| Testing, debugging, and review | [`tdd`](skills/tdd/SKILL.md), [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md), [`code-review`](skills/code-review/SKILL.md) |
-| Security | [`security-audit`](skills/security-audit/SKILL.md) |
+| Architecture and design review (EGM) | [`egm-brainstorm`](skills/egm-brainstorm/SKILL.md), [`egm-draft`](skills/egm-draft/SKILL.md), [`egm-review`](skills/egm-review/SKILL.md) (review, resolve, and loop branches) |
+| Interface design and operational signals | [`ui-design`](skills/ui-design/SKILL.md), [`observability`](skills/observability/SKILL.md) |
+| Codebase documentation | [`egm-bootstrap`](skills/egm-bootstrap/SKILL.md), [`egm-drift-report`](skills/egm-drift-report/SKILL.md), [`documentation`](skills/documentation/SKILL.md) |
+| Delivery loop | [`codinary`](skills/codinary/SKILL.md) |
+| Source changes | [`implementation`](skills/implementation/SKILL.md), [`refactoring`](skills/refactoring/SKILL.md), [`migration`](skills/migration/SKILL.md), [`dependency-upgrade`](skills/dependency-upgrade/SKILL.md) |
+| Testing, debugging, verification, and review | [`tdd`](skills/tdd/SKILL.md), [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md), [`verification`](skills/verification/SKILL.md), [`code-review`](skills/code-review/SKILL.md) |
+| Release and operations | [`release`](skills/release/SKILL.md), [`incident-response`](skills/incident-response/SKILL.md) |
+| Security and licensing | [`security-audit`](skills/security-audit/SKILL.md), [`licensing`](skills/licensing/SKILL.md) |
+| Maintenance planning | [`tech-debt`](skills/tech-debt/SKILL.md) |
 | Conversational voice | [`caveman`](skills/caveman/SKILL.md) |
 
-EGM owns architecture and design documentation. Codinary owns implementation and delivery verification. A clean design review and human approval are separate steps. The [skill catalog](skills/README.md) describes each skill.
+Every step has one owner skill. EGM owns architecture and design documentation. Codinary is the delivery loop: it sequences the owner skills for build, independent review, verification, bounded fixes, and release, keeps the run record, and performs no step itself. A clean design review and human approval are separate steps. The [skill catalog](skills/README.md) describes each skill.
 
 ## Install
 
@@ -80,7 +84,8 @@ Use diagnosing-bugs to investigate this failing test.
 Use code-review to review the changes since main.
 ```
 
-- Focused feature or bug: start with `codinary`.
+- Focused feature or bug to deliver: start with `codinary`, which runs the owner skills for building, review, and verification.
+- One step without the loop: name its owner, for example `implementation`, `refactoring`, `verification`, or `release`.
 - Unclear requirements: start with `grilling`.
 - Complex architecture: design and review with EGM, then hand the approved design to `codinary`.
 - Effort too large for one session: chart it with `charting` and resolve one decision per session.
@@ -100,7 +105,7 @@ Replace `typescript` with `rust`, `go`, `python`, `lua`, `swift`, `kotlin`, or `
 | Location | Responsibility |
 | --- | --- |
 | [`CODING.md`](CODING.md), language directories | Standards, architecture examples, toolchains, and starter code. |
-| [`skills/`](skills/) | The 19 installable skills with their references and scripts. |
+| [`skills/`](skills/) | The 29 installable skills with their references and scripts. |
 | [`framework/egm/`](framework/egm/) | Design-review personas, rubrics, and documentation templates. |
 | [`registry/`](registry/), [`lib/`](lib/) | Skill metadata, registry validation, and design-handoff contracts. |
 | [`bin/`](bin/), [`scripts/`](scripts/), [`templates/`](templates/) | Initializer, harness installer, packaging, agent rules, and CI templates. |

@@ -362,7 +362,7 @@ print_next_steps() {
         return
     fi
     log_success "Skills installation complete!"
-    log_info "Start a new harness session or reload skills, then invoke setup or codinary."
+    log_info "Start a new harness session or reload skills, then invoke setup or agentic."
     if [[ "$INSTALL_GLOBAL" == "false" ]]; then
         log_info "Commit the installed skill directories to share them with your team."
     fi

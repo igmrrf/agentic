@@ -4,10 +4,10 @@ Choosing among skills belongs to the `agentic` skill, which holds the route tabl
 
 | Scope as received | Codinary does | Completion boundary |
 | --- | --- | --- |
-| Small, localized, understood and reversible | Direct discovery and proportional verification | Existing delivery contract |
-| A few unsettled criteria, architecture understood | Targeted grilling for those criteria, then delivery | Settled criteria, then delivery |
+| Small, localized, understood and reversible | Direct delivery with a proportionate matrix | Existing delivery contract |
+| A few unsettled criteria, architecture understood | Invoke `grilling` for those criteria, then delivery | Settled criteria, then delivery |
 | Design risk with no approved design supplied: uncertain architecture, authorization/privacy, data integrity, major API/migration, distributed or operational risk | Report the risk and the recommended design route before implementation; start no design work; proceed directly only when the caller chose direct delivery | Approved design through intake, or the caller's direct instruction |
-| Review-only | Requested source review only | Report; findings do not authorize fixes |
+| Review-only | Open the run and start at review; no implementer or fixer | Report; findings do not authorize fixes |
 | Implementation-only | Direct scope, or explicitly supplied approved-design mode | Honor scope and all existing QA obligations |
 
 Judge uncertainty, boundary type/count, security/privacy, data integrity, reversibility and operations, not line count. Do not turn small work into full design ceremony. Specialists return scoped results to the caller and never recursively invoke delivery.
@@ -24,7 +24,7 @@ Copy the validator's canonical criterion IDs/text into brief.md by reference/pro
 
 Set in_implementation only by a validated transition; transition output is a new JSON artifact, not an automatic write. Preserve stable snapshots and revalidate before delegation. If implementation discovers changed requirements, constraints or architecture, stop affected dependent work, return the divergence to design, supersede old version, renew affected review and human approval/current assertion. Replan affected checks without lowering criteria. Any signed-content byte change, including editorial text, invalidates approval; changes outside signed content do not. Expected-current replay prevention depends on the external caller assertion and is not a global latest-version service.
 
-All Codinary roles, reviewer JSON, statuses, two-fix limit, narrow resource waivers, review-only rules, cleanup and release semantics remain authoritative. Design reviews are not implementation QA. Read planning.md when composing a medium/large delivery plan.
+All Codinary roles, reviewer JSON, statuses, two-fix limit, narrow resource waivers, review-only rules, cleanup and release semantics remain authoritative. Design reviews are not implementation QA.
 
 ## Successful and rejected intake records
 
