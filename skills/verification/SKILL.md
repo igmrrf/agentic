@@ -7,7 +7,7 @@ description: "Plan and run the checks that prove a change works: behavior tests,
 
 Verification turns acceptance criteria into a **matrix** of checks, then runs the matrix and records what was observed. It has two branches, **plan** and **run**. It changes no source and weakens no check; it writes only the matrix, evidence, and results.
 
-A check proves something only when it is tied to the source state it ran against. Evidence from an earlier state is a pointer to where to look, never a result.
+A check proves something only when it is tied to the source state it ran against. Evidence from an earlier state is a pointer to where to look, never a result. A result recorded against a source state with the identical fingerprint, on the same target and configuration, is that state's result and may be cited with its original evidence; an independent run still executes the checks itself.
 
 ## Plan
 
@@ -16,6 +16,10 @@ A check proves something only when it is tied to the source state it ran against
 3. **Choose the checks.** Read [READINESS.md](READINESS.md) and map every changed behavior and criterion to an observable assertion and every relevant readiness risk to a check.
 4. **Cover every affected surface.** Read the matching sections of [PLATFORMS.md](PLATFORMS.md): web, mobile, desktop, service, CLI or library, infrastructure. A full-stack change covers its clients and its services.
 5. **Write the matrix.** One row per check: stable ID (`V1`, ...), linked criteria, automated check, runtime or visual check, target and configuration, expected observation, evidence location, phase (`pre_release` or `post_release`), and whether it is required. Add startup commands, test accounts and data, ports, devices, teardown, and prerequisites. Give each not-applicable decision its reason.
+
+6. **Pair every comparison.** A check that claims a change is faster, smaller, cheaper, or otherwise better records two arms: baseline and candidate, on identical inputs, the same environment, and the same measure, with enough repetitions to see the variance. One arm alone, or arms measured differently, proves nothing.
+
+Asked how a whole repository should be tested, with no single change in play, plan the same way: the criteria are the product's critical journeys and public contracts, and the matrix says which level of test covers each and what is left uncovered. Where rendered appearance is itself a contract, add screenshot comparison against an approved baseline; a changed baseline is inspected before it is accepted.
 
 Planning is done when every criterion maps to at least one required check, and every required check names a command or steps and an expected observation. Require the checks the change or repository policy justifies; an unrelated audit is out of scope.
 

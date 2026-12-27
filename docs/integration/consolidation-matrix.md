@@ -173,3 +173,43 @@ All twelve adopted skills are model-invoked and return their result to the calle
 | `tdd` | ENHANCE | Restructuring after green belongs to `refactoring`; choosing which checks a change needs belongs to `verification` |
 
 The earlier statements that Codinary owns implementation, verification, interface design or release describe the arrangement before this section. Codinary remains the only owner of the delivery loop, `agentic` the only owner of route selection, and EGM the only design owner. Rejected upstream orchestrators, automatic commits and tracker automation stay rejected.
+
+## Installed skills review (2026-12-27)
+
+Every skill installed alongside Agentic that had no row above was compared with its closest owner using the overlap tests in [adding a skill](../adding-skills.md). No skill is added and the canonical set stays at 29. A gap is filled inside its existing owner, or it is not filled. Nothing below is adapted upstream text: every addition is written by Agentic, so no notice or provenance mapping is added, and the upstreams are named only as the comparison that exposed the gap.
+
+Owners enhanced:
+
+| Owner | Disposition | What it gained; what exposed the gap |
+| --- | --- | --- |
+| `ui-design` | ENHANCE | `design/motion.md`: whether to animate, easing, duration, springs, origin, gestures, haptics, reduced motion, implementation rules for web and React Native, and a motion review pass in the critique. `design/mobile-web.md`: viewport units, input size, keyboard, swipe areas, real-hardware check. The critique may cover screens the user names when no change is in play. Exposed by the Emil Kowalski motion skills and `mobile-native` |
+| `code-review` | ENHANCE | A third axis, Defects: correctness and performance defects that neither a documented standard nor the spec covers. Every finding names a location and a proposed fix; an unsettled point is a question. States that it issues no verdict. Exposed by the `engineering` plugin's `code-review` and by `caveman-review` |
+| `release` | ENHANCE | Commit message content rules that hold under any format, and a fallback format when the repository shows none. A deployment's rollout plan names approvals, who is told beforehand, and an observation window. Exposed by `caveman-commit` and the plugin's `deploy-checklist` |
+| `implementation` | ENHANCE | Scope is fixed before building in every run, not only under Codinary's `lazy` mode: omissions are recorded with the condition that brings them back, a defect fix carries no cleanup, and a new dependency states its tradeoff. `CONFLICTS.md` resolves a merge or rebase conflict and returns; the concluding commit stays with `release`. Exposed by `lean-build`, `surgical-patch` and `resolving-merge-conflicts` |
+| `verification` | ENHANCE | Paired baseline and candidate for any comparison; when a recorded result may be cited; repository-wide test planning and screenshot comparison. `READINESS.md` is a protected delivery contract and is unchanged. Exposed by `caveman-optimize`, `verify-and-stop` and the plugin's `testing-strategy` |
+| `diagnosing-bugs` | ENHANCE | A ranking key for hypotheses and a bounded "cause not proven" return. Exposed by `investigate-first` |
+| `refactoring` | ENHANCE | No dependency or configuration growth; done means the named shape was reached and not exceeded. Exposed by `safe-refactor` |
+| `incident-response` | ENHANCE | A communication owner for severity 1 and 2, default update intervals, and fixed update fields with a state vocabulary. Exposed by the plugin's `incident-response` |
+| `documentation` | ENHANCE | Onboarding guide as a form; a runbook states access needed and escalation. Exposed by the plugin's `documentation` |
+
+Candidates:
+
+| Source | Disposition | Rationale |
+| --- | --- | --- |
+| `investigate-first`, `lean-build`, `safe-refactor`, `surgical-patch`, `verify-and-stop` (Caveman repository) | REJECT | Each overlaps its owner on trigger and artifact, and three change source an owner controls. `surgical-patch` allows a fix with no reproduction and `verify-and-stop` lets the verifier edit product code. Their useful sentences are in the owners above |
+| Caveman family: `cavecrew`, `caveman-commit`, `caveman-compress`, `caveman-discover`, `caveman-evidence-review`, `caveman-explore`, `caveman-help`, `caveman-learn`, `caveman-manage`, `caveman-optimize`, `caveman-review`, `caveman-setup`, `caveman-stats`, `megacave`, `ultracave` | REJECT | Confirms the [earlier exclusion](caveman-security-audit.md). Ten depend on the Caveman service, CLI or hook runtime; `cavecrew` runs a second locate, fix and verify loop; `caveman-commit` and `caveman-review` overlap `release` and `code-review` on trigger |
+| Emil Kowalski motion skills: `animate`, `animate-expo`, `animation-vocabulary`, `apple-design`, `emil-design-eng`, `find-animation-opportunities`, `improve-animations`, `review-animations` | KEEP | The motion gap that held this upstream at DEFER is now covered by `ui-design` in Agentic's wording. The skills themselves edit source, write plan files or issue their own verdict |
+| `mobile-native` | KEEP | Covered by `design/mobile-web.md` and the existing web rules; the skill itself edits source |
+| `pick-ui-library`, `ask-sonner` | REJECT | A preference list and vendor documentation; no artifact |
+| taste-skill set: `design-taste-frontend`, `design-taste-frontend-v1`, `gpt-taste`, `high-end-visual-design`, `industrial-brutalist-ui`, `minimalist-ui`, `stitch-design-taste`, `redesign-existing-projects`, `image-to-code`, `imagegen-frontend-web`, `imagegen-frontend-mobile`, `full-output-enforcement` | REJECT | Confirms the earlier taste-skill row. Preference-driven and mutually contradictory; `redesign-existing-projects` contradicts `web-interface.md`; the image skills need an image tool no skill declares; `full-output-enforcement` is an output preference with no artifact |
+| `impeccable` typography, colour, spacing, internationalization and product-interface references | DEFER | Real reference depth `ui-design` lacks, but adapting it needs an import at a newly pinned revision with digests, and the files were surveyed by heading only. Commands and runtime stay REJECT |
+| `engineering` plugin: `architecture`, `debug`, `tech-debt`, `system-design` | KEEP | `domain-modeling`, `diagnosing-bugs`, `tech-debt`, and `egm-brainstorm` with `egm-draft` already cover them and are stricter. `debug` writes the fix, which belongs to `implementation` |
+| `engineering` plugin: `code-review`, `deploy-checklist`, `documentation`, `incident-response`, `testing-strategy` | REJECT | Templates with no evidence rule or authority statement; their useful content is in the owners above. `code-review` issues a verdict, which is Codinary's |
+| `engineering` plugin: `standup` | REJECT | Personal workflow; no owner can hold it, matching the earlier rows for `retro`, `loop-me` and `handoff` |
+| `resolving-merge-conflicts` | REJECT | Commits without authorization and forbids aborting; removed upstream on 2026-09-24. The procedure is now `skills/implementation/CONFLICTS.md` |
+| `write-swift` | DEFER | Standards material, which belongs to `swift/CODING.md` and not to a skill. It contradicts that standard in eight places and its language-version claims are unverified |
+| `find-skills` | REJECT | Installs external skills globally, bypassing admission and provenance, and competes with `agentic` for route selection |
+| Auditing agent instruction files for duplicates and stale paths (`caveman-learn`, `caveman-compress`) | DEFER | A real gap with no owner; both candidates depend on an absent CLI or send the file to a provider. No evidence of need yet |
+| `brandkit`, `clip`, `shorts`, `video`, `supoclip`, `rex`, `tuios`, `scaffold-exercises`, `migrate-to-shoehorn` | REJECT | Outside engineering scope |
+
+No candidate came with a task the 29 skills had handled badly. Each enhancement rests on a comparison of texts, and the `code-review` gap on reading its sub-agent briefs, not on a run.

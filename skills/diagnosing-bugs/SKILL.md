@@ -89,7 +89,7 @@ Do not proceed until you have reproduced **and** minimised.
 
 ## Phase 3: Hypothesise
 
-Generate **3–5 ranked hypotheses** before testing any of them. Single-hypothesis generation anchors on the first plausible idea.
+Generate **3–5 ranked hypotheses** before testing any of them. Single-hypothesis generation anchors on the first plausible idea. Rank by two things: how well the evidence so far supports the hypothesis, and how cheaply it can be ruled out. A cheap test of a plausible hypothesis goes first, even ahead of a likelier one that is expensive to test.
 
 Each hypothesis must be **falsifiable**: state the prediction it makes.
 
@@ -119,6 +119,8 @@ A hypothesis is the cause only when an experiment shows it. Make the smallest ch
 
 State the cause in one sentence that names the code, the condition, and the effect. If the probe does not flip the loop, the hypothesis is wrong: return to Phase 3.
 
+Returning is bounded. When two full rounds of hypotheses have been ruled out, or the next probe needs something unavailable (production access, a device, data, a person's knowledge), stop and return **cause not proven**: the loop, the minimised repro, every hypothesis ruled out with what ruled it out, the leading suspects still standing, and the exact thing that would unblock the next probe. A cause that is only plausible is never reported as proven.
+
 Then name the **correct seam** for the regression test: one where a test exercises the real bug pattern as it occurs at the call site. If the only available seam is too shallow (a single-caller test when the bug needs multiple callers, a unit test that cannot replicate the chain that triggered the bug), a regression test there gives false confidence. **If no correct seam exists, that itself is a finding.** Note it: the architecture is preventing the bug from being locked down.
 
 ## Phase 6: Clean up and hand off
@@ -133,7 +135,7 @@ Return the diagnosis to the caller:
 
 - The one loop command, and its red output on the unfixed source
 - The minimised repro
-- The cause, with the probe diff and the red, green, red observations
+- The cause, with the probe diff and the red, green, red observations; or **cause not proven**, with what is needed to continue
 - The hypotheses ruled out, and what ruled each out
 - The correct seam for the regression test, or the finding that none exists
 

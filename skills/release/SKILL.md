@@ -15,13 +15,21 @@ Every release action leaves the workspace and is hard to take back. Each one nee
 
    | Artifact | Rule |
    | --- | --- |
-   | Commit and pull request | The repository's message and description format; only the task's own changes staged |
+   | Commit and pull request | The repository's message and description format; only the task's own changes staged; content as below |
    | Version | The project's scheme; under semantic versioning a breaking change raises the major |
    | Changelog | One entry per user-visible change, written for the person upgrading |
    | Package | Built from a clean checkout of the named revision by the project's release build |
    | Signature | Signing and notarization through the project's existing process; keys stay where they are |
 
-4. **Plan the rollout.** Read [TARGETS.md](TARGETS.md) for the kind of software being released. Write the order of steps, the smoke check after each, the signal that triggers a rollback, and the rollback itself. A step only a human can perform is written as an instruction for that human.
+   **Commit message content.** The format is the repository's. Where its history and contributor documents show none, use a short imperative subject and a body separated by a blank line. Whatever the format:
+
+   - The subject says what changed, specifically enough to find the commit later.
+   - The body says why: the reason and the consequence, which the diff cannot show. Leave out what the diff already says.
+   - A body is required for a breaking change (what breaks and how to adapt), a security fix (the impact, without a working exploit), a data or schema migration (whether it is reversible), and a revert (what is reverted and why).
+   - One commit carries one logical change. Unrelated changes are separate commits.
+   - The message contains no secret, token, or personal data.
+
+4. **Plan the rollout.** Read [TARGETS.md](TARGETS.md) for the kind of software being released. Write the order of steps, the smoke check after each, the signal that triggers a rollback, and the rollback itself. For a deployment, also write the approvals the project requires and whether each is recorded, who is told before it starts (the people on call and affected stakeholders), and the observation window afterwards: how long, which signals, and who watches them. A step only a human can perform is written as an instruction for that human.
 5. **Execute the authorized actions** in order, one at a time. After each, record what was released: the revision, the artifact digest or version, the target, and the time. Stop at the first failed smoke check and follow the rollback plan. A failed deployment is diagnosed before it is tried again.
 6. **Hand the released revision to `verification`** for the `post_release` checks, and report the state as observed: committed, pushed, tagged, published, staged, or deployed.
 

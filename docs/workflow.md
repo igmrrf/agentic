@@ -17,7 +17,7 @@ Each responsibility has exactly one owner, and every software-engineering step b
 | EGM (`egm-*`) | Architecture, design documents, design review | Source changes, human approval |
 | Delivery loop (`codinary`) | Sequencing build, independent review, verification, and at most two fix cycles, then release; the run record; the pass, fail, or blocked verdict | Any step itself: it edits no source, reviews nothing, and runs no product check. Design approval |
 | Source owners (`implementation`, `refactoring`, `migration`, `dependency-upgrade`) | One kind of source change each: new or changed behavior and fixes, behavior-preserving restructure, phased transition of something deployed, third-party version change | Review their own work, release |
-| Proof (`tdd`, `verification`, `code-review`) | Behavior tests at agreed seams; the verification matrix and its results; the standards and specification report on a diff | Source fixes for what they find |
+| Proof (`tdd`, `verification`, `code-review`) | Behavior tests at agreed seams; the verification matrix and its results; the standards, specification, and defect report on a diff | Source fixes for what they find |
 | Release (`release`) | Commit, pull request, version, package, publish, deploy, rollout, rollback | Any action without authorization that names it; source fixes |
 | Design specialists (`codebase-design`, `ui-design`, `observability`) | Module interfaces and seams; interface direction, rules, and critique; the operational signal plan | Source changes |
 | Analysis specialists (`diagnosing-bugs`, `security-audit`, `tech-debt`, `licensing`) | A proven cause; security guidance or audit records; a ranked debt register or deprecation plan; a licence and notice inventory | Fixes for what they report |
@@ -52,7 +52,7 @@ Each responsibility has exactly one owner, and every software-engineering step b
 | 7 | [`verification`](../skills/verification/SKILL.md) | Auto | Verification matrix, then one status per check with evidence |
 | 8 | [`security-audit`](../skills/security-audit/SKILL.md) | Auto (guidance); full audit on explicit request | Guidance, or `findings.json`, coverage ledger, and reports |
 | 8 | [`licensing`](../skills/licensing/SKILL.md) | Auto | Licence inventory, conflicts, unknowns, missing notices |
-| 9 | [`code-review`](../skills/code-review/SKILL.md) | Auto | Standards report and Spec report for a diff |
+| 9 | [`code-review`](../skills/code-review/SKILL.md) | Auto | Standards, Spec, and Defects reports for a diff |
 | 10 | [`release`](../skills/release/SKILL.md) | Auto | The released identity and the checks still owed |
 | 11 | [`documentation`](../skills/documentation/SKILL.md) | Auto | Grounded documents and the claims left unverified |
 | 11 | [`egm-drift-report`](../skills/egm-drift-report/SKILL.md) | Auto | `drift_report.md` |
@@ -202,11 +202,11 @@ Run `code-review` against a fixed point, with the specification:
 Use code-review to review the changes since main against docs/specs/password-reset.md.
 ```
 
-Two fresh subagents report separately. Standards checks documented repository rules plus a baseline of code smells. Spec checks missing requirements, unrequested behavior, and wrong implementations. The findings are never merged into one ranking.
+Three fresh subagents report separately. Standards checks documented repository rules plus a baseline of code smells. Spec checks missing requirements, unrequested behavior, and wrong implementations. Defects reads the diff for correctness and performance defects that neither a standard nor the spec covers. Every finding names its location and a proposed fix. The findings are never merged into one ranking.
 
 This is a report on a diff. It does not run the product; running the checks belongs to `verification`. Inside a Codinary run the reviewer invokes both. Use `code-review` by itself for work that did not go through Codinary, for a pull request from someone else, or as a final pass before merge.
 
-Gate: no hard Standards violation and no missing or wrong Spec requirement, or each remaining one is accepted by a human.
+Gate: no hard Standards violation, no missing or wrong Spec requirement, and no Defects finding, or each remaining one is accepted by a human.
 
 ### Step 10: Release and confirm
 

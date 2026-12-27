@@ -17,7 +17,8 @@ Documentation here is written for a **reader with a task**. Every statement in i
    | How-to guide | Finish a specific task | Numbered steps with the prerequisites stated first |
    | Reference | Look up an exact fact | Complete, uniform, ordered like the thing it describes |
    | Explanation | Understand why | Prose on the reasons and the trade-offs |
-   | Runbook | Recover a running system | Symptom, check, action, and how to confirm it worked |
+   | Runbook | Recover a running system | Access needed before starting; symptom, check, action, and how to confirm it worked; whom to escalate to and when |
+   | Onboarding guide | Become productive in a codebase or team | The path from a clean machine to a first change: access to request, setup that was run, where things live, and whom to ask |
 
    One document takes one form. Material of another form goes in its own document and is linked.
 2. **Find the existing home.** Read the current documents, their structure, and their conventions. Extend the page that already owns the topic; a second page on one topic is how documents drift.
