@@ -1,6 +1,6 @@
 # Installation
 
-Install a native package or copy skills into your harness's discovery directory. Choose one channel per harness to avoid duplicate skill names. GitHub installation works directly from this repository; no npm publication is required.
+Install a native package or copy skills into your harness's discovery directory. Choose one channel per harness to avoid duplicate skill names. GitHub installation works directly from this repository; no npm publication is required. The same package is published to npm as `@igmrrf/agentic`, so `npx -y @igmrrf/agentic` can replace `npx -y github:igmrrf/agentic` in any command below.
 
 ## Claude Code plugin
 

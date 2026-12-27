@@ -12,7 +12,7 @@ After [installation](installation.md), reload your harness and invoke setup:
 | Antigravity CLI | `/setup` | `/codinary <task>` |
 | Other skill-capable harnesses | Ask “Use setup to apply Agentic standards” | Ask “Use codinary to deliver this task” |
 
-Plugin namespaces and menus depend on the host version. If a command is absent, inspect its skills list and name the installed skill in your request. OpenCode exposes a native skill tool; Windsurf/Cascade also supports `@skill-name`.
+Plugin namespaces and menus depend on the host version. If a command is absent, open your harness's skills list and name the installed skill in your request. OpenCode exposes a native skill tool; Windsurf/Cascade also supports `@skill-name`.
 
 ## Project setup
 
@@ -55,7 +55,7 @@ criteria in issue 42.
 
 Codinary is the delivery loop. It invokes the owner skill for each step: `implementation`, `refactoring`, `migration`, or `dependency-upgrade` to build, `code-review` and `verification` for independent review, `implementation` again for at most two fix cycles, and `release` when you authorize it. A fix request goes to `codinary`, which has `diagnosing-bugs` prove the cause first; `diagnosing-bugs` by itself stops at the cause. Optional execution modifiers combine in either order:
 
-- `/codinary lazy [lite|full|ultra] <task>` — applies Ponytail minimal-code discipline, adapted to each subagent role (implementer, reviewer, fixer) without cutting safety, accessibility, or required QA.
+- `/codinary lazy [lite|full|ultra] <task>` — applies a minimal-code discipline (called Ponytail: write only what the criteria require), adapted to each subagent role (implementer, reviewer, fixer) without cutting safety, accessibility, or required QA.
 - `/codinary sapa <task>` — discovers available harness models first, routes repetitive low-reasoning tasks to cheaper models, and keeps intelligence-requiring tasks on the default model.
 
 Name an owner skill directly when you want one step and no loop:
@@ -75,7 +75,7 @@ TDD guides behavior tests; diagnosing-bugs proves causes; verification plans and
 
 The [end-to-end workflow](workflow.md) orders every skill into one path and states the gate for each step.
 
-Describe the outcome and `agentic` chooses the skill for the next step, or name a skill yourself. Use `grilling` to clarify uncertain requirements. For an effort too large or uncertain for one session, use `charting` to chart the open decisions and resolve one per session. For substantial architecture work, use `egm-brainstorm` for alternatives, `egm-draft` for a design, and `egm-review` for independent critique, for dispositions of its findings, and for repeated rounds. The former `egm-resolve` and `egm-review-loop` skills are now its Resolve and Loop branches: ask `egm-review` to resolve or to loop. The old names remain registry aliases, so the installer resolves them to `egm-review`. Use `ui-design` for interface direction, rules, or a critique, and `observability` for what a running system must emit. Codinary remains the delivery entry point.
+Describe the outcome and `agentic` chooses the skill for the next step, or name a skill yourself. Use `grilling` to clarify uncertain requirements. For an effort too large or uncertain for one session, use `charting` to chart the open decisions and resolve one per session. For substantial architecture work, use `egm-brainstorm` for alternatives, `egm-draft` for a design, and `egm-review` for independent critique, for dispositions of its findings, and for repeated rounds. The former `egm-resolve` and `egm-review-loop` skills are now its Resolve and Loop branches: ask `egm-review` to resolve or to loop. The old names remain registry aliases, so the installer resolves them to `egm-review`. Use `ui-design` for interface direction, rules, or a critique, and `observability` for what a running system must emit. Delivery itself still goes through `codinary`, whether you name it or `agentic` routes to it.
 
 EGM creates and reviews design documentation. A clean review is separate from human approval. Approved-design intake has a signed handoff contract; ordinary implementation requests do not need it. See [architecture](integration/architecture.md) and [handoff requirements](integration/handoff-contract.md).
 

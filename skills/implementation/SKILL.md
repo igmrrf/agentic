@@ -1,6 +1,6 @@
 ---
 name: implementation
-description: "Write the source for one settled change that adds or alters behavior, or fix review findings, as a complete vertical slice with its tests. Use when the user names implementation, when acceptance criteria are settled and code is wanted without a delivery loop, or when a merge or rebase has stopped on a conflict. A restructure that keeps behavior belongs to refactoring, a data or contract transition to migration, a dependency change to dependency-upgrade, an unknown cause to diagnosing-bugs."
+description: "Write the source for one settled change that adds or alters behavior, or fix review findings, as a complete vertical slice with its tests. Use when the user names implementation, when acceptance criteria are settled and code is wanted without a delivery loop, or when a merge, rebase, or cherry-pick has stopped on a conflict. A restructure that keeps behavior belongs to refactoring, a data or contract transition to migration, a dependency change to dependency-upgrade, an unknown cause to diagnosing-bugs."
 ---
 
 # Implementation

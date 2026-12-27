@@ -16,7 +16,7 @@ Each responsibility has exactly one owner, and every software-engineering step b
 | Decision planning (`charting`) | The map of open and settled decisions for an effort that spans sessions | Source changes, design approval, delivery |
 | EGM (`egm-*`) | Architecture, design documents, design review | Source changes, human approval |
 | Delivery loop (`codinary`) | Sequencing build, independent review, verification, and at most two fix cycles, then release; the run record; the pass, fail, or blocked verdict | Any step itself: it edits no source, reviews nothing, and runs no product check. Design approval |
-| Source owners (`implementation`, `refactoring`, `migration`, `dependency-upgrade`) | One kind of source change each: new or changed behavior and fixes, behavior-preserving restructure, phased transition of something deployed, third-party version change | Review their own work, release |
+| Source owners (`implementation`, `refactoring`, `migration`, `dependency-upgrade`) | One kind of source change each: new or changed behavior, fixes, and merge or rebase conflict resolution; behavior-preserving restructure, phased transition of something deployed, third-party version change | Review their own work, release |
 | Proof (`tdd`, `verification`, `code-review`) | Behavior tests at agreed seams; the verification matrix and its results; the standards, specification, and defect report on a diff | Source fixes for what they find |
 | Release (`release`) | Commit, pull request, version, package, publish, deploy, rollout, rollback | Any action without authorization that names it; source fixes |
 | Design specialists (`codebase-design`, `ui-design`, `observability`) | Module interfaces and seams; interface direction, rules, and critique; the operational signal plan | Source changes |
@@ -44,7 +44,7 @@ Each responsibility has exactly one owner, and every software-engineering step b
 | 5 | [`egm-review`](../skills/egm-review/SKILL.md) | Auto | Review branch: per-stage reports and `consolidated_review_report.md`. Resolve branch: finding dispositions and authorized document repairs. Loop branch: review rounds until two consecutive clean rounds or the five-round cap |
 | 7 | [`codinary`](../skills/codinary/SKILL.md) | Auto | The delivery run: `brief.md`, `ledger.md`, reviews, evidence, `summary.md`, and a verdict of Done, Done with notes, Blocked, or Needs human |
 | 7 | [`diagnosing-bugs`](../skills/diagnosing-bugs/SKILL.md) | Auto | Reproducing loop, minimised reproduction, proven cause |
-| 7 | [`implementation`](../skills/implementation/SKILL.md) | Auto | A vertical slice with its tests, or fixes for review findings |
+| 7 | [`implementation`](../skills/implementation/SKILL.md) | Auto | A vertical slice with its tests, fixes for review findings, or a resolved merge or rebase conflict |
 | 7 | [`tdd`](../skills/tdd/SKILL.md) | Auto | Behavior tests at agreed seams, written red before green |
 | 7 | [`refactoring`](../skills/refactoring/SKILL.md) | Auto | Restructured code, characterization tests, and a contract comparison |
 | 7 | [`migration`](../skills/migration/SKILL.md) | Auto | Phased runbook: expand, migrate, contract, with rehearsal evidence and rollback per phase |
@@ -72,6 +72,7 @@ Judge by uncertainty, number and type of affected interfaces, security and priva
 | Bug or performance regression to fix | Diagnose, then deliver | 7 (the loop has `diagnosing-bugs` prove the cause before anything is built) |
 | Bug whose cause is wanted, with no fix | Diagnosis only | `diagnosing-bugs` alone |
 | One delivery step by itself, with no loop | The step's owner | `implementation`, `tdd`, `refactoring`, `migration`, `dependency-upgrade`, or `verification` from Step 7 |
+| A merge, rebase, or cherry-pick stopped on a conflict | Resolve, then the release gate | `implementation`, then 10 for the concluding commit |
 | Production outage | Restore, then diagnose, then deliver | `incident-response`, `diagnosing-bugs`, then 7 for the permanent fix |
 | Requirements unclear, architecture understood | Requirements, then delivery | 3, 7 |
 | Uncertain architecture, authorization or privacy, data integrity, major API or migration, distributed or operational risk | Full path | 3 through 10 |
@@ -125,7 +126,7 @@ Gate: a draft with stable requirement and acceptance IDs and a list of open deci
 
 ### Step 5: Review the design independently
 
-Run `egm-review` on the draft. The default interactive preset runs five stages in fresh contexts and pauses after each.
+Run `egm-review` on the draft. The default interactive preset runs five stages in fresh contexts and pauses after each. The stages keep their EGM numbers, 5 to 9; these are stage numbers, unrelated to the step numbers of this guide.
 
 | Stage | Tests |
 | --- | --- |
@@ -145,15 +146,15 @@ Gate: every blocker and major finding has a disposition of fixed or accepted ris
 
 A clean review means reviewed. Approval is a separate act by a human.
 
-For approved-design delivery, the handoff is a versioned payload with a detached human receipt and a trust file that you supply from outside the repository:
+For approved-design delivery, the handoff is a versioned payload with a detached human receipt and a trust file that you supply from outside the repository. Read the [handoff contract](integration/handoff-contract.md) and [security model](integration/security-model.md) before the first use, and create the payload, receipt, and trust file as that contract describes; none of the earlier steps writes them for you.
 
 ```text
-agentic handoff validate --root <repo> --artifact <relative-handoff.json>
-agentic handoff transition --root <repo> --artifact <relative-handoff.json> --to in_review
-agentic handoff intake --mode handoff --root <repo> --artifact <relative-handoff.json> --receipt <receipt.json> --trust <external-trust.json>
+npx -y github:igmrrf/agentic handoff validate --root <repo> --artifact <relative-handoff.json>
+npx -y github:igmrrf/agentic handoff transition --root <repo> --artifact <relative-handoff.json> --to in_review
+npx -y github:igmrrf/agentic handoff intake --mode handoff --root <repo> --artifact <relative-handoff.json> --receipt <receipt.json> --trust <external-trust.json>
 ```
 
-The lifecycle runs draft, in_review, reviewed, approved, in_implementation. `transition` prints a new artifact; save it to a new file and validate again. Changing any signed byte invalidates the approval. Read the [handoff contract](integration/handoff-contract.md) and [security model](integration/security-model.md) before the first use.
+In a clone of this repository, `node bin/agentic.js handoff ...` runs the same commands. The lifecycle runs draft, in_review, reviewed, approved, in_implementation. `transition` prints a new artifact; save it to a new file and validate again. Changing any signed byte invalidates the approval.
 
 Gate: `intake` exits 0. A failed intake blocks the request; it is never retried as a direct task. Routes without a formal design skip this step and give Codinary the requirements brief directly.
 
@@ -192,7 +193,7 @@ The audit never edits source. Findings recommend fixes and do not authorize them
 
 Use `licensing` when a dependency or copied code is added, or before the first distribution. It inventories the licences of direct and transitive dependencies and vendored code against how the project is distributed and lists missing notices. It reports conflicts and unknowns; a person decides whether a conflict is acceptable, and replacing a dependency goes to `dependency-upgrade`.
 
-Gate: both validators pass and each confirmed finding is fixed through Codinary or accepted by a named human. Zero confirmed findings is not proof of complete coverage.
+Gate, for a full audit: its two validators (`validate-findings.cjs` and `validate-coverage-ledger.cjs`) pass and each confirmed finding is fixed through Codinary or accepted by a named human. Zero confirmed findings is not proof of complete coverage.
 
 ### Step 9: Review the source independently
 
@@ -256,7 +257,6 @@ Interface design is owned by `ui-design`. Its design branch selects sources and 
 | `egm-brainstorm` and `egm-draft` | The approach is still open and alternatives need comparing | The approach is chosen and it needs a reviewable specification |
 | `code-review` and `egm-review` | The subject is a source diff | The subject is a design document |
 | `code-review` and `egm-drift-report` | One change is checked against its specification | Whole documents are checked against the current implementation |
-| `egm-review` Review and Loop branches | One review pass is wanted | Rounds should repeat until the document is clean |
 | `diagnosing-bugs` and `codinary` | The cause is wanted, with no fix yet | The fix should be delivered and verified |
 | `grilling` and `charting` | The open decisions fit one conversation | The decisions span sessions and some cannot be stated yet |
 | `charting` and `implementation` slicing | The work is deciding what to build | The decisions are settled and the work is ordering implementation slices |
@@ -265,15 +265,13 @@ Interface design is owned by `ui-design`. Its design branch selects sources and 
 | `domain-modeling` and `egm-bootstrap` | You are defining what words mean | You are documenting what the code does |
 | `egm-review` Review and Loop branches | You want the five fixed stages with a checkpoint after each | You want chosen reviewers to iterate until two clean rounds |
 | `egm-review` Resolve and Loop branches | Findings already exist and need dispositions | Review and resolution should alternate |
-| `egm-review` and `code-review` | The target is a design document | The target is a source diff |
-| `code-review` and `codinary` | You want a standards and specification report on a diff | You want the whole loop: build, that report, executed checks on the running product, and bounded fixes |
-| `egm-drift-report` and `code-review` | You compare the whole codebase with its architecture documents | You compare one change with its specification |
+| `code-review` and `codinary` | You want a standards, specification, and defects report on a diff | You want the whole loop: build, that report, executed checks on the running product, and bounded fixes |
 | `codinary` and a single owner skill | You want delivery with independent review, a fix budget, and a run record | You want one step and no loop |
 | `implementation` and `refactoring` | Behavior is added or altered | Structure changes and observable behavior stays identical |
 | `refactoring` and `migration` | Only code inside this codebase changes shape | Something deployed readers or writers depend on changes shape: schema, stored data, public API, message format, configuration |
 | `migration` and `dependency-upgrade` | The project's own schema, data, or API moves | A third-party dependency, runtime, or toolchain version moves |
 | `implementation` and `migration` | You are writing the application code that uses the new shape | You are planning and rehearsing the phased transition to it |
-| `verification` and `code-review` | You want checks planned or executed and the running product observed | You want a diff read against standards and specification |
+| `verification` and `code-review` | You want checks planned or executed and the running product observed | You want a diff read for standards, specification, and defects |
 | `verification` and `tdd` | You are choosing which checks a change needs, or proving existing work | You are writing behavior tests red before green |
 | `tdd` and `implementation` | You want behavior tests at agreed seams | You want the complete slice: tests, code, wiring, and checks |
 | `release` and `verification` | Verified work should leave the working tree | The work still has to be proven correct |
@@ -291,6 +289,6 @@ Interface design is owned by `ui-design`. Its design branch selects sources and 
 | `ui-design` and `codebase-design` | The question is what a person sees or operates | The question is a module's interface or seam in code |
 | `ui-design` and `implementation` | You want design sources, rules, or a critique | You want the interface code written |
 | `security-audit` guidance and full audit | You have a focused security question inside other work | You need coverage records and verified findings for a codebase |
-| `security-audit` and `code-review` | The question is whether a trust boundary can be violated | The question is conformance to standards and specification |
+| `security-audit` and `code-review` | The question is whether a trust boundary can be violated | The question is conformance to standards and specification, or a correctness or performance defect in the diff |
 
 To propose a skill that this guide does not cover, follow [adding a skill](adding-skills.md).

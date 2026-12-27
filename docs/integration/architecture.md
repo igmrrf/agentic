@@ -18,13 +18,13 @@ A complex migration can now move through grilling requirements, EGM brainstorm/d
 | Multi-session decision planning | skills/charting; planning documents only, returns settled decisions to its caller |
 | Architecture and design review | Five skills/egm-* entrypoints, framework/egm resources; egm-review carries the review, resolve and loop branches, and egm-resolve and egm-review-loop are its aliases |
 | Delivery loop over build, review, verification and bounded fixes | skills/codinary: SKILL.md, references/roles.md, references/modes.md, references/design-intake.md; sequences owners, keeps the run record, decides the verdict, performs no step |
-| Source for one settled behavior change, and the fix branch | skills/implementation and its SLICING.md; builds each slice with tdd |
+| Source for one settled behavior change, and the fix branch | skills/implementation with SLICING.md and CONFLICTS.md; builds each slice with tdd |
 | Behavior-preserving restructure | skills/refactoring; characterization tests and contract comparison |
 | Phased transition of a deployed schema, data, API or configuration | skills/migration; expand, migrate, contract runbook |
 | Third-party dependency and toolchain version change | skills/dependency-upgrade |
 | Behavioral tests at agreed public interfaces | skills/tdd |
 | Verification matrix planning and execution | skills/verification with READINESS.md and PLATFORMS.md |
-| Independent source review on standards and specification axes | skills/code-review |
+| Independent source review on standards, specification and defects axes | skills/code-review |
 | Root cause diagnosis | skills/diagnosing-bugs; stops at a proven cause |
 | Authorized release actions and rollout | skills/release and its TARGETS.md |
 | Deep module and interface design vocabulary | skills/codebase-design |
