@@ -178,6 +178,8 @@ The earlier statements that Codinary owns implementation, verification, interfac
 
 Every skill installed alongside Agentic that had no row above was compared with its closest owner using the overlap tests in [adding a skill](../adding-skills.md). No skill is added and the canonical set stays at 29. A gap is filled inside its existing owner, or it is not filled. Nothing below is adapted upstream text: every addition is written by Agentic, so no notice or provenance mapping is added, and the upstreams are named only as the comparison that exposed the gap.
 
+The earlier `code-review` row that keeps two axes describes the skill before this section; it now has three.
+
 Owners enhanced:
 
 | Owner | Disposition | What it gained; what exposed the gap |
