@@ -12,12 +12,12 @@ One engineering system that travels with you. The same standards and workflows a
 
 ## Current state
 
-Version **1.5.1** (2026-12-27). See the [changelog](CHANGELOG.md).
+Version **1.5.2** (2026-12-27). See the [changelog](CHANGELOG.md).
 
-- **17 skills** released, covering setup, requirements, design review, delivery, testing, debugging, code review, and security.
+- **29 skills** released, covering setup, routing, planning, requirements, design and design review, delivery, source changes, testing, debugging, verification, code review, release, operations, documentation, security, and licensing.
 - **7 languages** with standards, toolchain configuration, and CI templates: Rust, Go, TypeScript, Python, Lua, Swift, and Kotlin.
 - **12 harnesses** with tested installation paths, listed under [Install](#install).
-- **Unreleased:** the set grows to 29 skills, and every software-engineering step has exactly one owner skill. `agentic` is a single entry point that picks the skill owning the next step. `charting` plans efforts too large for one session as a persistent map of decision tickets. Twelve owner skills were added: `implementation`, `refactoring`, `migration`, `dependency-upgrade`, `verification`, `release`, `ui-design`, `documentation`, `observability`, `incident-response`, `tech-debt`, and `licensing`. `codinary` is now the delivery loop that sequences those owners and performs no step itself. `egm-resolve` and `egm-review-loop` were merged into `egm-review`; both old names remain as aliases. An [end-to-end workflow guide](docs/workflow.md) and a [skill admission flow](docs/adding-skills.md) were also added.
+- **New in 1.5:** the set grew from 17 to 29 skills, and every software-engineering step has exactly one owner skill. `agentic` is a single entry point that picks the skill owning the next step. `charting` plans efforts too large for one session as a persistent map of decision tickets. Twelve owner skills were added: `implementation`, `refactoring`, `migration`, `dependency-upgrade`, `verification`, `release`, `ui-design`, `documentation`, `observability`, `incident-response`, `tech-debt`, and `licensing`. `codinary` is now the delivery loop that sequences those owners and performs no step itself. `egm-resolve` and `egm-review-loop` were merged into `egm-review`; both old names remain as aliases. An [end-to-end workflow guide](docs/workflow.md) and a [skill admission flow](docs/adding-skills.md) were also added. 1.5.1 added a third `code-review` axis (Defects), merge and rebase conflict resolution in `implementation`, and motion and mobile-web references in `ui-design`.
 
 Known limit: installation makes the workflows discoverable, but independent reviews and live verification need fresh subagents and the matching tools in your harness. Checks that cannot run are reported as blocked, never as passed.
 

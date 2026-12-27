@@ -14,4 +14,4 @@ What "released" means changes with the kind of software. Read the row that match
 | Embedded or firmware | Signed image for a hardware revision | Bench device, a small fleet group, then staged over-the-air | Boot, version report, and the changed function on real hardware | The retained previous image slot. A device with no fallback slot needs physical recovery |
 | Data pipeline or model | Versioned job, dataset, or model artifact | Shadow or backfill run beside the current one, then switch | Row counts, schema, and quality checks against the previous output | Repoint consumers to the previous output version |
 
-Rollback rows marked as impossible are **irreversible** steps: name them in the plan and confirm them with the user immediately before they run.
+Where a Rollback cell says something cannot be undone (a version number never reused, an installed build that cannot be recalled, a device with no fallback slot), that step is **irreversible**: name it in the plan and confirm it with the user immediately before it runs.

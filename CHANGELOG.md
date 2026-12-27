@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-12-27
+
+### Fixed
+
+- The README no longer lists the 29-skill set as unreleased or counts 17 skills.
+- The workflow guide's handoff commands run through `npx -y github:igmrrf/agentic`, and the guide says where the handoff payload, receipt, and trust file come from. The step for trying a new skill in `docs/adding-skills.md` installs from the clone, since the published package does not yet contain it.
+- The workflow guide, the architecture overview, and the `ui-design` critique describe 1.5.1 as shipped: three `code-review` axes, conflict resolution in `implementation`, and the mobile-web rules in the surface pass. `implementation` also triggers on a stopped cherry-pick, matching its body and the route table.
+- `code-review` no longer requires `docs/agents/issue-tracker.md`, a file Agentic does not create, to fetch an issue.
+- Wording: duplicate rows removed from the neighbouring-skills table, EGM stage numbers explained, the security gate names its validators, and unclear sentences in `incident-response`, `release`, the usage guide, and the skill catalog are rewritten.
+- The installation guide states that the package is on npm as `@igmrrf/agentic`.
+
 ## [1.5.1] - 2026-12-27
 
 ### Added
@@ -19,13 +30,13 @@ All notable changes to this project will be documented in this file.
 - `verification` requires a paired baseline and candidate for any comparison, says when a recorded result may be cited, and plans repository-wide testing.
 - `diagnosing-bugs` ranks hypotheses by evidence and cost to rule out, and returns "cause not proven" after a bounded search.
 - `refactoring`, `incident-response`, and `documentation` each gain small rules recorded in the consolidation matrix.
-- The consolidation matrix records a disposition for every skill installed alongside Agentic. No skill is added; the count stays at 29.
+- The consolidation matrix records a disposition for every third-party skill that was compared against Agentic's owners. No skill is added; the count stays at 29.
 
 ## [1.5.0] - 2026-12-27
 
 ### Added
 
-- Codinary selects interface design sources per affected surface (web, iOS, Android, desktop) during discovery and records them in the brief: the project's own design system first, then a design skill the user named, then bundled references. The independent reviewer runs design critique passes on the running product and records them under the existing review contract. No new skill, verdict, or fix cycle is introduced.
+- Codinary selects interface design sources per affected surface (web, iOS, Android, desktop) during discovery and records them in the brief: the project's own design system first, then a design skill the user named, then bundled references. The independent reviewer runs design critique passes on the running product and records them under the existing review contract. No new skill, verdict, or fix cycle is introduced. (Superseded within this release by `ui-design`, below.)
 - Bundled design references adapted from Anthropic `frontend-design` (Apache-2.0), Vercel Web Interface Guidelines (MIT), and Impeccable platform and critique references (Apache-2.0), with licences, notices, and provenance digests.
 - End-to-end workflow guide and skill admission flow with overlap tests.
 - `charting` skill, the 18th: plans an effort too large or uncertain for one session as a persistent map of decision tickets and resolves one ticket per session. The map lives in repository files under `docs/charting/<effort>/` by default; issue tracker writes need explicit authorization. It writes planning documents only and returns settled decisions to Codinary or EGM. Adapted from Matt Pocock's skills (MIT) with the notice retained; depends on `grilling`, `domain-modeling`, and `egm-brainstorm`.
@@ -41,7 +52,7 @@ All notable changes to this project will be documented in this file.
 - `diagnosing-bugs` ends at a proven cause and hands the loop command and minimised repro to `implementation`; it no longer writes the fix.
 - `tdd` sends restructuring after green to `refactoring`.
 - `agentic` routes the new skills, adds a live-system gate, and lists the delivery steps that can be invoked without the loop.
-- Skills are now model-invoked by default so that one skill can call another: `codinary`, `charting`, and all seven `egm-*` skills no longer set `disable-model-invocation`. Each description states its trigger and names the neighbour that owns the adjacent request. `setup` and `caveman` stay explicit, and a test pins that.
+- Skills are now model-invoked by default so that one skill can call another: `codinary`, `charting`, and all `egm-*` skills (five after the merge above) no longer set `disable-model-invocation`. Each description states its trigger and names the neighbour that owns the adjacent request. `setup` and `caveman` stay explicit, and a test pins that.
 - `codinary` states that a defect with an unproven cause is diagnosed by a fresh role that changes no product source.
 - The Codinary recovery evaluation brief tells each role to invoke its owner skills instead of reading their files.
 

@@ -23,7 +23,7 @@ Run every pass that applies to the changed surfaces. Limit the critique to what 
 | --- | --- | --- |
 | Fidelity to the selected sources | The `design_sources` the design branch recorded; the project's own system first | Rendered |
 | Directives for every surface | [RULES.md](RULES.md) | Rendered and markup |
-| Surface rules | [design/web-interface.md](design/web-interface.md), [design/ios.md](design/ios.md), [design/android.md](design/android.md), or the desktop conventions in [RULES.md](RULES.md) | Rendered and markup |
+| Surface rules | [design/web-interface.md](design/web-interface.md) (plus [design/mobile-web.md](design/mobile-web.md) when the surface is used on phones), [design/ios.md](design/ios.md), [design/android.md](design/android.md), or the desktop conventions in [RULES.md](RULES.md) | Rendered and markup |
 | Usability heuristics | [design/critique-heuristics.md](design/critique-heuristics.md) | Rendered |
 | Cognitive load and personas | [design/critique-load-personas.md](design/critique-load-personas.md); choose two or three personas that fit the interface | Rendered |
 | Motion, where the surface has any | The review section of [design/motion.md](design/motion.md): operate it slowed, interrupted, and repeated | Rendered and interaction |

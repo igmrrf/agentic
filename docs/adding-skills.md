@@ -105,10 +105,10 @@ npm run test:integration
 npm run test:plugins
 ```
 
-Then install only the new skill into a fresh project and invoke it:
+Then, from your clone, install only the new skill into a fresh project and invoke it. The published package does not contain the skill until it is merged:
 
 ```bash
-npx -y github:igmrrf/agentic skills --agent <harness> --skill <id>
+node bin/agentic.js skills --target /path/to/fresh-project --agent <harness> --skill <id>
 ```
 
 Run one request that should select the new skill and one that should select its nearest neighbour. If a model-invoked skill is chosen for the neighbour's request, narrow its description and repeat. The full check list is in [development and verification](development.md#checks).

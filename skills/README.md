@@ -9,8 +9,8 @@ Modular, production-grade agent skills designed for autonomous pair programming,
 Skill | Focus | Description
 :--- | :--- | :---
 [`agentic`](./agentic/SKILL.md) | Single Entry Point | Reads the request and existing artifacts, chooses the one skill that owns the next step, and invokes it. Routes only: it writes nothing, reviews nothing, and stops at approval and release gates. Installs every skill it routes to.
-[`setup`](./setup/SKILL.md) | Project Setup | Applies the Agentic standards to the current project: previews with a dry run, picks the language and agent rules, then writes `CLAUDE.md`, linter configs, and CI. Invoke explicitly with `/agentic:setup` (plugin) or `/setup`.
-[`codinary`](./codinary/SKILL.md) | Delivery Loop | Carries one settled change from brief to verified delivery by sequencing the owner skills: build, independent review, verification, at most two fix cycles, then release when authorized. Keeps the run record and decides pass, fail, or blocked from evidence. Performs no step itself. Optional `lazy` (role-adapted Ponytail minimal-code discipline) and `sapa` (cost-aware model routing) modes. A selective install pulls its owner skills as dependencies.
+[`setup`](./setup/SKILL.md) | Project Setup | Applies the Agentic standards to the current project: previews with a dry run, picks the language and agent rules, then writes the agent rules for your harness (`AGENTS.md`, `CLAUDE.md`, or its own format), linter configs, and CI. Invoke explicitly with `/agentic:setup` (plugin) or `/setup`.
+[`codinary`](./codinary/SKILL.md) | Delivery Loop | Carries one settled change from brief to verified delivery by sequencing the owner skills: build, independent review, verification, at most two fix cycles, then release when authorized. Keeps the run record and decides pass, fail, or blocked from evidence. Performs no step itself. Optional `lazy` (role-adapted minimal-code discipline, called Ponytail) and `sapa` (cost-aware model routing) modes. A selective install pulls its owner skills as dependencies.
 [`implementation`](./implementation/SKILL.md) | Source for a Settled Change | Writes the source for one settled behavior change as a complete vertical slice with its tests, fixes review findings, and resolves merge and rebase conflicts. Reviews nothing and releases nothing. Depends on `tdd`.
 [`refactoring`](./refactoring/SKILL.md) | Behavior-Preserving Restructure | Extract, inline, rename, move, consolidate, or split code while characterization tests stay green before the first edit and after every step.
 [`migration`](./migration/SKILL.md) | Phased Transitions | Moves a deployed schema, stored data, public API, message format, or configuration through expand, migrate, and contract phases, each rehearsed and reversible or marked irreversible.
@@ -31,6 +31,8 @@ Skill | Focus | Description
 [`charting`](./charting/SKILL.md) | Multi-Session Planning | Charts an effort too large for one session as a persistent map of decision tickets and resolves one per session. Planning documents only; tracker writes need explicit authorization.
 [`caveman`](./caveman/SKILL.md) | Optional Presentation | Explicit conversational mode, session persistence and truthful status; technical payload and full artifacts preserved.
 [`security-audit`](./security-audit/SKILL.md) | Security Guidance & Audits | Focused guidance or an explicitly requested six-phase independent audit with coverage, validators and verified records.
+
+`grilling` and the five `egm-*` skills are described under [Requirements and EGM design capabilities](#requirements-and-egm-design-capabilities).
 
 ---
 

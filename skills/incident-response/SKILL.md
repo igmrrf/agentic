@@ -30,7 +30,7 @@ During an incident the goal is to **restore service**, not to understand it. Mit
    ```
 
    Words meant for customers are drafted for a person to send.
-6. **Close.** The incident ends when the indicators from step 2 are back to normal and have held. Record the end time and the temporary measures still in place.
+6. **Close.** The incident ends when the impact stated in step 2 is gone and the signals that showed it have stayed normal. Record the end time and the temporary measures still in place.
 7. **Hand over the cause.** Pass the preserved evidence and timeline to `diagnosing-bugs`.
 8. **Write the postmortem** within days, blameless: summary, impact with numbers, timeline, root cause and contributing factors, what went well, what slowed detection or recovery, and actions each with one owner and a date.
 
