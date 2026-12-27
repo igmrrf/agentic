@@ -1,0 +1,3 @@
+skills/*/bundle/** linguist-generated
+skills/security-audit/*.cjs linguist-vendored
+skills/codinary/evals/fixtures/** linguist-vendored
