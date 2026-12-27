@@ -83,34 +83,58 @@ test('codinary execution options define role-adapted lazy mode and model-tiered 
   assert.match(codinary.invocation, /sapa/);
 });
 
-test('codinary selects interface design sources per surface and routes critique to the reviewer', async () => {
-  const references = path.join(ROOT, 'skills/codinary/references');
-  const skill = await readFile(path.join(ROOT, 'skills/codinary/SKILL.md'), 'utf8');
-  const roles = await readFile(path.join(references, 'roles.md'), 'utf8');
-  const design = await readFile(path.join(references, 'ui-design.md'), 'utf8');
-  const critique = await readFile(path.join(references, 'ui-critique.md'), 'utf8');
+test('ui-design owns design sources per surface and the critique that codinary reviewers invoke', async () => {
+  const directory = path.join(ROOT, 'skills/ui-design');
+  const loop = await readFile(path.join(ROOT, 'skills/codinary/SKILL.md'), 'utf8');
+  const roles = await readFile(path.join(ROOT, 'skills/codinary/references/roles.md'), 'utf8');
+  const design = await readFile(path.join(directory, 'SKILL.md'), 'utf8');
+  const critique = await readFile(path.join(directory, 'CRITIQUE.md'), 'utf8');
 
-  assert.match(skill, /\[ui-design\.md\]\(references\/ui-design\.md\)/);
-  assert.match(skill, /\[ui-critique\.md\]\(references\/ui-critique\.md\)/);
-  assert.match(roles, /\[ui-design\.md\]\(ui-design\.md\)/);
-  assert.match(roles, /\[ui-critique\.md\]\(ui-critique\.md\)/);
+  assert.match(loop, /invoke `ui-design` to select design sources/);
+  assert.match(roles, /invoke `ui-design` for its critique/);
+  assert.match(design, /\[CRITIQUE\.md\]\(CRITIQUE\.md\)/);
+  assert.match(design, /\[RULES\.md\]\(RULES\.md\)/);
   for (const field of ['ui_design:', 'surfaces:', 'design_scope:', 'design_sources:']) {
-    assert.ok(design.includes(field), `missing brief field in ui-design.md: ${field}`);
+    assert.ok(design.includes(field), `missing brief field in ui-design: ${field}`);
   }
   for (const name of ['web-direction', 'web-interface', 'ios', 'android']) {
-    assert.ok(design.includes(`(design/${name}.md)`), `ui-design.md does not route to ${name}`);
+    assert.ok(design.includes(`(design/${name}.md)`), `ui-design does not route to ${name}`);
   }
   for (const name of ['critique-heuristics', 'critique-load-personas', 'web-interface', 'ios', 'android']) {
-    assert.ok(critique.includes(`(design/${name}.md)`), `ui-critique.md does not route to ${name}`);
+    assert.ok(critique.includes(`(design/${name}.md)`), `CRITIQUE.md does not route to ${name}`);
   }
   assert.match(design, /This source always wins/);
-  assert.match(critique, /does not reset or extend the two-fix budget/);
+  assert.match(critique, /does not reset or extend a caller's fix budget/);
   for (const name of ['web-direction', 'web-interface', 'ios', 'android', 'critique-heuristics', 'critique-load-personas']) {
-    const content = await readFile(path.join(references, 'design', `${name}.md`), 'utf8');
+    const content = await readFile(path.join(directory, 'design', `${name}.md`), 'utf8');
     assert.match(content, /Modified by Agentic/, `missing modification notice: ${name}`);
     assert.ok(content.split('\n').length <= 400, `design reference exceeds size cap: ${name}`);
   }
   for (const name of ['NOTICE.txt', 'LICENSE-Upstream-Anthropic-Apache-2.0.txt', 'LICENSE-Upstream-Impeccable-Apache-2.0.txt', 'LICENSE-Upstream-Vercel-MIT.txt']) {
-    await access(path.join(ROOT, 'skills/codinary', name));
+    await access(path.join(directory, name));
   }
+});
+
+test('codinary is a loop: every step it sequences has exactly one installed owner', async () => {
+  const loop = await readFile(path.join(ROOT, 'skills/codinary/SKILL.md'), 'utf8');
+  const registry = JSON.parse(await readFile(path.join(ROOT, 'registry/skills.json'), 'utf8'));
+  const codinary = registry.skills.find((entry) => entry.id === 'codinary');
+  const table = loop.slice(loop.indexOf('| Step in the loop'), loop.indexOf('An owner that is not installed'));
+  const owners = [...table.matchAll(/\| `([a-z-]+)`/g)].map((match) => match[1]).sort();
+  assert.deepEqual(owners, codinary.dependencies);
+  assert.equal(new Set(owners).size, owners.length);
+  assert.match(loop, /the orchestrator edits no source, reviews nothing, and runs no\s+product check/);
+  assert.match(loop, /at most \*\*two fix cycles\*\*, run-wide/);
+  for (const reference of ['verification.md', 'platform-verification.md', 'ui-design.md', 'ui-critique.md', 'planning.md']) {
+    await assert.rejects(access(path.join(ROOT, 'skills/codinary/references', reference)), reference);
+  }
+});
+
+test('retired design-review commands resolve to the merged egm-review skill', async () => {
+  const registry = JSON.parse(await readFile(path.join(ROOT, 'registry/skills.json'), 'utf8'));
+  assert.deepEqual(registry.skills.find((entry) => entry.id === 'egm-review').aliases, ['egm-resolve', 'egm-review-loop']);
+  const review = await readFile(path.join(ROOT, 'skills/egm-review/SKILL.md'), 'utf8');
+  for (const branch of ['## Review', '## Resolve', '## Loop']) assert.ok(review.includes(branch), branch);
+  const diagnosis = await readFile(path.join(ROOT, 'skills/diagnosing-bugs/SKILL.md'), 'utf8');
+  assert.match(diagnosis, /Diagnosis ends at a proven cause\./);
 });

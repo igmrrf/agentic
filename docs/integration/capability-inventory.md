@@ -11,10 +11,10 @@ All have companion `agents/openai.yaml`. The promoted plugin contains the 20 eng
 | M:`skills/engineering/ask-matt/SKILL.md` | Situation → recommended upstream flow; router duplicates canonical Agentic routing and links all upstream commands; PHASE-BOUNDARIES reference |
 | M:`skills/engineering/code-review/SKILL.md` | Pinned Git diff + standards + spec → separate parallel reports; already adapted locally; tracker optional in practice, fresh subagents required |
 | M:`skills/engineering/codebase-design/SKILL.md` | Module/interface question → shared depth/seam vocabulary; already identical locally; DEEPENING and DESIGN-IT-TWICE references |
-| M:`skills/engineering/diagnosing-bugs/SKILL.md` | Symptom → red-capable loop, minimized reproduction, hypotheses, regression/fix; already adapted; redaction/HITL shell template |
+| M:`skills/engineering/diagnosing-bugs/SKILL.md` | Symptom → red-capable loop, minimized reproduction, hypotheses, regression/fix; already adapted, and the local skill now stops at a proven cause with the fix owned by `implementation`; redaction/HITL shell template |
 | M:`skills/engineering/domain-modeling/SKILL.md` | Domain terms/decisions → glossary/map/ADRs; existing local CONTEXT convention differs; GLOSSARY-FORMAT/ADR-FORMAT references |
 | M:`skills/engineering/grill-with-docs/SKILL.md` | Thin user-only wrapper invoking grilling + domain-modeling; composition, not a separate interview engine |
-| M:`skills/engineering/implement/SKILL.md` | Spec/ticket → code, TDD, review and automatic commit; conflicts with Codinary ownership/authorization |
+| M:`skills/engineering/implement/SKILL.md` | Spec/ticket → code, TDD, review and automatic commit; conflicts with single-owner steps and release authorization |
 | M:`skills/engineering/implement-spec/SKILL.md` | Ticket dependency frontier → parallel worktrees, merger, review, issue closure and draft PR; useful decomposition but competing delivery orchestrator |
 | M:`skills/engineering/improve-codebase-architecture/SKILL.md` | Churn-aware scan → temporary visual candidate report then grilling; useful optional improvement; HTML-REPORT, codebase-design, domain-modeling dependencies |
 | M:`skills/engineering/pr/SKILL.md` | Diff/evidence → visual PR body and reversibility assessment; secondary Humanlayer/show-me credits require separate provenance before adoption |
@@ -63,6 +63,8 @@ All have companion `agents/openai.yaml`. The promoted plugin contains the 20 eng
 | `CLAUDE.md`, `.agents/{invocation,install-block,writing-docs}.md`, `.agents/adr/*.md`, `SCOPE.md`, `CONTRIBUTING.md`, `docs/engineering/`, `docs/productivity/` | Source governance and human docs; evidence about intended use, not Agentic authority |
 
 ## All seven EGM capabilities
+
+The table lists the seven upstream sources. Agentic delivers them as five skills: `egm-resolve` and `egm-review-loop` are the Resolve and Loop branches of `egm-review`, and the old names are registry aliases.
 
 | Source path | Input → output; relevance |
 | --- | --- |
@@ -132,3 +134,12 @@ EGM's pinned record reports native fixtures for Antigravity, Claude and Codex, b
 - Caveman: explicit optional conversational presentation, persistent session mode, truthful status without hooks, full artifact/evidence preservation. No CLI/proxy/routing/telemetry/cloud/middleware/compression/hooks or additional skill collection.
 - Security Audit: focused guidance and explicit six-phase audits; deterministic additive coverage, coverage critics, adversarial candidate validation, structured records/schema/validators, final independent source verification and record-derived reports. All attack companions and both validator test suites ship locally.
 - Installation is supported through existing directory-based channels. Actual fresh role execution, OS sandbox controls and trusted evidence promotion are runtime prerequisites with explicit blockers, not capabilities established by discovery metadata. See [verification](caveman-security-verification.md).
+
+## Single-owner restructure (2026-12-26)
+
+The restructure took no new upstream skill. It gave each software-engineering step one owner; dispositions are in the [consolidation matrix](consolidation-matrix.md#single-owner-restructure-2026-12-26).
+
+- Twelve owner skills with these registry responsibilities: `implementation` (source for one settled behavior change), `refactoring` (behavior-preserving restructure), `migration` (phased transition of a deployed schema, data, API or configuration), `dependency-upgrade` (third-party dependency and toolchain version change), `verification` (verification matrix planning and execution), `release` (authorized release actions and rollout), `ui-design` (interface design direction, rules and critique), `documentation` (user and operator documentation grounded in source), `observability` (operational signal plan), `incident-response` (production incident command record and postmortem), `tech-debt` (technical debt register and deprecation plan), `licensing` (licence compatibility and notice inventory).
+- Codinary is the delivery loop over build, review, verification and bounded fixes. It sequences the owners and performs no step itself.
+- Material already inventoried changed owner without changing content: the Matt planning techniques are in `skills/implementation/SLICING.md`, and the adapted design references with their notices are under `skills/ui-design/`.
+- `egm-resolve` and `egm-review-loop` merged into `egm-review`; `diagnosing-bugs` stops at a proven cause.

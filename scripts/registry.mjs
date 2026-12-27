@@ -48,7 +48,7 @@ async function buildPackages(agents) {
             websiteURL: 'https://github.com/igmrrf/agentic',
             defaultPrompt: [
               'Use setup to apply Agentic standards to this project.',
-              'Use codinary to implement this task.',
+              'Use agentic to plan, build, review or ship this task.',
             ],
           },
           onboardingSkill: './skills/setup/SKILL.md',
@@ -90,7 +90,7 @@ async function buildOutputs() {
   for (const filename of adapters)
     generated.set(`.claude-plugin/agents/${path.basename(filename)}`, await readFile(filename));
   marketplace.plugins[0].description =
-    'Agentic standards, Codinary delivery, EGM design review, optional Caveman voice and Security Audit.';
+    'Agentic standards, one owner skill per engineering step, the Codinary delivery loop, EGM design review, optional Caveman voice and Security Audit.';
   generated.set(
     '.claude-plugin/marketplace.json',
     Buffer.from(`${JSON.stringify(marketplace, null, 2)}\n`),

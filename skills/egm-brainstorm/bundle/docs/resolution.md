@@ -2,7 +2,7 @@
 
 # Canonical finding-resolution protocol
 
-The Elephant evaluates findings in its context; Goldfish reviewers remain fresh/read-only. This shared protocol also backs the standalone egm-resolve command. A copied review-loop skill can execute this protocol without installing a sibling command.
+The Elephant evaluates findings in its context; Goldfish reviewers remain fresh/read-only. This shared protocol is the resolve branch of egm-review, and its loop branch runs the same protocol without installing a sibling command.
 
 1. Read the current design, raw findings and explicitly authorized source context. Preserve every finding ID, original rationale and Blocker/Major/Nit severity.
 2. Classify each finding as PROPOSE FIX or CONTEST with evidence. Record open/fixed/contested/accepted_risk disposition, reason and authority. Open or contested blocker/major findings continue blocking readiness. Accepted risk requires an explicit human decision; confidence, a clean AI review, cap or elapsed time does not imply consent.

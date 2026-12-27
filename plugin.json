@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agentic",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Multi-language engineering standards, agent rules, and agent skills, set up in any project with one command.",
   "author": {
     "name": "igmrrf"
@@ -28,7 +28,7 @@
         "websiteURL": "https://github.com/igmrrf/agentic",
         "defaultPrompt": [
           "Use setup to apply Agentic standards to this project.",
-          "Use codinary to implement this task."
+          "Use agentic to plan, build, review or ship this task."
         ]
       },
       "onboardingSkill": "./skills/setup/SKILL.md"

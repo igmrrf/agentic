@@ -1,0 +1,3 @@
+interface:
+  display_name: "Dependency Upgrade"
+  short_description: "Third-party dependency and toolchain version change"

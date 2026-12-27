@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-27
+
 ### Added
 
 - Codinary selects interface design sources per affected surface (web, iOS, Android, desktop) during discovery and records them in the brief: the project's own design system first, then a design skill the user named, then bundled references. The independent reviewer runs design critique passes on the running product and records them under the existing review contract. No new skill, verdict, or fix cycle is introduced.
@@ -12,10 +14,19 @@ All notable changes to this project will be documented in this file.
 - `charting` skill, the 18th: plans an effort too large or uncertain for one session as a persistent map of decision tickets and resolves one ticket per session. The map lives in repository files under `docs/charting/<effort>/` by default; issue tracker writes need explicit authorization. It writes planning documents only and returns settled decisions to Codinary or EGM. Adapted from Matt Pocock's skills (MIT) with the notice retained; depends on `grilling`, `domain-modeling`, and `egm-brainstorm`.
 - `agentic` skill, the 19th: a single entry point that reads the request and existing artifacts, chooses the one skill that owns the next step, and invokes it. It routes only, stops at approval and release gates, and installs every skill it routes to. The route table moved from Codinary's design-intake reference to `skills/agentic/ROUTES.md`.
 - README states the mission, vision, and current state.
+- Twelve owner skills for steps that had no single owner: `implementation`, `refactoring`, `migration`, `dependency-upgrade`, `verification`, `release`, `ui-design`, `documentation`, `observability`, `incident-response`, `tech-debt`, and `licensing`. Each states its trigger, its boundary, a checkable completion condition, and the neighbour that owns the adjacent request.
 
 ### Changed
 
+- Every software-engineering step now has one owner skill, and no two skills perform the same step. The skill count is 29.
+- `codinary` is reduced to the delivery loop. It sequences build, independent review, verification, and at most two fix cycles, keeps the run record, and decides the verdict. It no longer carries its own copy of any step: its verification, platform, interface-design, critique, and planning references moved to the `verification`, `ui-design`, and `implementation` skills, and release moved to `release`. A selective `--skill codinary` install now resolves those owners as dependencies. The delivery contract, record names, statuses, waiver rule, and two-fix limit are unchanged.
+- `egm-resolve` and `egm-review-loop` are merged into `egm-review` as its Resolve and Loop branches. Both old names remain as installer aliases (`--skill egm-resolve` installs `egm-review`); they are not slash commands, so invoke `egm-review` and name the branch.
+- `diagnosing-bugs` ends at a proven cause and hands the loop command and minimised repro to `implementation`; it no longer writes the fix.
+- `tdd` sends restructuring after green to `refactoring`.
+- `agentic` routes the new skills, adds a live-system gate, and lists the delivery steps that can be invoked without the loop.
 - Skills are now model-invoked by default so that one skill can call another: `codinary`, `charting`, and all seven `egm-*` skills no longer set `disable-model-invocation`. Each description states its trigger and names the neighbour that owns the adjacent request. `setup` and `caveman` stay explicit, and a test pins that.
+- `codinary` states that a defect with an unproven cause is diagnosed by a fresh role that changes no product source.
+- The Codinary recovery evaluation brief tells each role to invoke its owner skills instead of reading their files.
 
 ## [1.4.0] - 2026-10-29
 

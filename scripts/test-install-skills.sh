@@ -77,7 +77,8 @@ test_skill_and_agent_selection() {
     check "--skill all is accepted" run_local --global --skill all --dry-run
     quietly run_local --global --skill codinary,tdd --agent claude
     check "selected skill installed for claude" test -f "$WORK/home/.claude/skills/codinary/SKILL.md"
-    check_fails "unselected skill not installed" test -e "$WORK/home/.claude/skills/code-review"
+    check "selected skill installs the owner skills it depends on" test -f "$WORK/home/.claude/skills/verification/SKILL.md"
+    check_fails "unselected skill not installed" test -e "$WORK/home/.claude/skills/charting"
     check_fails "unselected agent untouched" test -e "$WORK/home/.agents/skills"
 }
 

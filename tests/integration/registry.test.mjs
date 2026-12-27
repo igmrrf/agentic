@@ -12,7 +12,7 @@ const registry = JSON.parse(await readFile(path.join(ROOT, 'registry/skills.json
 test('all canonical metadata, complete bundles and marketplace agree', async () => {
   const result = runCli(['registry', 'check']);
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(registry.skills.length, 19);
+  assert.equal(registry.skills.length, 29);
   await validateRegistry(ROOT, registry);
 });
 

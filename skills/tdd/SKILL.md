@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests.
+description: Test-driven development: the red to green loop and what makes a behavior test worth keeping. Use when the user wants work done test-first, mentions "red-green-refactor", or wants behavior or integration tests written at agreed seams. Choosing which checks a change needs belongs to verification; restructuring after green belongs to refactoring.
 ---
 
 # Test-Driven Development
@@ -19,7 +19,7 @@ See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking g
 
 A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
 
-**Test only at pre-agreed seams.** Write down seams in the verification plan. Reuse seams already authorized by the user or Codinary brief; clarify only consequential unresolved interface choices. You can't test everything, so agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
+**Test only at pre-agreed seams.** Write down seams in the verification plan. Reuse seams already authorized by the user or the caller's brief; clarify only consequential unresolved interface choices. You can't test everything, so agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
 
 Ask: "What's the public interface, and which seams should we test?"
 
@@ -35,6 +35,6 @@ When the shape of that interface is itself in question (how deep the module is, 
 
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
-- **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.
+- **Refactoring is not part of the loop.** It belongs to the `refactoring` skill, after green and after review, not inside the red → green cycle.
 
 Record what each chosen seam catches and misses; add another boundary only when a real failure would escape the agreed coverage.

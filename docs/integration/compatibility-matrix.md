@@ -23,7 +23,7 @@ Discovery, packaging, invocation, delegation and runtime behavior are different 
 | Reviewer tool permissions | Host dependent; advisory unless enforced | Host allowed-tools policy when available | Unverified |
 | Artifact persistence | Parent writes explicit reports | Parent writes explicit reports | Must verify |
 | Interactive approval | Human receipt/current trust required for intake | Same cryptographic contract | Same Node contract where executable |
-| Runtime product verification | Existing Codinary platform contract | Existing Codinary platform contract | Missing tools remain blockers |
+| Runtime product verification | Platform contract in `skills/verification/PLATFORMS.md`, invoked by the Codinary loop or directly | Same platform contract | Missing tools remain blockers |
 
 The Node API requires >=18, Git, origin URL and HEAD for handoff revision binding. The Bash installer remains usable without Node; handoff validation requires Node. Existing custom configs are preserved; no automatic plugin/global tool install or upstream update occurs. Unsupported fresh delegation blocks Goldfish, while direct Codinary requests retain their existing semantics and their independent-QA prerequisite.
 
@@ -43,3 +43,14 @@ The adapted installed-copy Codex Stage6 probe completed under `/private/tmp/codi
 | Other native hosts and third-party installer | Claude/Gemini/Antigravity/Cursor/Copilot native audit execution and actual `npx skills` network invocation remain unverified. |
 
 See [decisions](caveman-security-audit.md) and [observed verification](caveman-security-verification.md). Missing required runtime evidence remains visible; installation never upgrades it to verified support.
+
+## Single-owner restructure (2026-12-26)
+
+| Surface/capability | Evidence boundary |
+| --- | --- |
+| Registry and generated metadata for 29 skills | `node scripts/registry.mjs check` validates identities, aliases, dependencies, references, generated metadata and bundles. This is packaging evidence, not runtime evidence. |
+| Twelve new owner skills | Ordinary Markdown skills with resources inside their own directories; installable through the existing directory-based channels. Their registry `environments` entries record discovery as supported on Claude Code and Codex, native adapted runtime on Claude Code as unverified, and runtime on the other hosts as unverified. |
+| One skill invoking another | The Codinary loop, `agentic` routing and `implementation` calling `tdd` need a host that lets one skill invoke another. Where the host cannot, or the owner skill is not installed, the step is reported as blocked by name; it is never performed by the caller instead. |
+| Selective Codinary install | Dependency closure through the Agentic installer pulls the owner skills. A third-party copier that ignores dependencies.txt must select them explicitly. |
+| `egm-resolve`, `egm-review-loop` | Installer aliases of `egm-review`. No command directory exists under the old names, so a host lists only `egm-review`. |
+| Independent review inside the loop | Unchanged: needs fresh delegation. `verification` states when a run was not independent. |

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Tech Debt"
+  short_description: "Technical debt register and deprecation plan"

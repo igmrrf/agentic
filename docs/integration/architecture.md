@@ -2,11 +2,11 @@
 
 Agentic previously offered standards/setup and seven specialists, while Matt's collection and EGM exposed overlapping workflows, separate plugin identities and resource paths. The local code-review also required a missing upstream setup command. Users could install only an EGM skill and omit its external personas/rubrics, or confuse an AI review with permission to implement. This integration gives each responsibility one owner while keeping standalone entrypoints.
 
-Agentic defines engineering standards and seven-language initialization. Requirements specialists clarify intent and domain terms. EGM develops and independently reviews architecture. Codinary alone delegates implementation, independent QA, bounded fixes, verification and authorized release. Continuous improvement remains optional. Existing [Codinary invariants](codinary-invariants.md) and [audit](existing-system-audit.md) define protected behavior; imported guidance cannot override them.
+Agentic defines engineering standards and seven-language initialization. Requirements specialists clarify intent and domain terms. EGM develops and independently reviews architecture. Codinary alone runs the delivery loop: it sequences build, independent review, verification, bounded fixes and authorized release, and it invokes the skill that owns each of those steps instead of performing the step. Continuous improvement remains optional. Existing [Codinary invariants](codinary-invariants.md) and [audit](existing-system-audit.md) define protected behavior; imported guidance cannot override them.
 
 ## Before and after
 
-A small bug request still goes directly to Codinary: establish a reproducer, write criteria/checks, delegate source work, independently review, and use the existing fix budget. EGM adds no mandatory artifact to that path.
+A small bug request still goes directly to Codinary. The loop has `diagnosing-bugs` establish a reproducer and prove the cause, writes the criteria, has `verification` plan the checks, delegates source work to `implementation`, has a fresh reviewer invoke `code-review` and `verification`, and uses the existing fix budget. EGM adds no mandatory artifact to that path.
 
 A complex migration can now move through grilling requirements, EGM brainstorm/draft, fresh five-stage design review, explicit human approval and validated Codinary intake. Signed criteria retain their IDs in the brief, verification matrix and ledger. Source QA and release authorization remain separate from architectural approval.
 
@@ -16,15 +16,30 @@ A complex migration can now move through grilling requirements, EGM brainstorm/d
 | Standards, configs, setup | CODING.md, seven language directories, scripts/init.sh and scripts/lib/init |
 | Requirements | skills/grilling, alias grill-me; domain-modeling CONTEXT/ADR conventions |
 | Multi-session decision planning | skills/charting; planning documents only, returns settled decisions to its caller |
-| Architecture and design review | Seven skills/egm-* entrypoints, framework/egm resources |
-| Delivery, implementation delegation, independent QA/release | skills/codinary and existing roles/verification references |
-| Behavioral verification specialists | Existing tdd, diagnosing-bugs, code-review |
+| Architecture and design review | Five skills/egm-* entrypoints, framework/egm resources; egm-review carries the review, resolve and loop branches, and egm-resolve and egm-review-loop are its aliases |
+| Delivery loop over build, review, verification and bounded fixes | skills/codinary: SKILL.md, references/roles.md, references/modes.md, references/design-intake.md; sequences owners, keeps the run record, decides the verdict, performs no step |
+| Source for one settled behavior change, and the fix branch | skills/implementation and its SLICING.md; builds each slice with tdd |
+| Behavior-preserving restructure | skills/refactoring; characterization tests and contract comparison |
+| Phased transition of a deployed schema, data, API or configuration | skills/migration; expand, migrate, contract runbook |
+| Third-party dependency and toolchain version change | skills/dependency-upgrade |
+| Behavioral tests at agreed public interfaces | skills/tdd |
+| Verification matrix planning and execution | skills/verification with READINESS.md and PLATFORMS.md |
+| Independent source review on standards and specification axes | skills/code-review |
+| Root cause diagnosis | skills/diagnosing-bugs; stops at a proven cause |
+| Authorized release actions and rollout | skills/release and its TARGETS.md |
+| Deep module and interface design vocabulary | skills/codebase-design |
+| Interface design direction, rules and critique | skills/ui-design with RULES.md, CRITIQUE.md and design/*; retains upstream licences and NOTICE |
+| Operational signal plan | skills/observability; plan only, no source changes |
+| Production incident command record and postmortem | skills/incident-response; a person authorizes each live-system change |
+| User and operator documentation grounded in source | skills/documentation |
+| Technical debt register and deprecation plan | skills/tech-debt; advice only |
+| Licence compatibility and notice inventory | skills/licensing; reports conflicts, a person decides |
 | Optional conversational presentation | skills/caveman; explicit activation, no delivery or evidence authority |
 | Security guidance and specialized audits | skills/security-audit; standalone resources and separate artifact namespace |
 | New metadata gap | registry/skills.json, lib/registry.mjs, scripts/registry.mjs |
 | New approved-design gap | lib/handoff, bin/handoff.mjs; optional Codinary intake reference |
 
-The [Caveman/Security Audit boundary](caveman-security-audit.md) extends this architecture to 17 canonical skills; `charting` is the 18th and `agentic` the 19th. Focused security guidance participates in existing scoped work. Full audits retain their six-phase independent workflow and records; findings do not authorize source edits, establish delivery success, or reset Codinary's fix budget. Caveman changes conversational presentation only.
+The [Caveman/Security Audit boundary](caveman-security-audit.md) extends this architecture to 17 canonical skills; `charting` is the 18th and `agentic` the 19th. The single-owner restructure of 2026-12-26 brings the set to 29: twelve owner skills were added, `egm-resolve` and `egm-review-loop` were merged into `egm-review`, and Codinary was reduced to the delivery loop. Every software-engineering step now has exactly one owner skill; the [consolidation matrix](consolidation-matrix.md#single-owner-restructure-2026-12-26) records each disposition. Focused security guidance participates in existing scoped work. Full audits retain their six-phase independent workflow and records; findings do not authorize source edits, establish delivery success, or reset Codinary's fix budget. Caveman changes conversational presentation only.
 
 ## Alternatives and selected composition
 
@@ -52,9 +67,9 @@ For each bundled skill, framework/egm maps directly to `skills/<id>/bundle` (nev
 | --- | --- |
 | egm-brainstorm | Problem framing, alternatives, concepts brief |
 | egm-draft | Self-contained feature specification and detailed plan |
-| egm-review | Five-stage review or selected preset/stage |
-| egm-review-loop | Bounded fresh-review/resolution iterations |
-| egm-resolve | Traceable finding dispositions and authorized design repairs |
+| egm-review, Review branch | Five-stage review or selected preset/stage |
+| egm-review, Loop branch (alias egm-review-loop) | Bounded fresh-review/resolution iterations |
+| egm-review, Resolve branch (alias egm-resolve) | Traceable finding dispositions and authorized design repairs |
 | egm-bootstrap | Bounded source-grounded documentation contracts/blueprints |
 | egm-drift-report | Report architecture/documentation divergence |
 
@@ -62,7 +77,7 @@ Stages 5–9 preserve Initial Zoom Out, Comprehension, Design Critique, Intermed
 
 ## Routing and change control
 
-The `agentic` skill owns route selection; skills/agentic/ROUTES.md is the single route table. Route by uncertainty, boundary type/count, security/privacy, data integrity, reversibility, operational risk and user intent. Localized understood work goes direct; medium ambiguity uses targeted requirements discovery; high-risk architectural work uses EGM then human approval. Design-only/review-only requests stop at their artifacts. Implementation-only scope remains explicit. Specialists return to their caller without recursively launching delivery.
+The `agentic` skill owns route selection; skills/agentic/ROUTES.md is the single route table. Route by uncertainty, boundary type/count, security/privacy, data integrity, reversibility, operational risk and user intent. Localized understood work goes direct; medium ambiguity uses targeted requirements discovery; high-risk architectural work uses EGM then human approval. Design-only/review-only requests stop at their artifacts. Implementation-only scope remains explicit. Delivery is one route, to `codinary`, which runs the loop of build, independent review, verification and bounded fixes over the owner skills; `agentic` never runs that loop itself. A request for one delivery step with no loop routes to that step's owner from the delivery steps table in ROUTES.md: `implementation`, `tdd`, `refactoring`, `migration`, `dependency-upgrade` or `verification`. A defect to be fixed routes to `codinary`, which has it diagnosed first; a defect whose cause alone is wanted routes to `diagnosing-bugs`. An open incident outranks every other route and goes to `incident-response`. Verified work to be committed, published or deployed stops at the release gate and then goes to `release`. Owner skills return to their caller without recursively launching delivery.
 
 The handoff uses an immutable versioned payload, detached human receipt and caller-selected external key/current assertion. State transitions return JSON instead of storing a mutable catalog. Approved intake validates actual repository identity, all referenced hashes, selected review coverage and signature/current binding. Any signed-content byte change invalidates approval. [handoff-contract.md](handoff-contract.md) and [security-model.md](security-model.md) define exact types, guards, signing representation and limitations.
 

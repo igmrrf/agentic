@@ -1,3 +1,3 @@
 interface:
   display_name: "Diagnosing Bugs"
-  short_description: "Root cause diagnosis and regression proof"
+  short_description: "Root cause diagnosis"

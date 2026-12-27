@@ -1,12 +1,12 @@
 # End-to-end workflow: using every skill together
 
-This guide orders the 19 Agentic skills into one path from an empty repository to verified, secured, documented software. It names the artifact each step produces and the gate that step must pass before the next one starts.
+This guide orders the 29 Agentic skills into one path from an empty repository to verified, secured, documented software. It names the artifact each step produces and the gate that step must pass before the next one starts.
 
 You rarely need every step. [Choose a route](#choose-a-route) first, then follow only the steps that route lists. Command spelling differs per harness (`/agentic:codinary`, `$codinary`, `/skill:codinary`); see [usage](usage.md#first-session).
 
 ## The ownership model
 
-Each responsibility has exactly one owner. The path below works because no two skills compete for the same decision.
+Each responsibility has exactly one owner, and every software-engineering step belongs to one skill. The path below works because no two skills compete for the same decision or perform the same step.
 
 | Owner | Owns | Never does |
 | --- | --- | --- |
@@ -15,8 +15,13 @@ Each responsibility has exactly one owner. The path below works because no two s
 | Requirements specialists (`grilling`, `domain-modeling`) | Decisions, acceptance criteria, vocabulary, ADRs | Source or release changes |
 | Decision planning (`charting`) | The map of open and settled decisions for an effort that spans sessions | Source changes, design approval, delivery |
 | EGM (`egm-*`) | Architecture, design documents, design review | Source changes, human approval |
-| Codinary (`codinary`) | Implementation, interface design and critique, independent QA, bounded fixes, release | Design approval |
-| Specialists (`tdd`, `diagnosing-bugs`, `code-review`, `codebase-design`, `security-audit`) | One technique or one report each | Launch delivery on their own |
+| Delivery loop (`codinary`) | Sequencing build, independent review, verification, and at most two fix cycles, then release; the run record; the pass, fail, or blocked verdict | Any step itself: it edits no source, reviews nothing, and runs no product check. Design approval |
+| Source owners (`implementation`, `refactoring`, `migration`, `dependency-upgrade`) | One kind of source change each: new or changed behavior and fixes, behavior-preserving restructure, phased transition of something deployed, third-party version change | Review their own work, release |
+| Proof (`tdd`, `verification`, `code-review`) | Behavior tests at agreed seams; the verification matrix and its results; the standards and specification report on a diff | Source fixes for what they find |
+| Release (`release`) | Commit, pull request, version, package, publish, deploy, rollout, rollback | Any action without authorization that names it; source fixes |
+| Design specialists (`codebase-design`, `ui-design`, `observability`) | Module interfaces and seams; interface direction, rules, and critique; the operational signal plan | Source changes |
+| Analysis specialists (`diagnosing-bugs`, `security-audit`, `tech-debt`, `licensing`) | A proven cause; security guidance or audit records; a ranked debt register or deprecation plan; a licence and notice inventory | Fixes for what they report |
+| Operations and documents (`incident-response`, `documentation`) | The incident record, proposed mitigations, and postmortem; documents for people who install, use, call, or operate the software | Unauthorized changes to a live system; changes to the behavior documented |
 | Presentation (`caveman`) | Conversational voice only | Shorten evidence, artifacts, or warnings |
 
 ## Skill map
@@ -33,16 +38,26 @@ Each responsibility has exactly one owner. The path below works because no two s
 | 3 | [`grilling`](../skills/grilling/SKILL.md) | Auto | Requirements brief with stable requirement IDs and acceptance criteria |
 | 4 | [`egm-brainstorm`](../skills/egm-brainstorm/SKILL.md) | Auto | `concepts_brief.md`: alternatives, trade-offs, decisions needing a human |
 | 4 | [`codebase-design`](../skills/codebase-design/SKILL.md) | Auto | Module interface and seam decisions |
+| 4 | [`ui-design`](../skills/ui-design/SKILL.md) | Auto | Design sources and checkable obligations per surface; in Step 7, critique checks and findings |
+| 4 | [`observability`](../skills/observability/SKILL.md) | Auto | Signal plan: indicators, objectives, signals, alerts, ranked gaps |
 | 4 | [`egm-draft`](../skills/egm-draft/SKILL.md) | Auto | Feature specification plus detailed implementation plan, status draft |
-| 5 | [`egm-review`](../skills/egm-review/SKILL.md) | Auto | Per-stage reports and `consolidated_review_report.md` |
-| 5 | [`egm-resolve`](../skills/egm-resolve/SKILL.md) | Auto | Finding dispositions and authorized document repairs |
-| 5 | [`egm-review-loop`](../skills/egm-review-loop/SKILL.md) | Auto | Review rounds until two consecutive clean rounds or the five-round cap |
-| 7 | [`codinary`](../skills/codinary/SKILL.md) | Auto | `brief.md`, `ledger.md`, reviews, evidence, `summary.md`, working software |
+| 5 | [`egm-review`](../skills/egm-review/SKILL.md) | Auto | Review branch: per-stage reports and `consolidated_review_report.md`. Resolve branch: finding dispositions and authorized document repairs. Loop branch: review rounds until two consecutive clean rounds or the five-round cap |
+| 7 | [`codinary`](../skills/codinary/SKILL.md) | Auto | The delivery run: `brief.md`, `ledger.md`, reviews, evidence, `summary.md`, and a verdict of Done, Done with notes, Blocked, or Needs human |
+| 7 | [`diagnosing-bugs`](../skills/diagnosing-bugs/SKILL.md) | Auto | Reproducing loop, minimised reproduction, proven cause |
+| 7 | [`implementation`](../skills/implementation/SKILL.md) | Auto | A vertical slice with its tests, or fixes for review findings |
 | 7 | [`tdd`](../skills/tdd/SKILL.md) | Auto | Behavior tests at agreed seams, written red before green |
-| 7 | [`diagnosing-bugs`](../skills/diagnosing-bugs/SKILL.md) | Auto | Reproducing loop, proven cause, regression test |
+| 7 | [`refactoring`](../skills/refactoring/SKILL.md) | Auto | Restructured code, characterization tests, and a contract comparison |
+| 7 | [`migration`](../skills/migration/SKILL.md) | Auto | Phased runbook: expand, migrate, contract, with rehearsal evidence and rollback per phase |
+| 7 | [`dependency-upgrade`](../skills/dependency-upgrade/SKILL.md) | Auto | Upgraded lockfile, adapted call sites, versions before and after |
+| 7 | [`verification`](../skills/verification/SKILL.md) | Auto | Verification matrix, then one status per check with evidence |
 | 8 | [`security-audit`](../skills/security-audit/SKILL.md) | Auto (guidance); full audit on explicit request | Guidance, or `findings.json`, coverage ledger, and reports |
+| 8 | [`licensing`](../skills/licensing/SKILL.md) | Auto | Licence inventory, conflicts, unknowns, missing notices |
 | 9 | [`code-review`](../skills/code-review/SKILL.md) | Auto | Standards report and Spec report for a diff |
+| 10 | [`release`](../skills/release/SKILL.md) | Auto | The released identity and the checks still owed |
+| 11 | [`documentation`](../skills/documentation/SKILL.md) | Auto | Grounded documents and the claims left unverified |
 | 11 | [`egm-drift-report`](../skills/egm-drift-report/SKILL.md) | Auto | `drift_report.md` |
+| 11 | [`tech-debt`](../skills/tech-debt/SKILL.md) | Auto | Ranked debt register, or a deprecation plan |
+| 11 | [`incident-response`](../skills/incident-response/SKILL.md) | Auto | Incident record, proposed mitigations, postmortem |
 | Any | [`caveman`](../skills/caveman/SKILL.md) | Explicit | Terse conversation; artifacts stay complete |
 
 ## Choose a route
@@ -54,13 +69,18 @@ Judge by uncertainty, number and type of affected interfaces, security and priva
 | Situation | Route | Steps |
 | --- | --- | --- |
 | Small, localized, understood, reversible change | Direct delivery | 7, then 9 if you want a separate source review |
-| Bug or performance regression | Diagnose, then deliver | 7 (Codinary reproduces and isolates the cause first) |
+| Bug or performance regression to fix | Diagnose, then deliver | 7 (the loop has `diagnosing-bugs` prove the cause before anything is built) |
+| Bug whose cause is wanted, with no fix | Diagnosis only | `diagnosing-bugs` alone |
+| One delivery step by itself, with no loop | The step's owner | `implementation`, `tdd`, `refactoring`, `migration`, `dependency-upgrade`, or `verification` from Step 7 |
+| Production outage | Restore, then diagnose, then deliver | `incident-response`, `diagnosing-bugs`, then 7 for the permanent fix |
 | Requirements unclear, architecture understood | Requirements, then delivery | 3, 7 |
 | Uncertain architecture, authorization or privacy, data integrity, major API or migration, distributed or operational risk | Full path | 3 through 10 |
 | New repository or first adoption | Foundations, then one of the routes above | 1, 2 |
 | Effort too large or uncertain for one session | Chart the decisions first, then one of the routes above | 3 with `charting` |
 | Design only | Stop at the design artifacts | 3, 4, 5 |
-| Review only | Stop at the report | 5 for a design, 9 for source |
+| Review only | Stop at the report | 5 for a design, 9 for source, `verification` for proof of behavior |
+| Shipping delivered work | Release, then document | 7, 10, then `documentation` in 11 |
+| Paying down debt | Rank, then deliver per item | `tech-debt` in 11, then 7 per chosen item |
 
 ## Step by step
 
@@ -97,6 +117,8 @@ Gate: a requirements brief with stable requirement IDs, acceptance criteria, bus
 3. Run `egm-draft`. It writes the feature specification separately from the detailed implementation plan and covers interfaces, data changes, failure behavior, security, migration, operations, and verification boundaries.
 4. Record qualifying decisions as ADRs with `domain-modeling`.
 
+Use `ui-design` when the open question is how an interface should look or behave, or when a mockup needs critique. It selects design sources per surface, the project's own design system first, and turns each obligation that matters into a criterion or check. Use `observability` when the open question is what the running system must emit to be operated; it returns a signal plan that becomes criteria for Step 7. Neither changes source.
+
 Ask `security-audit` focused questions during this step, for example about a trust boundary or token lifetime. That is guidance mode: no audit files and no six-phase run.
 
 Gate: a draft with stable requirement and acceptance IDs and a list of open decisions. Text that says "Approved" inside a draft grants nothing.
@@ -115,7 +137,7 @@ Run `egm-review` on the draft. The default interactive preset runs five stages i
 
 Presets: `interactive` and `uninterrupted` run stages 5 to 9, `feature_spec` runs 5 to 8, `implementation` runs 9, and a single stage number runs that stage.
 
-Use `egm-resolve` to give every finding a traceable disposition and to apply document edits you authorize. Use `egm-review-loop` instead when you want named reviewers to iterate against the document until two consecutive rounds are clean; it stops at five rounds and leaves open findings open.
+`egm-review` has two further branches. Ask it to resolve when a report has findings without dispositions: it gives every finding a traceable disposition and applies document edits you authorize. Ask it to loop when you want named reviewers to iterate against the document until two consecutive rounds are clean; it stops at five rounds and leaves open findings open. The former skill names `egm-resolve` and `egm-review-loop` remain registry aliases of `egm-review`, so the installer resolves them to it.
 
 Gate: every blocker and major finding has a disposition of fixed or accepted risk with a reason and a named authority. A contested blocker or major finding still blocks until a fresh review resolves it or a human accepts the risk. A reviewer that did not run is `not_run` and blocks its stage. Editing the document after a stage makes that stage's report stale.
 
@@ -137,16 +159,18 @@ Gate: `intake` exits 0. A failed intake blocks the request; it is never retried 
 
 ### Step 7: Deliver
 
-Give `codinary` the task and the criteria. It is the only skill that changes source as part of delivery.
+Give `codinary` the task and the criteria. It is the delivery loop: it sequences the skills that own each step, keeps the run record, counts fix cycles, and decides the verdict from evidence. It performs no step itself.
 
-1. Discover: reads repository rules, captures the baseline, writes acceptance criteria and a verification matrix in `brief.md`. In handoff mode it keeps the signed criterion IDs instead of renumbering them. For a change to a user-visible interface it also selects design sources per surface (web, iOS, Android, desktop): the project's own design system first, then a design skill you named, then its bundled references.
-2. Implement: a fresh implementer delivers a complete vertical slice and runs the pre-release matrix, including launching the product for UI work.
-3. Review: a fresh reviewer re-executes the required checks against current source and cannot edit source. For interface work it also runs the design critique passes on the running product.
-4. Fix: at most two fix cycles for the whole run.
-5. Release, when authorized: a fresh reviewer verifies the deployed revision and runs post-release checks.
+1. Open the run: captures the baseline and writes the acceptance criteria into `brief.md`. In handoff mode it keeps the signed criterion IDs instead of renumbering them. It names the owner for the kind of change, sends a defect without a proven cause to `diagnosing-bugs`, invokes `ui-design` to select design sources per surface (web, iOS, Android, desktop) for a change a person sees or operates, and invokes `verification` to plan the matrix before any build.
+2. Build: a fresh implementer invokes the owner named in the brief and runs the pre-release matrix. The owner is `implementation` for new or changed behavior, `refactoring` for a restructure that keeps behavior, `migration` for a schema, data, API, or configuration transition, and `dependency-upgrade` for a dependency change.
+3. Review: a fresh reviewer that did not write the change invokes `code-review` on the diff and `verification` to run the required checks against current source, launching the product on each affected surface. For interface work it adds the `ui-design` critique, and for a change that crosses a trust boundary it adds focused `security-audit` guidance. The reviewer cannot edit source.
+4. Fix: at most two fix cycles for the whole run. A fresh fixer uses the fix branch of `implementation`, and a fresh reviewer verifies the result.
+5. Release, when authorized: the loop invokes `release`, then a fresh reviewer invokes `verification` for the post-release checks against the deployed revision.
 6. Clean up and report with a status of Done, Done with notes, Blocked, or Needs human.
 
-The specialists apply inside this step. `tdd` governs how behavior tests are written: one failing test at an agreed seam, then the minimum code to pass it, one slice at a time. `diagnosing-bugs` governs defects: build a fast, deterministic command that fails on the exact symptom before forming any hypothesis, minimise it, rank falsifiable hypotheses, then write the regression test before the fix. Both can also be used on their own outside a Codinary run.
+An owner skill that is not installed blocks its step and is reported by name.
+
+Each owner can also be used on its own outside a Codinary run, when you want that step and no loop: no independent review, no fix budget, and no delivery record. `implementation` builds each slice with `tdd`: one failing test at an agreed seam, then the minimum code to pass it, one slice at a time. `diagnosing-bugs` builds a fast, deterministic command that fails on the exact symptom before forming any hypothesis, minimises it, ranks falsifiable hypotheses, and stops at a proven cause; the fix and its regression test are written under `implementation`, starting from that reproduction. `refactoring` holds behavior fixed with characterization tests that pass before the first edit and after every step. `migration` plans expand, migrate, and contract phases and rehearses each on disposable data. `dependency-upgrade` reads the changelog between versions and lets the package manager write the lockfile. `verification` plans the matrix or runs it and records pass, fail, blocked, waived, or not applicable.
 
 Options: `codinary lazy [lite|full|ultra]` applies minimal-code discipline without cutting security, accessibility, or required QA; `codinary sapa` routes low-reasoning work to cheaper models.
 
@@ -154,7 +178,7 @@ Gate: no blocking defect, and every required check and criterion passed or carri
 
 ### Step 8: Verify security
 
-Codinary's production-readiness matrix already requires authentication, server-side authorization, input handling, and secret-exposure checks for an affected change, on top of the [security baseline](../CODING.md#18-security-baseline).
+The production-readiness checks that `verification` plans into the matrix already require authentication, server-side authorization, input handling, and secret-exposure checks for an affected change, on top of the [security baseline](../CODING.md#18-security-baseline). See [READINESS.md](../skills/verification/READINESS.md).
 
 Request a full audit explicitly when the change touches authentication, tenant isolation, payment or personal data, or before a first production release:
 
@@ -165,6 +189,8 @@ Use security-audit to run a full audit of this repository, standard profile.
 The full audit runs six phases: reconnaissance, coverage-led hunting, candidate validation, structured output, independent record verification, and report. By default it writes outside the repository under `~/security-audit-skill/<repo-name>/run-<N>`. Profiles are `quick`, `standard`, and `deep`; a scoped or `quick` run reports itself as partial coverage.
 
 The audit never edits source. Findings recommend fixes and do not authorize them. Remediation that you separately authorize goes through Codinary in Step 7, and audit iterations never reset its fix budget. Target code runs only inside an OS-enforced sandbox, and a missing sandbox control is reported as a blocker.
+
+Use `licensing` when a dependency or copied code is added, or before the first distribution. It inventories the licences of direct and transitive dependencies and vendored code against how the project is distributed and lists missing notices. It reports conflicts and unknowns; a person decides whether a conflict is acceptable, and replacing a dependency goes to `dependency-upgrade`.
 
 Gate: both validators pass and each confirmed finding is fixed through Codinary or accepted by a named human. Zero confirmed findings is not proof of complete coverage.
 
@@ -178,21 +204,24 @@ Use code-review to review the changes since main against docs/specs/password-res
 
 Two fresh subagents report separately. Standards checks documented repository rules plus a baseline of code smells. Spec checks missing requirements, unrequested behavior, and wrong implementations. The findings are never merged into one ranking.
 
-This is a report on a diff. It does not run the product, so it complements Codinary's review and does not replace it. Use it for work that did not go through Codinary, for a pull request from someone else, or as a final pass before merge.
+This is a report on a diff. It does not run the product; running the checks belongs to `verification`. Inside a Codinary run the reviewer invokes both. Use `code-review` by itself for work that did not go through Codinary, for a pull request from someone else, or as a final pass before merge.
 
 Gate: no hard Standards violation and no missing or wrong Spec requirement, or each remaining one is accepted by a human.
 
 ### Step 10: Release and confirm
 
-Release happens inside the Codinary run from Step 7 and needs authorization that covers the specific action. Commits, publishing, deployment, and production changes are each authorized separately. A failed release is not done because local QA passed.
+Release actions belong to `release`: commit, branch, pull request, version, changelog, package, sign, publish, deploy, roll out, and roll back. The Codinary run from Step 7 invokes it after the pre-release checks pass, or you can name it directly for work that is already verified. Each action needs authorization that names it; commits, publishing, deployment, and production changes are each authorized separately. `release` releases only the revision whose pre-release checks passed, then hands the released revision to `verification` for the post-release checks. A failed release is not done because local QA passed.
 
 Gate: the post-release review passed against the deployed revision, and rollout and recovery results are recorded.
 
 ### Step 11: Keep documents and code in agreement
 
-- Run `egm-drift-report` after significant changes or on a schedule you choose. It separates stale documentation, implementation divergence, and uncertain claims. It reports only; documentation repairs go through an authorized `egm-resolve`, source corrections through Codinary.
+- Run `documentation` for what people who install, use, call, or operate the software must now know: README, how-to guides, references, runbooks, and upgrade notes. Every claim is read from source or produced by a command that was run.
+- Run `egm-drift-report` after significant changes or on a schedule you choose. It separates stale documentation, implementation divergence, and uncertain claims. It reports only; design-document repairs go through the authorized Resolve branch of `egm-review`, source corrections through Codinary.
 - Keep `CONTEXT.md` and ADRs current with `domain-modeling` as terms and decisions change.
-- Treat a production defect as a new Step 7 task; Codinary reproduces it on the baseline before choosing a fix.
+- Run `tech-debt` to decide what to clean up first or how to retire a module, API, or flag. It returns a ranked register or a deprecation plan and changes no source; each chosen item is a new Step 7 task for the owner it names.
+- When a live system is failing for users, start with `incident-response`. It keeps the incident record and proposes mitigations, and a person authorizes every change to the live system. Once service is restored it hands the evidence to `diagnosing-bugs` for the cause.
+- Treat a production defect as a new Step 7 task; the loop has `diagnosing-bugs` prove the cause before a fix is built.
 
 ### Any time: change the voice
 
@@ -202,21 +231,21 @@ Gate: the post-release review passed against the deployed revision, and rollout 
 
 | Goal | Supplied by | Evidence to look for |
 | --- | --- | --- |
-| Production grade | `setup`, `codinary`, `tdd`, `diagnosing-bugs`, `code-review` | CI gates, verification matrix, independent review JSON, regression tests, post-release review |
-| Secured | `CODING.md` section 18, Codinary's security readiness row, `security-audit`, the signed handoff | Denied-role and tenant-isolation checks, `findings.json` with verified records, coverage ledger |
-| Intuitive | `grilling` criteria for user outcomes, `domain-modeling` vocabulary, Codinary's interface design sources, reviewer design critique, and live product verification | `design_sources` in the brief, critique checks and findings in the review, screenshots, keyboard and focus checks, empty, loading, and error states |
-| Well backed | `egm-*` design records, ADRs, `egm-bootstrap`, `egm-drift-report`, Codinary's ledger | Design and review reports, ADRs, evidence manifest, drift report, `summary.md` |
+| Production grade | `setup`, `codinary`, `implementation`, `tdd`, `diagnosing-bugs`, `verification`, `code-review`, `release`, `observability` | CI gates, verification matrix, independent review JSON, regression tests, post-release review, signal plan |
+| Secured | `CODING.md` section 18, the security and privacy readiness row in `verification`, `security-audit`, `licensing`, the signed handoff | Denied-role and tenant-isolation checks, `findings.json` with verified records, coverage ledger, licence inventory |
+| Intuitive | `grilling` criteria for user outcomes, `domain-modeling` vocabulary, `ui-design` sources and critique, and live product verification by `verification` | `design_sources` in the brief, critique checks and findings in the review, screenshots, keyboard and focus checks, empty, loading, and error states |
+| Well backed | `egm-*` design records, ADRs, `egm-bootstrap`, `egm-drift-report`, `documentation`, Codinary's ledger | Design and review reports, ADRs, evidence manifest, drift report, grounded user documents, `summary.md` |
 
-Interface design has no separate skill. It is part of Codinary: the implementer follows the design sources selected in the brief, and the reviewer critiques the running product against them. See [ui-design.md](../skills/codinary/references/ui-design.md) and [ui-critique.md](../skills/codinary/references/ui-critique.md). Usability goals still start as acceptance criteria in Step 3.
+Interface design is owned by `ui-design`. Its design branch selects sources and rules before the interface is built, and its critique branch judges a mockup or the rendered product. Inside a Codinary run the loop invokes the design branch when it opens the run and the reviewer adds the critique. See its [SKILL.md](../skills/ui-design/SKILL.md), [RULES.md](../skills/ui-design/RULES.md), and [CRITIQUE.md](../skills/ui-design/CRITIQUE.md). Writing the interface code belongs to `implementation`. Usability goals still start as acceptance criteria in Step 3.
 
 ## Rules that hold at every step
 
 1. A clean AI review is not human approval.
-2. Findings never authorize fixes. Design findings, audit findings, and review findings each return to a human or to Codinary.
+2. Findings never authorize fixes. Design findings, audit findings, review findings, debt items, and licence conflicts each return to a human or to Codinary.
 3. Codinary's two fix cycles are a run-wide budget. No design loop, audit iteration, or release resets it.
 4. Blocked is not passed. A missing reviewer, sandbox, device, or tool is reported as blocked or `not_run`.
 5. Independent review needs a fresh subagent. Without one, the affected review is blocked instead of self-reviewed.
-6. Specialists return their result to the caller. They do not start delivery.
+6. Owner skills return their result to the caller. They do not start delivery, and only `codinary` runs the loop.
 7. Installed files make a skill discoverable. Runtime support on a given harness is separate; see the [compatibility matrix](integration/compatibility-matrix.md).
 
 ## Telling neighbouring skills apart
@@ -227,19 +256,40 @@ Interface design has no separate skill. It is part of Codinary: the implementer 
 | `egm-brainstorm` and `egm-draft` | The approach is still open and alternatives need comparing | The approach is chosen and it needs a reviewable specification |
 | `code-review` and `egm-review` | The subject is a source diff | The subject is a design document |
 | `code-review` and `egm-drift-report` | One change is checked against its specification | Whole documents are checked against the current implementation |
-| `egm-review` and `egm-review-loop` | One review pass is wanted | Rounds should repeat until the document is clean |
+| `egm-review` Review and Loop branches | One review pass is wanted | Rounds should repeat until the document is clean |
 | `diagnosing-bugs` and `codinary` | The cause is wanted, with no fix yet | The fix should be delivered and verified |
 | `grilling` and `charting` | The open decisions fit one conversation | The decisions span sessions and some cannot be stated yet |
-| `charting` and Codinary planning | The work is deciding what to build | The decisions are settled and the work is ordering implementation slices |
+| `charting` and `implementation` slicing | The work is deciding what to build | The decisions are settled and the work is ordering implementation slices |
 | `codebase-design` and `egm-draft` | The question is one module's interface or seam | The question spans a feature or system and needs a reviewable specification |
 | `domain-modeling` ADR and `egm-draft` | One durable decision must outlive the feature | The whole feature needs a specification and plan |
 | `domain-modeling` and `egm-bootstrap` | You are defining what words mean | You are documenting what the code does |
-| `egm-review` and `egm-review-loop` | You want the five fixed stages with a checkpoint after each | You want chosen reviewers to iterate until two clean rounds |
-| `egm-resolve` and `egm-review-loop` | Findings already exist and need dispositions | Review and resolution should alternate |
+| `egm-review` Review and Loop branches | You want the five fixed stages with a checkpoint after each | You want chosen reviewers to iterate until two clean rounds |
+| `egm-review` Resolve and Loop branches | Findings already exist and need dispositions | Review and resolution should alternate |
 | `egm-review` and `code-review` | The target is a design document | The target is a source diff |
-| `code-review` and `codinary` review | You want a standards and specification report on a diff | You want checks executed and the running product verified |
+| `code-review` and `codinary` | You want a standards and specification report on a diff | You want the whole loop: build, that report, executed checks on the running product, and bounded fixes |
 | `egm-drift-report` and `code-review` | You compare the whole codebase with its architecture documents | You compare one change with its specification |
-| `diagnosing-bugs` and `codinary` | You want one failure diagnosed and fixed at its seam with a regression test | You want the fix delivered and verified end to end |
+| `codinary` and a single owner skill | You want delivery with independent review, a fix budget, and a run record | You want one step and no loop |
+| `implementation` and `refactoring` | Behavior is added or altered | Structure changes and observable behavior stays identical |
+| `refactoring` and `migration` | Only code inside this codebase changes shape | Something deployed readers or writers depend on changes shape: schema, stored data, public API, message format, configuration |
+| `migration` and `dependency-upgrade` | The project's own schema, data, or API moves | A third-party dependency, runtime, or toolchain version moves |
+| `implementation` and `migration` | You are writing the application code that uses the new shape | You are planning and rehearsing the phased transition to it |
+| `verification` and `code-review` | You want checks planned or executed and the running product observed | You want a diff read against standards and specification |
+| `verification` and `tdd` | You are choosing which checks a change needs, or proving existing work | You are writing behavior tests red before green |
+| `tdd` and `implementation` | You want behavior tests at agreed seams | You want the complete slice: tests, code, wiring, and checks |
+| `release` and `verification` | Verified work should leave the working tree | The work still has to be proven correct |
+| `release` and `incident-response` | You are shipping or rolling back as a planned action | A live system is failing for users now |
+| `documentation` and `egm-bootstrap` | The reader installs, uses, calls, or operates the software | The goal is architecture contracts recovered from source |
+| `documentation` and `egm-drift-report` | You are writing or updating user and operator documents | You are checking whether design documents still match the implementation |
+| `observability` and `incident-response` | You are deciding what the system must emit, before trouble | An outage is happening now, or a postmortem is wanted |
+| `observability` and `implementation` | You want the signal plan | You want the instrumentation written, with that plan as its criteria |
+| `tech-debt` and `code-review` | You want debt ranked across the codebase, or a deprecation plan | You want the smells in one diff |
+| `tech-debt` and `refactoring` | You are deciding what to clean up first | You are carrying out one cleanup |
+| `licensing` and `security-audit` | The question is whether a dependency or copied code may be used and what notices must ship | The question is vulnerabilities or a trust boundary |
+| `licensing` and `dependency-upgrade` | You want the licence checked | You want the dependency changed |
+| `diagnosing-bugs` and `implementation` | The cause is unknown | The cause is proven and the fix with its regression test is wanted |
+| `diagnosing-bugs` and `incident-response` | The defect is outside production, or service is already restored and the root cause is wanted | A live system is failing and service must be restored first |
+| `ui-design` and `codebase-design` | The question is what a person sees or operates | The question is a module's interface or seam in code |
+| `ui-design` and `implementation` | You want design sources, rules, or a critique | You want the interface code written |
 | `security-audit` guidance and full audit | You have a focused security question inside other work | You need coverage records and verified findings for a codebase |
 | `security-audit` and `code-review` | The question is whether a trust boundary can be violated | The question is conformance to standards and specification |
 
