@@ -69,7 +69,7 @@ Use verification to prove the export meets the criteria in issue 42.
 Use release to open a pull request for this branch.
 ```
 
-TDD guides behavior tests; diagnosing-bugs proves causes; verification plans and runs the checks; code-review checks standards and requested behavior. The [skill catalog](../skills/README.md) lists all commands and their prerequisites.
+TDD guides behavior tests; diagnosing-bugs proves causes; verification plans and runs the checks; code-review checks standards, requested behavior, and defects neither covers. The [skill catalog](../skills/README.md) lists all commands and their prerequisites.
 
 ## Requirements and design work
 

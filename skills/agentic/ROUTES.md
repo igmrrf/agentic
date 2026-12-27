@@ -23,7 +23,8 @@ Rows are in precedence order. Take the first row that fits.
 | An approved design with a handoff artifact, or a source change with settled scope to deliver | `codinary` | Verified delivery, or an explicit blocker |
 | A defect whose cause is wanted, with no fix requested | `diagnosing-bugs` | A reproducing loop and a proven cause |
 | One step of delivery is wanted by itself, with no loop | The step's owner, from the delivery steps table | That step's result |
-| A source diff needs review | `code-review`; `codinary` instead when the user wants an independent verdict on the running product as well | A Standards report and a Spec report |
+| A merge, rebase, or cherry-pick has stopped on a conflict | `implementation`, then stop at the release gate for the concluding commit | Resolved source with its check results |
+| A source diff needs review | `code-review`; `codinary` instead when the user wants an independent verdict on the running product as well | A Standards report, a Spec report, and a Defects report |
 | A security question, or an explicitly requested audit | `security-audit` | Guidance, or audit records and reports |
 | Verified work is to be committed, published, or deployed | Stop at the release gate, then `release` | The released identity and the checks still owed |
 | An existing codebase needs its architecture documented | `egm-bootstrap` | Component contracts and an evidence manifest |

@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-27
+
+### Added
+
+- `ui-design` gains `design/motion.md` (whether to animate, easing, duration, springs, origin, gestures, haptics, reduced motion, implementation rules for web and React Native, and a motion review pass) and `design/mobile-web.md`. Both are written by Agentic.
+- `implementation` gains `CONFLICTS.md` for resolving a merge or rebase conflict. The concluding commit stays with `release`, and `agentic` routes a stopped merge to it.
+
+### Changed
+
+- `code-review` reviews three axes. The new Defects axis reads the diff for correctness and performance defects that neither a documented standard nor the spec covers. Every finding names its location and a proposed fix.
+- `release` states what a commit message must contain under any format, and a fallback when the repository shows no format. A deployment's rollout plan names approvals, who is told beforehand, and an observation window.
+- `implementation` fixes scope before building in every run: omissions are recorded, a defect fix carries no cleanup, and a new dependency states its tradeoff.
+- `verification` requires a paired baseline and candidate for any comparison, says when a recorded result may be cited, and plans repository-wide testing.
+- `diagnosing-bugs` ranks hypotheses by evidence and cost to rule out, and returns "cause not proven" after a bounded search.
+- `refactoring`, `incident-response`, and `documentation` each gain small rules recorded in the consolidation matrix.
+- The consolidation matrix records a disposition for every skill installed alongside Agentic. No skill is added; the count stays at 29.
+
 ## [1.5.0] - 2026-12-27
 
 ### Added

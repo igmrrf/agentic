@@ -17,7 +17,7 @@ Never mark a pass as `pass` from source alone when it needs the rendered interfa
 
 ## 2. Run the passes
 
-Run every pass that applies to the changed surfaces. Limit the critique to what the change added or altered, plus anything it visibly broke.
+Run every pass that applies to the changed surfaces. Limit the critique to what the change added or altered, plus anything it visibly broke. When the user asks for a critique of an existing interface with no change in play, the scope is the screens and journeys the user names, and every finding there is in scope.
 
 | Pass | Reference | Needs |
 | --- | --- | --- |
@@ -26,6 +26,7 @@ Run every pass that applies to the changed surfaces. Limit the critique to what 
 | Surface rules | [design/web-interface.md](design/web-interface.md), [design/ios.md](design/ios.md), [design/android.md](design/android.md), or the desktop conventions in [RULES.md](RULES.md) | Rendered and markup |
 | Usability heuristics | [design/critique-heuristics.md](design/critique-heuristics.md) | Rendered |
 | Cognitive load and personas | [design/critique-load-personas.md](design/critique-load-personas.md); choose two or three personas that fit the interface | Rendered |
+| Motion, where the surface has any | The review section of [design/motion.md](design/motion.md): operate it slowed, interrupted, and repeated | Rendered and interaction |
 | States | Empty, loading, error, permission-denied, long content, narrow viewport, dark appearance, large text | Rendered |
 
 Heuristic scores and persona walk-throughs are working notes. Only concrete, reproducible observations become findings.
@@ -53,4 +54,4 @@ A finding names the screen and element, the rule or criterion with its source, a
 - It does not issue a verdict of its own. The caller computes the verdict from findings and checks.
 - It does not turn aesthetic preference into a blocking defect. Low findings stay low.
 - It does not reset or extend a caller's fix budget.
-- It does not stand in for a full accessibility audit; it covers the changed surface against the stated rules.
+- It does not stand in for a full accessibility audit; it covers the changed surface, or the screens the user named, against the stated rules.

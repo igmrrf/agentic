@@ -57,4 +57,5 @@ These hold regardless of surface. Sources are cited by name so the rule can be c
 - Do not animate actions a person repeats many times a day.
 - Provide a reduced or absent variant under the system's reduced-motion setting, and a pause control for motion that runs longer than five seconds (WCAG 2.2 2.2.2, 2.3.3).
 - Animate transform and opacity, never layout properties.
+- Easing, duration, springs, origin, gestures, and haptics are decided from [design/motion.md](design/motion.md), which also holds the implementation rules for web and React Native.
 - Motion explains a change the person caused. Decorative effects such as magnetic controls, squash and stretch, staggered entrances and morphing buttons are optional polish: add them only when the brief asks for that level of craft, keep the hit area fixed, and never make one the only way to complete an action.

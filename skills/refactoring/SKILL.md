@@ -13,11 +13,11 @@ A refactor changes structure and **preserves behavior**. The proof is a set of *
 2. **Name what must hold.** List the public contracts the code has: exported interfaces, serialization, persisted layout, error behavior, timing or ordering that callers rely on. Every caller is found by search, not assumed.
 3. **Characterize.** Run the existing tests that exercise the target through its public interface. Where a contract from step 2 has no test, write one that records current behavior, including behavior that looks wrong. All green before any edit.
 4. **Move in small steps.** One kind of change per step: a rename, an extraction, a move. Run the characterization tests after each. Keep each step small enough that a red result points at one edit.
-5. **Keep behavior out.** A bug found on the way is reported with its reproduction and left as it is. A fix mixed into a refactor hides both.
+5. **Keep behavior out.** A bug found on the way is reported with its reproduction and left as it is. A fix mixed into a refactor hides both. A refactor adds no dependency and no configuration surface; one that seems to need either is a different change and goes back to the caller.
 6. **Check the contract.** Compare the public surface before and after: it is identical, or each difference is one the caller asked for by name.
 7. **Hand off.** Report the steps taken, the characterization tests added, the bugs found and left, and the contract comparison.
 
-The refactor is done when the characterization tests are green on the final source, the contract comparison is clean, and no step changed behavior.
+The refactor is done when the characterization tests are green on the final source, the contract comparison is clean, no step changed behavior, and the result is the shape named in step 1: reached, and not carried further than it.
 
 ## Boundary
 

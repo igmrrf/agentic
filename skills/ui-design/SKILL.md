@@ -30,13 +30,13 @@ Skip it for services, workers, libraries, CLIs without a visual surface, and inf
 
    | Surface | Direction (only when in scope) | Rules |
    | --- | --- | --- |
-   | Web application or site | [design/web-direction.md](design/web-direction.md) | [design/web-interface.md](design/web-interface.md) |
+   | Web application or site | [design/web-direction.md](design/web-direction.md) | [design/web-interface.md](design/web-interface.md), plus [design/mobile-web.md](design/mobile-web.md) when it is used on phones |
    | iOS and iPadOS, native or cross-platform | Brand through tint, type, motion and content only | [design/ios.md](design/ios.md) |
    | Android, native or cross-platform | Brand through Material theming only | [design/android.md](design/android.md) |
    | Desktop application | Web direction for a web-based shell; otherwise the host platform's conventions | Desktop conventions in [RULES.md](RULES.md), plus the web rules for a web-based shell |
    | Cross-platform mobile | As above for each target | Both mobile files |
 
-   A full-stack change loads the files for every client surface it touches. [RULES.md](RULES.md) applies to every surface.
+   A full-stack change loads the files for every client surface it touches. [RULES.md](RULES.md) applies to every surface. A change that adds or alters motion, a transition, or a gesture also loads [design/motion.md](design/motion.md).
 
 3. **Record the decision** and return it to the caller. In a delivery run these lines go into the brief:
 
