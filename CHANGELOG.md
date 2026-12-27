@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-27
+
 ### Added
 
 - `ui-design` gains `design/motion.md` (whether to animate, easing, duration, springs, origin, gestures, haptics, reduced motion, implementation rules for web and React Native, and a motion review pass) and `design/mobile-web.md`. Both are written by Agentic.
